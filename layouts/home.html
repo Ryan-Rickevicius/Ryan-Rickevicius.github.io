@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $p := hugo.Data.profile }}
-{{ $t := hugo.Data.trajectory }}
+{{ $t := hugo.Data.direction }}
 {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
 {{ $completed := where $projects "Params.status" "Completed" }}
 {{ $featured := first 6 (where $completed "Params.featured" true) }}
@@ -32,20 +32,17 @@
 
   {{ with $featured }}
   <section class="section-space" aria-labelledby="featured-title">
-    <div class="section-heading"><div><p class="eyebrow">Selected case studies</p><h2 id="featured-title">Problems structured. Analysis delivered.</h2></div><a href="{{ "projects/" | relURL }}">All projects <span aria-hidden="true">↗</span></a></div>
+    <div class="section-heading"><div><p class="eyebrow">Published work</p><h2 id="featured-title">Problems structured. Analysis delivered.</h2></div><a href="{{ "projects/" | relURL }}">All projects <span aria-hidden="true">↗</span></a></div>
     <div class="project-grid">{{ range . }}{{ partial "project-card.html" . }}{{ end }}</div>
-    <p class="section-note">Each case study states the decision it supported, the stakeholders involved, and what is publicly verifiable.</p>
+    <p class="section-note">Projects use publishable data only. Team work is summarized on the <a href="{{ "experience/" | relURL }}">Experience</a> page.</p>
   </section>{{ end }}
 
   {{ with $t }}
   <section class="section-space" aria-labelledby="industries-title">
-    <div class="section-heading"><div><p class="eyebrow">Industry focus</p><h2 id="industries-title">A sports specialization. A broader market.</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow">Industry focus</p><h2 id="industries-title">A sports specialization. A broader market.</h2></div><a href="{{ "direction/" | relURL }}">Where I’m heading <span aria-hidden="true">↗</span></a></div>
     <div class="industry-grid">{{ range .industries }}<article class="industry-card{{ if eq .note "Specialization" }} is-specialization{{ end }}"><p class="eyebrow">{{ .note }}</p><h3>{{ .name }}</h3><p>{{ .description }}</p></article>{{ end }}</div>
   </section>
-  <section class="section-space" aria-labelledby="trajectory-title">
-    <div class="section-heading"><div><p class="eyebrow">Direction</p><h2 id="trajectory-title">Analyst today. Advisor and leader over time.</h2></div><a href="{{ "direction/" | relURL }}">Full direction <span aria-hidden="true">↗</span></a></div>
-    {{ partial "trajectory.html" . }}
-  </section>{{ end }}
+  {{ end }}
 
   <section class="section-space" aria-labelledby="experience-title">
     <div class="section-heading"><div><p class="eyebrow">Experience</p><h2 id="experience-title">Working close to the decisions.</h2></div><a href="{{ "experience/" | relURL }}">Full experience <span aria-hidden="true">↗</span></a></div>

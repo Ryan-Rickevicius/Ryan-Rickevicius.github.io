@@ -1,13 +1,8 @@
-{{ define "main" }}{{ $t := hugo.Data.trajectory }}
+{{ define "main" }}{{ $t := hugo.Data.direction }}
 <div class="wrap page-shell direction-page">
   <header class="page-header"><p class="eyebrow">Direction</p><h1>{{ .Params.headline | default .Title }}</h1><div class="page-intro">{{ .Content }}</div></header>
   {{ with $t.thesis }}<blockquote class="thesis"><p>{{ . }}</p></blockquote>{{ end }}
 
-  <section class="section-space" aria-labelledby="path-title">
-    <div class="section-heading"><div><p class="eyebrow">Trajectory</p><h2 id="path-title">The path I’m building.</h2></div></div>
-    {{ partial "trajectory.html" . }}
-    <p class="section-note">Only the first stage describes completed work. Later stages are goals.</p>
-  </section>
 
   <section class="section-space" aria-labelledby="industry-title">
     <div class="section-heading"><div><p class="eyebrow">Industry focus</p><h2 id="industry-title">Sports is a specialization, not a boundary.</h2></div></div>

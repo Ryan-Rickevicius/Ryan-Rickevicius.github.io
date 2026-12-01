@@ -1,12 +1,12 @@
 ---
 title: Projects
-description: "Explore Ryan Rickevicius’s research, data collection, and decision-support work. Filter by discipline, audience, industry, method, or project status."
+description: "Explore Ryan Rickevicius’s published research and analysis built on public data. Filter by discipline, audience, industry, method, or project status."
 summary: "Each case study starts with a decision: the problem, the analysis, the stakeholders, and what it shows beyond sports."
 draft: false
 params:
   eyebrow: Work
 ---
 
-My published work so far comes from sports: research, scouting, and decision support for coaching staffs. Each case study is written the way a consulting or business analytics deliverable would be, covering the situation, the approach, the delivery, and a **business lens** that names the decision supported and where the skill transfers.
+Every project here is built on data I can publish, so you can see the full question, method, and result. Work I do inside teams stays private; it's summarized on the [Experience](/experience/) page instead.
 
-The business lens describes transferable methods. It does not imply a consulting engagement. Only completed, verifiable work is listed here. See [my direction](/direction/) for where I'm heading.
+Each case study is written the way a business analytics deliverable would be: the situation, the approach, the finding, and a **business lens** that names the decision supported and where the skill transfers. The business lens describes transferable methods and does not imply a consulting engagement.

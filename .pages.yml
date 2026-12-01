@@ -592,9 +592,19 @@ content:
       type: string
     - name: role
       type: string
+    - name: location
+      type: string
     - name: dates
       type: string
     - name: description
+      label: One-line summary
+      type: text
+    - name: highlights
+      label: Resume bullets
+      type: text
+      list: true
+    - name: impact
+      label: Impact (keep to what the resume supports)
       type: text
     - name: capabilities
       label: Capabilities applied
@@ -649,31 +659,15 @@ content:
     options:
       format: markdown
       media: false
-- name: trajectory
-  label: Trajectory, industries and growth areas
+- name: direction_data
+  label: "Direction: thesis, industries and growth areas"
   type: file
-  path: data/trajectory.yaml
+  path: data/direction.yaml
   format: yaml
   fields:
   - name: thesis
     label: Positioning thesis
     type: text
-  - name: stages
-    label: Career stages
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: "{label}: {title}"
-    fields:
-    - name: label
-      type: string
-    - name: period
-      type: string
-    - name: title
-      type: string
-    - name: description
-      type: text
   - name: industries
     label: Industry focus
     type: object
