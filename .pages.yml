@@ -312,7 +312,7 @@ content:
       format: markdown
       media: false
 - name: journal
-  label: Research & Insights
+  label: Writing
   type: collection
   path: content/blog
   format: yaml-frontmatter
@@ -536,6 +536,9 @@ content:
   - name: internship
     label: Internship interest
     type: string
+  - name: seeking
+    label: Seeking (short, shown in the homepage At a glance panel)
+    type: string
   - name: email
     label: Public contact email
     type: string
@@ -633,74 +636,8 @@ content:
     label: Interests
     type: string
     list: true
-- name: direction
-  label: Goals page
-  type: file
-  path: content/direction/index.md
-  format: yaml-frontmatter
-  fields:
-  - name: title
-    label: Page title
-    type: string
-    required: true
-  - name: description
-    label: Search description
-    type: text
-  - name: params
-    label: Page heading
-    type: object
-    fields:
-    - name: headline
-      label: Main headline
-      type: string
-  - name: body
-    label: Introduction
-    type: rich-text
-    options:
-      format: markdown
-      media: false
-- name: direction_data
-  label: "Goals: statement, industries and interests"
-  type: file
-  path: data/direction.yaml
-  format: yaml
-  fields:
-  - name: thesis
-    label: Positioning thesis
-    type: text
-  - name: industries
-    label: Industry focus
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: "{name}"
-    fields:
-    - name: name
-      type: string
-    - name: note
-      label: Label
-      type: select
-      options:
-        values:
-        - Experience
-        - Interest
-    - name: description
-      type: text
-  - name: agenda
-    label: Growth areas (long-term interests, not current projects)
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: "{title}"
-    fields:
-    - name: title
-      type: string
-    - name: description
-      type: text
 - name: capabilities
-  label: Capabilities
+  label: Capabilities (project skills table)
   type: file
   path: data/capabilities.yaml
   format: yaml

@@ -1,8 +1,8 @@
 {{- $isProject := eq .Section "projects" -}}
 <article class="wrap page-shell article-page{{ if $isProject }} project-page{{ end }}">
   <header class="article-header">
-    <a class="back-link" href="{{ if $isProject }}{{ "projects/" | relURL }}{{ else }}{{ "blog/" | relURL }}{{ end }}">{{ if $isProject }}Projects{{ else }}Research &amp; Insights{{ end }} <span aria-hidden="true">/</span> {{ .Params.category | default (cond $isProject "Case study" "Analysis") }}</a>
-    <p class="eyebrow">{{ .Params.category | default (cond $isProject "Selected work" "Research & Insights") }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
+    <a class="back-link" href="{{ if $isProject }}{{ "projects/" | relURL }}{{ else }}{{ "blog/" | relURL }}{{ end }}">{{ if $isProject }}Projects{{ else }}Writing{{ end }} <span aria-hidden="true">/</span> {{ .Params.category | default (cond $isProject "Case study" "Analysis") }}</a>
+    <p class="eyebrow">{{ .Params.category | default (cond $isProject "Selected work" "Writing") }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{- with .Description }}<p class="article-deck">{{ . }}</p>{{ end -}}
     <div class="article-meta"><span>{{ .Params.author | default hugo.Data.profile.name | default "Ryan Rickevicius" }}</span>{{ if not .PublishDate.IsZero }}<span aria-hidden="true">·</span><span>Published</span><time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">{{ .PublishDate.Format "January 2, 2006" }}</time>{{ end }}<span>· {{ .ReadingTime }} min read</span>{{ if .Draft }}<span class="draft-label">Draft preview</span>{{ end }}</div>
@@ -25,5 +25,5 @@
   </div>
   {{- with .GetTerms "tags" }}<nav class="article-tags" aria-label="Article topics">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>{{ end -}}
   {{ partial "related-projects.html" . }}
-  <footer class="article-footer"><a class="back-link" href="{{ if $isProject }}{{ "projects/" | relURL }}{{ else }}{{ "blog/" | relURL }}{{ end }}"><span aria-hidden="true">←</span> {{ if $isProject }}Back to projects{{ else }}Back to research &amp; insights{{ end }}</a></footer>
+  <footer class="article-footer"><a class="back-link" href="{{ if $isProject }}{{ "projects/" | relURL }}{{ else }}{{ "blog/" | relURL }}{{ end }}"><span aria-hidden="true">←</span> {{ if $isProject }}Back to projects{{ else }}Back to writing{{ end }}</a></footer>
 </article>

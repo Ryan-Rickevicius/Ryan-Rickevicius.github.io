@@ -1,6 +1,6 @@
 ---
-title: Research & Insights
-description: "Research notes, methods, and analytical work by Ryan Rickevicius."
+title: Writing
+description: "Writing by Ryan Rickevicius on baseball research and statistical methods."
 summary: "Notes on my research and the methods behind it."
 draft: false
 params:

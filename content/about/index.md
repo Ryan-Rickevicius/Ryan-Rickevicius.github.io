@@ -1,5 +1,7 @@
 ---
 title: About Ryan
+aliases:
+  - /direction/
 description: About Ryan Rickevicius, a Business Analytics and Sport Management student at Quinnipiac University.
 params:
   headline: Analytics student with a background in sports.
@@ -16,7 +18,9 @@ In spring 2026 I developed a metric called Plate Distance Differential, advised 
 
 ## What I’m looking for
 
-I want to work where analysis feeds directly into business decisions, whether that’s in consulting, corporate strategy, technology, or a sports organization. I’m especially interested in machine learning when it changes a real business tradeoff. I’m looking for a Summer 2027 internship.
+I’m looking for a Business Analytics internship for Summer 2027. After graduation, I want to work in business analytics, strategy consulting, or at a technology company. I’d like sports to stay part of my career, but I don’t want it to be the only industry I can work in.
+
+I’m especially interested in machine learning when it changes a real business tradeoff. The skills I most want to build next are financial modeling and valuation, machine learning, and product development.
 
 ## How I work
 

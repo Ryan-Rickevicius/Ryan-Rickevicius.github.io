@@ -1,11 +1,13 @@
 name: Ryan Rickevicius
 initials: RR
 tagline: Business Analytics and Sport Management, Quinnipiac University
-introduction: I’m a Business Analytics and Sport Management student at Quinnipiac University.
-  I build statistical models and reports, and I care most about whether the result changes
-  a decision. My experience so far is in baseball and basketball analytics, and I want to
-  bring the same skills to consulting, corporate strategy, and technology.
-internship: Seeking a Summer 2027 internship in analytics, strategy, or technology.
+introduction: I’m a Business Analytics and Sport Management student at Quinnipiac University,
+  graduating in May 2028. Since 2025 I’ve worked in analytics and operations for college,
+  summer-league, and club baseball and basketball teams, and in 2026 I presented my first
+  research poster. I’m interested in roles where analysis feeds directly into decisions,
+  in sports analytics, business analytics, or consulting.
+internship: Seeking a Business Analytics internship for Summer 2027.
+seeking: Business Analytics internship, Summer 2027
 email: ryan.rickevicius@qu.edu
 linkedin: https://www.linkedin.com/in/ryanrickevicius/
 github: https://github.com/Ryan-Rickevicius
@@ -91,21 +93,27 @@ experience:
   - Presenting to coaches
   project_refs: []
 skills:
-- label: Programming & analysis
+- label: Programming
   items:
   - R
   - Python
   - SQL
+- label: Statistics
+  items:
+  - Generalized linear mixed models
+  - Descriptive analysis
+  - Data validation
 - label: Business tools
   items:
-  - Microsoft Excel
-  - Financial modeling
-  - Pivot Tables
-- label: Sports data & reporting
+  - Excel (financial modeling, pivot tables)
+  - PowerPoint
+  - Access
+- label: Sports data
   items:
   - TrackMan
+  - MLB Statcast
+  - Game film analysis
   - Scouting reports
-  - Data validation
 interests:
 - Marathon running
 - Ultimate frisbee
