@@ -25,17 +25,22 @@
   </section>
   <div class="credentials"><span>{{ $p.university }}</span><span>Business Analytics &amp; Sport Management</span><span>Expected {{ $p.graduation }}</span>{{ with $p.gpa }}<span>GPA {{ . }}</span>{{ end }}</div>
 
-  <section class="section-space" aria-labelledby="capabilities-title">
-    <div class="section-heading"><div><p class="eyebrow">Capabilities</p><h2 id="capabilities-title">What I bring, and the evidence for it.</h2></div><a href="{{ "about/" | relURL }}">Background &amp; skills <span aria-hidden="true">↗</span></a></div>
-    {{ partial "capability-grid.html" . }}
-  </section>
-
   {{ with $featured }}
   <section class="section-space" aria-labelledby="featured-title">
     <div class="section-heading"><div><p class="eyebrow">Published work</p><h2 id="featured-title">Problems structured. Analysis delivered.</h2></div><a href="{{ "projects/" | relURL }}">All projects <span aria-hidden="true">↗</span></a></div>
     <div class="project-grid">{{ range . }}{{ partial "project-card.html" . }}{{ end }}</div>
     <p class="section-note">Projects use publishable data only. Team work is summarized on the <a href="{{ "experience/" | relURL }}">Experience</a> page.</p>
   </section>{{ end }}
+
+  <section class="section-space" aria-labelledby="experience-title">
+    <div class="section-heading"><div><p class="eyebrow">Experience</p><h2 id="experience-title">Working close to the decisions.</h2></div><a href="{{ "experience/" | relURL }}">Full experience <span aria-hidden="true">↗</span></a></div>
+    <div class="experience-summary">{{ range $p.experience }}<article><p class="eyebrow">{{ .dates }}</p><h3>{{ .organization }}</h3><p>{{ .role }}</p></article>{{ end }}</div>
+  </section>
+
+  <section class="section-space" aria-labelledby="capabilities-title">
+    <div class="section-heading"><div><p class="eyebrow">Capabilities</p><h2 id="capabilities-title">What I bring, and the evidence for it.</h2></div><a href="{{ "direction/" | relURL }}">Full capabilities <span aria-hidden="true">↗</span></a></div>
+    <ul class="capability-compact">{{ range hugo.Data.capabilities }}{{ $building := ne .status "Demonstrated" }}<li{{ if $building }} class="is-building"{{ end }}><div class="capability-compact-head"><h3>{{ .title }}</h3><span class="capability-status">{{ if $building }}Growth area{{ else }}Demonstrated{{ end }}</span></div>{{ with .evidence }}<p>{{ range $i, $e := . }}{{ if $i }} · {{ end }}<a href="{{ $e.url | relURL }}">{{ $e.label }}</a>{{ end }}</p>{{ else }}<p class="subtle">Not yet shown in published work.</p>{{ end }}</li>{{ end }}</ul>
+  </section>
 
   {{ with $t }}
   <section class="section-space" aria-labelledby="industries-title">
@@ -44,10 +49,6 @@
   </section>
   {{ end }}
 
-  <section class="section-space" aria-labelledby="experience-title">
-    <div class="section-heading"><div><p class="eyebrow">Experience</p><h2 id="experience-title">Working close to the decisions.</h2></div><a href="{{ "experience/" | relURL }}">Full experience <span aria-hidden="true">↗</span></a></div>
-    <div class="experience-summary">{{ range $p.experience }}<article><p class="eyebrow">{{ .dates }}</p><h3>{{ .organization }}</h3><p>{{ .role }}</p></article>{{ end }}</div>
-  </section>
   <section class="section-space latest-section" aria-labelledby="insights-title">
     <div class="section-heading"><div><p class="eyebrow">Research &amp; Insights</p><h2 id="insights-title">The thinking behind the work.</h2></div><a href="{{ "blog/" | relURL }}">All writing <span aria-hidden="true">↗</span></a></div>
     {{ range first 3 (where site.RegularPages "Section" "blog").ByPublishDate.Reverse }}<article class="latest-row"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Summary | plainify }}</p></div><span class="row-arrow" aria-hidden="true">↗</span></article>{{ else }}<p class="subtle">Research notes will appear here when published.</p>{{ end }}

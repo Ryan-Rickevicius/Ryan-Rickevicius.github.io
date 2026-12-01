@@ -56,6 +56,8 @@ I developed Plate Distance Differential, or PDD, to quantify plate-position chan
 
 Dr. Deokkyung Ock advised the project at Quinnipiac University.
 
+{{< figure src="/images/pitch-location.svg" alt="Schematic of two pitch paths ending at different spots in the strike zone, with the distance between them labeled plate distance differential." caption="Plate distance differential measures how far apart consecutive pitches cross the plate. Schematic for explanation only, not measured pitch data." >}}
+
 ## My contribution
 
 I developed the PDD metric and applied the statistical model. I also presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation in Hackensack, New Jersey.
@@ -65,7 +67,3 @@ I developed the PDD metric and applied the statistical model. I also presented t
 Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Because the data are observational, the result describes an association between sequencing and swing-and-miss outcomes rather than proving that location change alone causes whiffs.
 
 The work uses only public data, so it can be shared, reproduced, and extended.
-
-## Interpretation and limits
-
-The project connects a baseball question with a measurable variable and a statistical method. Its value depends on explaining how the metric is defined, what the model estimates, and the limits of the interpretation.

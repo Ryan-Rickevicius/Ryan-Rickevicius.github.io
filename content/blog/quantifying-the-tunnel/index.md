@@ -12,7 +12,7 @@ params:
   primary_category: Sports Analytics
   industries: [Sports]
   methods: [Statistical Modeling]
-  executive_summary: A research question becomes useful when the measurement and model are clear. This note introduces the approach to studying plate-position change and whiff probability; it does not reproduce the full research findings.
+  executive_summary: A research question becomes useful when the measurement and model are clear. This note introduces the approach to studying plate-position change and whiff probability, and its main finding.
   category: Research
   tools:
     - MLB Statcast
@@ -35,7 +35,7 @@ The research used 2025 MLB Statcast data. I applied a generalized linear mixed m
 
 A statistical result needs the question, measurement choices, and model around it to be useful. For this project, explaining PDD is part of explaining what the analysis can tell us about a pitch sequence.
 
-This note introduces the project rather than reproducing the full research poster. Detailed estimates and figures should be read with the original model and research materials.
+The main finding: each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Because the data are observational, this is an association rather than proof that location change alone causes swings and misses. The full poster and model output are not posted here.
 
 ## Presenting the work
 

@@ -13,28 +13,30 @@
   evidence:
   - label: Mixed-model research on public Statcast data
     url: /projects/pitch-tunneling/
-  - label: Analytics roles
-    url: /experience/
+  - label: Basketball analytics internship
+    url: /experience/#wichita-falls-netburners-basketball-club
 - title: Data systems & product thinking
   description: Designing collection systems and reports around the people who use them, not just the data available.
   status: Demonstrated
   evidence:
-  - label: Data collection and validation roles
-    url: /experience/
-- title: Executive communication
+  - label: TrackMan data validation, Quinnipiac Baseball
+    url: /experience/#quinnipiac-university-baseball
+  - label: First-pitch data collection, Westfield Starfires
+    url: /experience/#westfield-starfires-fcbl
+- title: Presenting findings
   description: Presenting findings to coaches, staff, and research audiences in a form that supports a decision.
   status: Demonstrated
   evidence:
   - label: Tri-State Sport Management Summit poster
     url: /projects/pitch-tunneling/
-  - label: Reporting to coaching staffs
-    url: /experience/
-- title: Stakeholder leadership
+  - label: Postgame reports, Wichita Falls NetBurners
+    url: /experience/#wichita-falls-netburners-basketball-club
+- title: Teamwork and communication
   description: Facilitating communication among players, coaches, and staff in fast-paced Division I settings, and supporting coaching staffs with analysis.
   status: Demonstrated
   evidence:
-  - label: Division I operations role
-    url: /experience/
+  - label: Student manager, Quinnipiac Men’s Basketball
+    url: /experience/#quinnipiac-university-mens-basketball
 - title: Financial & commercial analysis
   description: "Financial modeling and the economics behind decisions: pricing, valuation, and return on investment."
   status: Growth area

@@ -23,6 +23,7 @@
     <aside class="article-toc" aria-label="On this page"><p class="eyebrow">On this page</p>{{ .TableOfContents }}</aside>
     {{- end -}}
   </div>
+  {{ partial "project-after.html" . }}
   {{- with .GetTerms "tags" }}<nav class="article-tags" aria-label="Article topics">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>{{ end -}}
   {{ partial "related-projects.html" . }}
   <footer class="article-footer"><a class="back-link" href="{{ if $isProject }}{{ "projects/" | relURL }}{{ else }}{{ "blog/" | relURL }}{{ end }}"><span aria-hidden="true">←</span> {{ if $isProject }}Back to projects{{ else }}Back to research &amp; insights{{ end }}</a></footer>
