@@ -634,7 +634,7 @@ content:
     type: string
     list: true
 - name: direction
-  label: Direction page
+  label: Goals page
   type: file
   path: content/direction/index.md
   format: yaml-frontmatter
@@ -660,7 +660,7 @@ content:
       format: markdown
       media: false
 - name: direction_data
-  label: "Direction: thesis, industries and growth areas"
+  label: "Goals: statement, industries and interests"
   type: file
   path: data/direction.yaml
   format: yaml
@@ -683,8 +683,8 @@ content:
       type: select
       options:
         values:
-        - Specialization
-        - Target sector
+        - Experience
+        - Interest
     - name: description
       type: text
   - name: agenda

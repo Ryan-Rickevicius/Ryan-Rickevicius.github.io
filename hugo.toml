@@ -1,5 +1,5 @@
 baseURL = 'https://ryanrickevicius.com/'
-title = 'Ryan Rickevicius | Analytics, Strategy & Technology'
+title = 'Ryan Rickevicius | Business Analytics'
 locale = 'en-US'
 timeZone = 'America/New_York'
 enableRobotsTXT = true
@@ -34,4 +34,4 @@ disableKinds = []
 [caches.images]
   dir = ':cacheDir/images'
 [params]
-  description = 'Analytics, strategy, and technology, with a specialization in sports. Explore Ryan Rickevicius’s projects, experience, and analytical work at Quinnipiac University.'
+  description = 'Ryan Rickevicius is a Business Analytics and Sport Management student at Quinnipiac University with experience in baseball and basketball analytics.'
