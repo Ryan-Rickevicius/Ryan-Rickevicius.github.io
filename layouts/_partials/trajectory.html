@@ -1,0 +1,3 @@
+<ol class="trajectory">{{ range $i, $s := hugo.Data.trajectory.stages }}
+  <li class="trajectory-stage{{ if eq $i 0 }} is-current{{ end }}"><p class="eyebrow">{{ .label }} · {{ .period }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p></li>{{ end }}
+</ol>

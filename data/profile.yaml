@@ -1,10 +1,11 @@
 name: Ryan Rickevicius
 initials: RR
-tagline: Business Analytics & Strategy | Sports Analytics | Technology & Innovation
-introduction: I study Business Analytics and Sport Management at Quinnipiac University.
-  Through sports research, scouting, and reporting, I work on turning data into information
-  people can use to make decisions.
-internship: Seeking a Summer 2027 analytics internship.
+tagline: Bridging data, strategy, technology, and business value
+introduction: I'm a Business Analytics and Sport Management student at Quinnipiac University
+  who turns data into decisions. Research, scouting, and performance analysis with four
+  baseball and basketball organizations are the foundation for a career across analytics,
+  strategy consulting, technology, and business leadership.
+internship: Seeking a Summer 2027 internship in analytics, strategy, or technology.
 email: ryan.rickevicius@qu.edu
 linkedin: https://www.linkedin.com/in/ryanrickevicius/
 github: https://github.com/Ryan-Rickevicius
@@ -28,6 +29,10 @@ experience:
   description: Analyze game film and statistical data to evaluate individual and team
     performance. Help develop postgame reports and assist with season-long tracking
     to support coaching decisions.
+  capabilities:
+  - Performance analysis
+  - Reporting
+  - Decision support
   project_refs: []
 - organization: Quinnipiac Baseball
   role: Student Manager
@@ -35,6 +40,10 @@ experience:
   description: Build pitcher scouting reports from TrackMan data, including arsenal
     tendencies, count-specific sequencing, and handedness splits. Capture and validate
     live pitch data for scouting and player-development work.
+  capabilities:
+  - Data validation
+  - Report design
+  - Opponent analysis
   project_refs:
   - "/projects/trackman-scouting"
 - organization: Quinnipiac Men's Basketball
@@ -43,6 +52,10 @@ experience:
   description: Support individual workouts and game-day operations for Quinnipiac’s
     Division I men’s basketball program. Facilitate communication among players, coaches,
     and staff in fast-paced team settings.
+  capabilities:
+  - Operations
+  - Stakeholder communication
+  - Teamwork under pressure
   project_refs: []
 - organization: Westfield Starfires
   role: Volunteer Sabermetrics Assistant
@@ -50,6 +63,10 @@ experience:
   description: Designed three data collection systems for first-pitch outcomes. Analyzed
     swing and take tendencies and delivered findings to the coaching staff during
     the May–August 2025 season.
+  capabilities:
+  - Data system design
+  - Analysis
+  - Communicating to coaches
   project_refs:
   - "/projects/first-pitch-analysis"
 skills:

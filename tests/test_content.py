@@ -50,5 +50,13 @@ class PublicationSafety(unittest.TestCase):
         v.validate_project_metadata(self.path, {'methods': 'Statistical Analysis'})
         self.assertTrue(v.ERRORS)
 
+    def test_demonstrated_capability_requires_evidence(self):
+        v.validate_capabilities(self.path, [{'title': 'Finance', 'status': 'Demonstrated', 'evidence': []}])
+        self.assertTrue(any('evidence link' in e for e in v.ERRORS))
+
+    def test_building_capability_needs_no_evidence(self):
+        v.validate_capabilities(self.path, [{'title': 'AI', 'status': 'Building', 'evidence': []}])
+        self.assertEqual(v.ERRORS, [])
+
 if __name__ == '__main__':
     unittest.main()

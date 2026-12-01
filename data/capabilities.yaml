@@ -1,0 +1,51 @@
+# Capabilities shown on the homepage and Direction page.
+# status: "Demonstrated" requires at least one evidence link to published work or
+# listed experience. Use "Building" for capabilities still in development.
+- title: Problem structuring
+  description: Turning an open question into a defined variable, a testable approach, and a decision someone can make.
+  status: Demonstrated
+  evidence:
+  - label: Quantifying the Tunnel
+    url: /projects/pitch-tunneling/
+  - label: First Pitch Decision Analysis
+    url: /projects/first-pitch-analysis/
+- title: Quantitative analysis
+  description: Statistical modeling, descriptive analysis, and data validation in R, Python, SQL, and Excel.
+  status: Demonstrated
+  evidence:
+  - label: Mixed-model research on Statcast data
+    url: /projects/pitch-tunneling/
+  - label: TrackMan data validation
+    url: /projects/trackman-scouting/
+- title: Data systems & product thinking
+  description: Designing collection systems and reports around the people who use them, not just the data available.
+  status: Demonstrated
+  evidence:
+  - label: Three first-pitch collection systems
+    url: /projects/first-pitch-analysis/
+  - label: Scouting report design
+    url: /projects/trackman-scouting/
+- title: Executive communication
+  description: Presenting findings to coaches, staff, and research audiences in a form that supports a decision.
+  status: Demonstrated
+  evidence:
+  - label: Tri-State Sport Management Summit poster
+    url: /projects/pitch-tunneling/
+  - label: Findings delivered to coaching staff
+    url: /projects/first-pitch-analysis/
+- title: Stakeholder leadership
+  description: Facilitating communication among players, coaches, and staff in fast-paced Division I settings, and supporting coaching staffs with analysis.
+  status: Demonstrated
+  evidence:
+  - label: Quinnipiac Men's Basketball
+    url: /experience/
+  - label: Wichita Falls NetBurners
+    url: /experience/
+- title: Financial & commercial analysis
+  description: "Financial modeling and the economics behind decisions: pricing, valuation, and return on investment."
+  status: Building
+  evidence: []
+- title: AI & machine learning
+  description: Predictive modeling, computer vision, and responsible applications of AI to business problems.
+  status: Building
+  evidence: []

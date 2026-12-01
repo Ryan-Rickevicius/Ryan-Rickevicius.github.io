@@ -19,6 +19,11 @@ params:
   project_type: Case Study
   methods: ["Data Collection", "Descriptive Analysis"]
   business_skills: ["Decision Support", "Stakeholder Communication"]
+  business_lens:
+    decision: "In-game decisions about how aggressive hitters should be on the first pitch."
+    stakeholders:
+      - Coaching staff
+    transferable: "Designing a data-capture process and turning it into reporting for decision-makers: the same pattern behind an operational KPI or customer-insight program."
   executive_summary: "Designed three data collection systems during my Westfield Starfires role to organize first-pitch outcomes, examine hitter and pitcher tendencies, and report findings to coaches."
   evidence_note: "This overview documents my role and approach. It does not include a public dataset, system source code, or a measured performance improvement."
   category: Reporting
@@ -37,15 +42,15 @@ params:
   embeds: []
 ---
 
-## The question
+## Situation
 
 The first pitch can shape the decisions that follow in an at-bat. With the Westfield Starfires, I worked on collecting and analyzing first-pitch outcome data to help coaches understand swing and take tendencies.
 
-## Building the data
+## Approach: building the data
 
 I designed three data collection systems that tracked first-pitch outcomes. Structuring those observations made it possible to examine hitter and pitcher tendencies by count and situation.
 
-## From analysis to reporting
+## Delivery: from analysis to the coaching staff
 
 I analyzed the data for swing and take tendencies and delivered findings to the coaching staff. The work informed coaches' in-game decisions about player aggression.
 

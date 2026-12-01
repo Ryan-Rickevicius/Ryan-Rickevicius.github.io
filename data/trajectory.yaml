@@ -1,0 +1,42 @@
+# Career trajectory shown on the Direction page and homepage.
+# Keep "now" factual. Later stages describe goals, not achievements.
+thesis: Organizations have more data than ever and too few people who can connect it to strategy, technology, and financial outcomes. I want to be one of those people, first as an analyst, then as an advisor, and eventually as a leader.
+stages:
+- label: Now
+  period: 2025 – 2028
+  title: Analytical foundation
+  description: Business Analytics and Sport Management at Quinnipiac. Research, scouting, and decision support with four baseball and basketball organizations.
+- label: Next
+  period: Early career
+  title: Analyst & consultant
+  description: Analytics, strategy consulting, and product roles across consulting firms, Fortune 500 companies, professional sports organizations, and technology companies.
+- label: Then
+  period: Mid career
+  title: Strategic leadership
+  description: Leading teams and client relationships, shaping strategy, business development, and organizational decisions.
+- label: Horizon
+  period: Long term
+  title: Executive & founder
+  description: Consulting partner, Chief Data & Analytics Officer, professional sports executive, or founder and CEO of a scalable sports analytics and technology company.
+industries:
+- name: Sports
+  note: Specialization
+  description: Where my analytical work began and where I hold a competitive edge.
+- name: Consulting
+  note: Target sector
+  description: Structured problem-solving and recommendations for senior decision-makers.
+- name: Corporate strategy
+  note: Target sector
+  description: Analytics, finance, and strategy inside large organizations.
+- name: Technology
+  note: Target sector
+  description: Data products, AI applications, and product management.
+agenda:
+- title: Financial modeling & valuation
+  description: Three-statement models, unit economics, and the financial case behind a recommendation.
+- title: Applied machine learning
+  description: Moving from descriptive and inferential statistics toward predictive models and computer vision.
+- title: Consulting case work
+  description: Hypothesis-driven problem solving, market sizing, and executive-ready storylines.
+- title: Product development
+  description: Defining a user problem, prototyping an analytical tool, and iterating with feedback.

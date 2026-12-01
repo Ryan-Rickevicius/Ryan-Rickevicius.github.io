@@ -104,6 +104,22 @@ components:
       label: Business competencies demonstrated
       type: string
       list: true
+    - name: business_lens
+      label: Business lens
+      type: object
+      description: Frames the work for business, consulting, and technology readers.
+        Describe transferable methods; do not imply a client engagement or invent results.
+      fields:
+      - name: decision
+        label: Decision supported
+        type: text
+      - name: stakeholders
+        label: Stakeholders
+        type: string
+        list: true
+      - name: transferable
+        label: Where it transfers beyond sports
+        type: text
     - name: executive_summary
       label: Executive summary
       type: text
@@ -580,6 +596,10 @@ content:
       type: string
     - name: description
       type: text
+    - name: capabilities
+      label: Capabilities applied
+      type: string
+      list: true
     - name: project_refs
       label: Related project paths
       type: string
@@ -603,6 +623,117 @@ content:
     label: Interests
     type: string
     list: true
+- name: direction
+  label: Direction page
+  type: file
+  path: content/direction/index.md
+  format: yaml-frontmatter
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: description
+    label: Search description
+    type: text
+  - name: params
+    label: Page heading
+    type: object
+    fields:
+    - name: headline
+      label: Main headline
+      type: string
+  - name: body
+    label: Introduction
+    type: rich-text
+    options:
+      format: markdown
+      media: false
+- name: trajectory
+  label: Trajectory, industries and agenda
+  type: file
+  path: data/trajectory.yaml
+  format: yaml
+  fields:
+  - name: thesis
+    label: Positioning thesis
+    type: text
+  - name: stages
+    label: Career stages
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{label}: {title}"
+    fields:
+    - name: label
+      type: string
+    - name: period
+      type: string
+    - name: title
+      type: string
+    - name: description
+      type: text
+  - name: industries
+    label: Industry focus
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+    - name: name
+      type: string
+    - name: note
+      label: Label
+      type: select
+      options:
+        values:
+        - Specialization
+        - Target sector
+    - name: description
+      type: text
+  - name: agenda
+    label: Development agenda
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+    - name: title
+      type: string
+    - name: description
+      type: text
+- name: capabilities
+  label: Capabilities
+  type: file
+  path: data/capabilities.yaml
+  format: yaml
+  list: true
+  fields:
+  - name: title
+    type: string
+    required: true
+  - name: description
+    type: text
+  - name: status
+    type: select
+    description: Use Demonstrated only when at least one evidence link points to published work or listed experience.
+    options:
+      values:
+      - Demonstrated
+      - Building
+  - name: evidence
+    label: Evidence links
+    type: object
+    list: true
+    fields:
+    - name: label
+      type: string
+    - name: url
+      label: Site path, e.g. /projects/pitch-tunneling/
+      type: string
 - name: experience
   label: Experience introduction
   type: file

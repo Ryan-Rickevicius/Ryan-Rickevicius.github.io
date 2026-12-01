@@ -71,6 +71,24 @@ def validate_project_metadata(path: Path, params: dict) -> None:
         error(path, "case_sections must be a list of title/body text mappings.")
 
 
+def validate_capabilities(path: Path, data: object) -> None:
+    """Demonstrated capabilities must point to evidence; Building ones are labeled goals."""
+    if not isinstance(data, list):
+        error(path, "capabilities must be a list.")
+        return
+    for item in data:
+        if not isinstance(item, dict) or not isinstance(item.get("title"), str) or not item["title"].strip():
+            error(path, "each capability needs a title.")
+            continue
+        if item.get("status") not in {"Demonstrated", "Building"}:
+            error(path, f"{item['title']}: status must be Demonstrated or Building.")
+        evidence = item.get("evidence") or []
+        if not isinstance(evidence, list) or any(not isinstance(e, dict) or not e.get("label") or not isinstance(e.get("url"), str) or not e["url"].startswith("/") for e in evidence):
+            error(path, f"{item['title']}: evidence entries need a label and a site path starting with /.")
+        elif item.get("status") == "Demonstrated" and not evidence:
+            error(path, f"{item['title']}: Demonstrated capabilities require at least one evidence link.")
+
+
 def error(path: Path, message: str) -> None:
     ERRORS.append(f"{path.relative_to(ROOT)}: {message}")
 
@@ -166,6 +184,9 @@ def main() -> int:
         bodies[relative] = match.group(2)
     config_path = ROOT / ".pages.yml"
     documents.append({"path": ".pages.yml", "yaml": config_path.read_text(encoding="utf-8")})
+    capabilities_path = ROOT / "data" / "capabilities.yaml"
+    if capabilities_path.is_file():
+        documents.append({"path": "data/capabilities.yaml", "yaml": capabilities_path.read_text(encoding="utf-8")})
     try:
         parsed = parse_yaml_batch(documents)
     except RuntimeError as exc:
@@ -180,6 +201,9 @@ def main() -> int:
             error(path, f"invalid YAML: {item['error']}")
             continue
         data = item["data"]
+        if path == capabilities_path:
+            validate_capabilities(path, data)
+            continue
         if not isinstance(data, dict):
             error(path, "metadata must be a mapping.")
             continue

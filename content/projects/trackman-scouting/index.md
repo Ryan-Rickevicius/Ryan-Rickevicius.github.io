@@ -19,6 +19,12 @@ params:
   project_type: Case Study
   methods: ["Data Validation", "Descriptive Analysis"]
   business_skills: ["Decision Support", "Stakeholder Communication"]
+  business_lens:
+    decision: "Opponent preparation: how a pitcher is likely to attack by count, sequence, and handedness."
+    stakeholders:
+      - Coaching staff
+      - Team analytics group
+    transferable: "Owning data quality from capture to report, the foundation of any reliable business-intelligence or competitive-intelligence function."
   executive_summary: "Capture and validate TrackMan pitch data and prepare pitcher scouting reports for Quinnipiac Baseball, organizing tendencies by arsenal, count, sequence, and handedness."
   evidence_note: "This is an overview of an ongoing team responsibility. Team datasets and scouting reports are not included, and no measured performance change is claimed."
   category: Scouting
@@ -38,15 +44,15 @@ params:
   embeds: []
 ---
 
-## The task
+## Situation
 
 As a Student Manager with Quinnipiac Baseball, I build pitcher scouting reports that support opponent preparation. The reports examine pitch arsenal tendencies, count-specific sequencing, and handedness splits.
 
-## Starting with reliable data
+## Approach: reliable data first
 
 During live games, I capture and validate TrackMan pitch-tracking data, including pitch type, velocity, and movement. Keeping that dataset clean supports the coaching staff and analytics group's scouting and player-development work.
 
-## Turning observations into a report
+## Delivery: a report built for preparation
 
 The reporting task is to organize the pitch information around questions a coaching staff can use when preparing for an opponent. Arsenal, count, sequence, and handedness provide different views of a pitcher's tendencies.
 
