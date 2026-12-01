@@ -18,6 +18,10 @@ I’m expanding my focus toward business analytics, strategy consulting, and tec
 
 My goal is to build a career that combines rigorous analysis, commercial understanding, and useful products. The work published here reflects my current experience; the broader interests guide what I want to develop next.
 
-## How I approach a problem
+## Ongoing growth
 
-Start with the decision and the people involved. Understand where the data comes from, use a method suited to the question, and explain uncertainty alongside the answer. An effective report should make the next decision clearer.
+My published work so far comes from sports. I want to keep building on my foundation in R, Python, SQL, and statistics, and to add financial modeling and machine learning through coursework and future projects.
+
+## Working together
+
+I manage several projects at once without losing the details that matter, and I work well on teams that need someone who follows through. I’m open to research collaboration, analytical projects, and conversations about internships.

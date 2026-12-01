@@ -14,7 +14,7 @@ params:
   categories: []
   career_fields: []
   industries: []
-  project_type: Case Study
+  project_type: Financial Analysis
   methods: []
   tools: []
   business_skills: []
@@ -23,50 +23,50 @@ params:
   approach: ""
   executive_summary: ""
   evidence_note: ""
+  # Hypothetical models are analytical case studies, not investment advice or realized results.
+  hypothetical: true
+  forecast_horizon: ""
   links: []
   sources: []
   downloads: []
   embeds: []
 ---
 <!-- Authoring template, not completed work. Keep draft: true until reviewed.
-     Public GitHub source is visible even when a website draft is unpublished. -->
+     Public GitHub source is visible even when a website draft is unpublished.
+     Delete any section you cannot support with real evidence. -->
 
-## Decision and commercial context
+## Decision
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- The commercial or investment decision the model informs. -->
 
-## Historical data and sources
+## Sources
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Every data source, with dates. Cite filings or public datasets. -->
 
-## Model assumptions
+## Assumptions
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Key drivers and where each value comes from. -->
 
-## Model construction
+## Method
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Model structure. In Excel, keep inputs, calculations, and outputs on separate tabs. -->
 
-## Scenarios and sensitivity
+## Forecast horizon
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Period covered and why. -->
 
-## Validation
+## Scenarios
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Base, optimistic, and conservative cases, with the assumptions that differ. -->
 
-## Findings and recommendation
+## Sensitivity analysis
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Which inputs move the answer most (tornado chart or data table). -->
 
-## Forecast versus realized impact
+## Risks
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- What could invalidate the model. -->
 
-## Risks and limitations
+## Decision and recommendation
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
-
-## Reproduction instructions
-
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- What the results imply, stated as analysis rather than advice. -->

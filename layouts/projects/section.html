@@ -1,4 +1,5 @@
 {{ define "main" }}
 <div class="wrap page-shell"><header class="page-header"><p class="eyebrow">Work, with context</p><h1>{{ .Title }}</h1><p class="page-intro">{{ .Summary | plainify }}</p></header><div class="section-intro prose">{{ .Content }}</div>
+{{ partial "focus-collections.html" (dict "projects" .RegularPages) }}
 {{ partial "collection.html" (dict "page" . "projects" .RegularPages.ByWeight "isProject" true) }}
 </div>{{ end }}

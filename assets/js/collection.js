@@ -6,7 +6,7 @@
   const items = [...results.querySelectorAll('[data-item]')];
   const count = root.querySelector('[data-result-count]');
   const empty = root.querySelector('[data-empty]');
-  const facets = ['category', 'career', 'industry', 'method', 'type', 'status'];
+  const facets = ['category', 'career', 'industry', 'method', 'type', 'status', 'sport'];
   const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const values = (item, key) => (item.dataset[key] || '').split('|').filter(Boolean);
   facets.forEach(key => {

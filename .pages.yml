@@ -104,6 +104,80 @@ components:
       label: Business competencies demonstrated
       type: string
       list: true
+    - name: sport
+      label: Sport (projects)
+      type: string
+    - name: sports_domain
+      label: Sports domain
+      type: select
+      options:
+        values: [Performance, Business]
+      description: Performance (shot quality, lineups, pitch design, valuation) or Business (ticketing, attendance, sponsorship, media, franchise value).
+    - name: data_boundary
+      label: Data type
+      type: select
+      options:
+        values: [Public, Approved anonymized, Synthetic]
+      description: Never publish team or NDA data.
+    - name: article_type
+      label: Article type (research and writing)
+      type: select
+      options:
+        values: [Brief, Executive note, Strategy note, Methodology, Visualization study, Research paper]
+    - name: key_findings
+      label: Key findings
+      type: string
+      list: true
+    - name: implications
+      label: Implications
+      type: text
+    - name: hypothetical
+      label: Hypothetical model (finance)
+      type: boolean
+      default: false
+      description: Shows a notice that this is an analytical case study, not investment advice or realized results.
+    - name: forecast_horizon
+      label: Forecast horizon (finance)
+      type: string
+    - name: baseline
+      label: Baseline compared against (AI/ML)
+      type: string
+    - name: decision_metric
+      label: Decision-aligned metric (AI/ML)
+      type: string
+    - name: proposed_metrics
+      label: Proposed metrics (product)
+      type: string
+      list: true
+    - name: observed_results
+      label: Observed results (product; only real measurements)
+      type: string
+      list: true
+    - name: deliverables
+      label: Deliverables
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{type}: {title}"
+      description: Add only deliverables that exist. Projects do not need every type.
+      fields:
+      - name: type
+        type: select
+        required: true
+        options:
+          values: [Executive summary, Consulting deck, Technical report, Interactive dashboard, Working app, Source code, Financial model, Implementation roadmap, LinkedIn summary]
+      - name: title
+        type: string
+      - name: file
+        label: Upload file
+        type: file
+        options:
+          media: documents
+          rename: safe
+      - name: url
+        label: Or HTTPS link
+        type: string
     - name: executive_summary
       label: Executive summary
       type: text
@@ -596,9 +670,33 @@ content:
     - name: label
       type: string
     - name: items
-      label: Tools or skills
-      type: string
+      label: Skills
+      type: object
       list: true
+      fields:
+      - name: name
+        type: string
+        required: true
+      - name: link
+        label: Evidence page (optional, e.g. /projects/pitch-tunneling/)
+        type: string
+  - name: resume_variants
+    label: Role-specific resume versions
+    type: object
+    list: true
+    description: Shown only when the PDF exists. Leave empty until a real file is uploaded.
+    fields:
+    - name: label
+      type: string
+      required: true
+    - name: file
+      type: file
+      required: true
+      options:
+        media: resume
+        extensions:
+        - pdf
+        rename: safe
   - name: interests
     label: Interests
     type: string

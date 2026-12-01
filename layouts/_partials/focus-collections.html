@@ -1,0 +1,14 @@
+{{- /* Show only collections with published work, so no view is empty or misleading. */ -}}
+{{- $projects := .projects -}}
+{{- $links := slice -}}
+{{- range hugo.Data.collections -}}
+  {{- $c := . -}}{{- $n := 0 -}}
+  {{- range $projects -}}
+    {{- $cats := (.Params.categories | default slice) | append (.Params.primary_category | default "") -}}
+    {{- if or (and (eq $c.facet "career") (in (.Params.career_fields | default slice) $c.value)) (and (eq $c.facet "category") (in $cats $c.value)) (and (eq $c.facet "sport") (eq .Params.sport $c.value)) -}}{{- $n = add $n 1 -}}{{- end -}}
+  {{- end -}}
+  {{- if gt $n 0 -}}{{- $links = $links | append (dict "label" $c.label "url" (printf "%s?%s=%s" ("projects/" | relURL) $c.facet (urlquery $c.value)) "n" $n) -}}{{- end -}}
+{{- end -}}
+{{- with $links -}}
+<nav class="focus-collections" aria-label="Browse projects by focus"><span class="eyebrow">Browse by focus</span><ul>{{ range . }}<li><a href="{{ .url }}">{{ .label }} <span class="focus-count">{{ .n }}</span></a></li>{{ end }}</ul></nav>
+{{- end -}}

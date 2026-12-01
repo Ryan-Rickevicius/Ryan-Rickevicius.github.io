@@ -1,0 +1,24 @@
+# Recruiter-facing views of the single project list. Each is a stable URL:
+# /projects/?<facet>=<value>. A view only appears once it has published work.
+# facet: career (career_fields), category (primary_category/categories), or sport.
+- label: Consulting
+  facet: career
+  value: Strategy & Consulting
+- label: Business analytics
+  facet: career
+  value: Business Analytics
+- label: Basketball
+  facet: sport
+  value: Basketball
+- label: Baseball
+  facet: sport
+  value: Baseball
+- label: Product management
+  facet: category
+  value: Product & Technology
+- label: AI and machine learning
+  facet: category
+  value: AI & Machine Learning
+- label: Finance
+  facet: category
+  value: Finance & Commercial Analytics

@@ -23,54 +23,56 @@ params:
   approach: ""
   executive_summary: ""
   evidence_note: ""
+  business_lens:
+    decision: ""
+    stakeholders: []
+    transferable: ""
   links: []
   sources: []
   downloads: []
   embeds: []
 ---
 <!-- Authoring template, not completed work. Keep draft: true until reviewed.
-     Public GitHub source is visible even when a website draft is unpublished. -->
+     Public GitHub source is visible even when a website draft is unpublished.
+     Delete any section you cannot support with real evidence. -->
+<!-- Dashboards: lead with a KPI hierarchy, add context (targets, prior period, benchmarks), keep filters few, and write the takeaway next to each chart. -->
 
-## Decision and stakeholders
+## 1. Problem
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- One or two sentences on the business problem. -->
 
-## Research questions and hypotheses
+## 2. Decision-maker and stakeholders
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Who makes the decision, who is affected, and what they need to know. -->
 
-## Data and sources
+## 3. Metrics
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- The KPI hierarchy: one primary metric, supporting metrics, and guardrails. -->
 
-## Methodology
+## 4. Data
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Sources, period, grain, cleaning steps, and known quality issues. -->
 
-## Validation
+## 5. Analytical approach
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Methods and why they fit. Link the notebook or repository. -->
 
-## Findings
+## 6. Key findings
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- State each finding as a conclusion, with the evidence behind it. -->
 
-## Recommendations and alternatives
+## 7. Proposed action
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- The recommendation, with alternatives considered. -->
 
-## Impact and assumptions
+## 8. Estimated impact
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Label as estimated. Show the assumptions and range, not a single point. -->
 
-## Implementation
+## 9. Limitations
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- What could make the finding wrong. -->
 
-## Limitations and next steps
+## 10. Implementation and monitoring
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
-
-## Reproduction instructions
-
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Owner, rollout steps, and the metrics that would confirm or reverse the decision. -->

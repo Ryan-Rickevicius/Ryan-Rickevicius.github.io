@@ -11,6 +11,7 @@ A Hugo portfolio connecting verified sports research and decision-support experi
 Sign into Pages CMS with GitHub and open this repository. **Projects**, **Research & Insights**, **Homepage**, **About**, **Experience introduction**, **Resume introduction**, **Contact**, and **Profile, experience and resume** edit the underlying source files. The existing GitHub App connection requires the owner's authorization only if it has not already been connected.
 
 - [Project system and maintenance](docs/PROJECT-SYSTEM.md): metadata, filtering, case studies, profile, resume, and testing.
+- [Writing and deliverable standards](docs/WRITING-STANDARDS.md), [visualization standards](docs/VISUALIZATION-STANDARDS.md), and the [flagship roadmap](docs/ROADMAP.md) (planning only, not on the site).
 - [Media and publication guide](docs/CONTENT-GUIDE.md): uploads, supported embeds, scheduling, and previews.
 - [Implementation report](docs/IMPLEMENTATION-REPORT.md): scope, factual basis, validation, limitations, and rollback.
 - [Executive summary](docs/templates/EXECUTIVE-SUMMARY.md) and [technical documentation](docs/templates/TECHNICAL-DOCUMENTATION.md) authoring aids.
@@ -27,7 +28,7 @@ hugo --gc --minify
 python3 scripts/check_site.py public
 ```
 
-For unfinished work use `hugo server --buildDrafts --buildFuture`. Create a new project with `hugo new content --kind project projects/my-project/index.md`; specialized kinds are `consulting`, `sports`, `product`, and `finance`. All begin as drafts. A project marked Planned cannot be published.
+For unfinished work use `hugo server --buildDrafts --buildFuture`. Create a new project with `hugo new content --kind project projects/my-project/index.md`; specialized kinds are `consulting`, `sports`, `product`, `ml`, and `finance`; writing kinds are `blog` and `research`. All begin as drafts. A project marked Planned cannot be published.
 
 The **Check portfolio** workflow installs isolated browser-testing dependencies and verifies production output, project discovery, mobile navigation, responsive layouts, and automated accessibility checks. See its pinned tool versions in `.github/workflows/check.yml`. Production assets do not include these dependencies.
 

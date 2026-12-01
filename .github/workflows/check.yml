@@ -43,9 +43,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/template-check"
           cp -a . "$RUNNER_TEMP/template-check/"
           cd "$RUNNER_TEMP/template-check"
-          for kind in project consulting sports product finance; do
+          for kind in project consulting sports product ml finance; do
             hugo new content --kind "$kind" "projects/template-$kind/index.md"
           done
+          hugo new content --kind blog blog/template-brief/index.md
+          hugo new content --kind research blog/template-research/index.md
           python3 scripts/validate_content.py .
           hugo --buildDrafts --buildFuture --destination "$RUNNER_TEMP/template-preview"
       - name: Install isolated browser test tools
