@@ -1,7 +1,7 @@
 ---
 title: Contact
-description: Connect with Ryan Rickevicius about analytics opportunities, research, sports, and technology projects.
+description: Contact Ryan Rickevicius about internships, research, and analytics work.
 params:
-  headline: Let’s talk about your next question.
+  headline: Get in touch
 ---
-I’m interested in conversations about business analytics, strategy, sports analytics, and technology. Reach out about internships, research collaboration, analytical projects, or professional networking.
+I’m looking for a Summer 2027 internship in analytics, strategy, or technology. I’m also happy to talk about my research or answer questions about my work. Email is the fastest way to reach me.

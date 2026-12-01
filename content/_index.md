@@ -1,9 +1,9 @@
 ---
 title: Ryan Rickevicius
-description: "Ryan Rickevicius: Business Analytics and Sport Management student at Quinnipiac University. Explore case studies in analytics, strategy, and decision support, with a specialization in sports."
-summary: "Bridging data, strategy, technology, and business value, with a specialization in sports."
+description: "Ryan Rickevicius is a Business Analytics and Sport Management student at Quinnipiac University with experience in baseball and basketball analytics."
+summary: "Business Analytics and Sport Management student at Quinnipiac University."
 draft: false
 params:
-  eyebrow: Analytics · Strategy · Technology
-  headline: Turning data into decisions that create value.
+  eyebrow: Business Analytics · Quinnipiac University
+  headline: I use data to help people make better decisions.
 ---

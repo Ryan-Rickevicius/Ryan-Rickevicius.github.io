@@ -1,45 +1,45 @@
-# Capabilities shown on the homepage and Direction page.
+# Skills shown on the homepage and Goals page.
 # status: "Demonstrated" requires at least one evidence link to published work or
-# listed experience. Use "Growth area" for capabilities not yet shown in published work.
-- title: Problem structuring
-  description: Turning an open question into a defined variable, a testable approach, and a decision someone can make.
+# listed experience. Use "Growth area" for skills not yet shown in published work.
+- title: Problem definition
+  description: Turning a broad question into something specific I can measure and test.
   status: Demonstrated
   evidence:
-  - label: Quantifying the Tunnel research
+  - label: Quantifying the Tunnel
     url: /projects/pitch-tunneling/
-- title: Quantitative analysis
-  description: Statistical modeling, descriptive analysis, and data validation in R, Python, SQL, and Excel.
+- title: Statistical analysis
+  description: Statistical modeling and data validation in R, Python, SQL, and Excel.
   status: Demonstrated
   evidence:
-  - label: Mixed-model research on public Statcast data
+  - label: Quantifying the Tunnel
     url: /projects/pitch-tunneling/
-  - label: Analytics roles
+  - label: Experience
     url: /experience/
-- title: Data systems & product thinking
-  description: Designing collection systems and reports around the people who use them, not just the data available.
+- title: Data collection and reporting
+  description: Setting up data collection and building reports that coaches and staff use.
   status: Demonstrated
   evidence:
-  - label: Data collection and validation roles
+  - label: Experience
     url: /experience/
-- title: Executive communication
-  description: Presenting findings to coaches, staff, and research audiences in a form that supports a decision.
+- title: Presenting findings
+  description: Explaining results to coaching staffs and to research audiences.
   status: Demonstrated
   evidence:
-  - label: Tri-State Sport Management Summit poster
+  - label: Research poster
     url: /projects/pitch-tunneling/
-  - label: Reporting to coaching staffs
+  - label: Experience
     url: /experience/
-- title: Stakeholder leadership
-  description: Facilitating communication among players, coaches, and staff in fast-paced Division I settings, and supporting coaching staffs with analysis.
+- title: Teamwork and communication
+  description: Coordinating with players, coaches, and staff in a Division I program.
   status: Demonstrated
   evidence:
-  - label: Division I operations role
+  - label: Experience
     url: /experience/
-- title: Financial & commercial analysis
-  description: "Financial modeling and the economics behind decisions: pricing, valuation, and return on investment."
+- title: Financial analysis
+  description: I’ve used Excel for financial modeling and want to go further into pricing and valuation.
   status: Growth area
   evidence: []
-- title: AI & machine learning
-  description: Predictive modeling, computer vision, and responsible applications of AI to business problems.
+- title: Machine learning
+  description: I’m most interested in what a model changes about a business decision, and want to move into predictive work.
   status: Growth area
   evidence: []

@@ -1,23 +1,23 @@
-# Direction page: positioning thesis, industry focus, and long-term growth areas.
-thesis: Organizations have more data than ever and too few people who can connect it to strategy, technology, and financial outcomes. I want to be one of those people, first as an analyst, then as an advisor, and eventually as a leader.
+# Goals page: short statement, industries, and skills to develop.
+thesis: Plenty of organizations have good data and still make decisions without it. I want to work on closing that gap.
 industries:
 - name: Sports
-  note: Specialization
-  description: Where my analytical work began and where I hold a competitive edge.
+  note: Experience
+  description: Where all of my analytics experience so far comes from.
 - name: Consulting
-  note: Target sector
-  description: Structured problem-solving and recommendations for senior decision-makers.
+  note: Interest
+  description: Helping clients work through business problems and decide what to do.
 - name: Corporate strategy
-  note: Target sector
-  description: Analytics, finance, and strategy inside large organizations.
+  note: Interest
+  description: Analytics and planning work inside a large company.
 - name: Technology
-  note: Target sector
+  note: Interest
   description: Data products, AI applications, and product management.
-# Long-term growth areas. These are interests, not current or scheduled projects.
+# Skills to develop. These are interests, not current or scheduled projects.
 agenda:
-- title: Financial modeling & valuation
-  description: Understanding the financial case behind a recommendation, from unit economics to valuation.
-- title: Applied machine learning
-  description: Extending a statistics foundation toward predictive modeling and AI applications.
+- title: Financial modeling and valuation
+  description: Building the financial case behind a recommendation.
+- title: Machine learning
+  description: Going beyond regression into predictive models.
 - title: Product development
-  description: Turning analysis into tools people use, starting from a clear user problem.
+  description: Building analytical tools around what users actually need.
