@@ -1,5 +1,14 @@
+{{- /* Chart and image figure. See docs/VISUALIZATION-STANDARDS.md.
+   Required: src, alt. Recommended for charts: title (conclusion), takeaway, source, sample, date. */ -}}
 {{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- if not (strings.TrimSpace $alt) -}}{{ errorf "Figure %q in %s needs alt text describing what the chart shows" $src .Page.File.Path }}{{- end -}}
 {{- $media := partial "resolve-media.html" (dict "page" .Page "path" $src) -}}
 {{- if $media.valid -}}
-<figure class="content-figure{{ if eq (.Get "wide") "true" }} content-figure--wide{{ end }}"><img src="{{ $media.url | safeURL }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async">{{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+<figure class="content-figure{{ if eq (.Get "wide") "true" }} content-figure--wide{{ end }}">
+  {{- with .Get "title" }}<p class="figure-title">{{ . }}</p>{{ end -}}
+  <img src="{{ $media.url | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- $meta := slice -}}{{- with .Get "source" }}{{ $meta = $meta | append (printf "Source: %s" .) }}{{ end -}}{{- with .Get "sample" }}{{ $meta = $meta | append (printf "Sample: %s" .) }}{{ end -}}{{- with .Get "date" }}{{ $meta = $meta | append (printf "Data as of %s" .) }}{{ end -}}
+  {{- if or (.Get "caption") (.Get "takeaway") $meta -}}<figcaption>{{ with .Get "takeaway" }}<strong>{{ . }}</strong> {{ end }}{{ with .Get "caption" }}{{ . }}{{ end }}{{ with $meta }}<span class="figure-meta">{{ delimit . " · " }}</span>{{ end }}</figcaption>{{- end -}}
+</figure>
 {{- else -}}{{ errorf "Cannot resolve figure %q in %s" $src .Page.File.Path }}{{- end -}}

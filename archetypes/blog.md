@@ -1,37 +1,42 @@
 ---
 title: "{{ replace .File.ContentBaseName `-` ` ` | title }}"
 description: ""
-summary: "A short explanation of the question this article addresses."
+summary: "One sentence stating the main finding."
 publishDate: "{{ now.Format "2006-01-02T15:04:05" }}"
 draft: true
 tags: []
 params:
-  category: Analysis
+  # Brief, Executive note, Strategy note, Methodology, or Visualization study.
+  # Use `hugo new content --kind research` for a formal research paper.
+  article_type: Brief
+  primary_category: ""
+  industries: []
+  methods: []
   tools: []
   featured: false
+  key_findings: []
+  implications: ""
+  sources: []
   cover: ""
   cover_alt: ""
   cover_caption: ""
   downloads: []
   embeds: []
 ---
+<!-- Lead with the conclusion. Use headings that state findings, not topics. -->
 
 ## The question
 
-Explain the question or decision that motivated the work.
+<!-- The question or decision that motivated this piece. -->
 
-## Data and approach
+## What the data shows
 
-Describe the source, period, preparation, and methods.
+<!-- The evidence, with charts that follow docs/VISUALIZATION-STANDARDS.md. -->
 
-## Findings
+## What it means
 
-Present the evidence and explain what the results show.
+<!-- Implications for the decision-maker. -->
 
 ## Limitations
 
-Explain what remains uncertain and what you would do next.
-
-## Sources
-
-Link to the data, research, and available analysis materials.
+<!-- What remains uncertain. -->

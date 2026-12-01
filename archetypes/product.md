@@ -14,7 +14,7 @@ params:
   categories: []
   career_fields: []
   industries: []
-  project_type: Case Study
+  project_type: Software Product
   methods: []
   tools: []
   business_skills: []
@@ -23,50 +23,54 @@ params:
   approach: ""
   executive_summary: ""
   evidence_note: ""
+  # Keep proposed metrics and observed results separate. Do not invent user research.
+  proposed_metrics: []
+  observed_results: []
   links: []
   sources: []
   downloads: []
   embeds: []
 ---
 <!-- Authoring template, not completed work. Keep draft: true until reviewed.
-     Public GitHub source is visible even when a website draft is unpublished. -->
+     Public GitHub source is visible even when a website draft is unpublished.
+     Delete any section you cannot support with real evidence. -->
 
-## User problem and target users
+## A. Product overview
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- What it is, who it is for, and its current state (prototype, beta, in use). -->
 
-## User research actually conducted
+## B. Problem discovery
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- How the problem was identified. Only describe research you actually did. -->
 
-## Existing alternatives
+## C. Target users
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Primary and secondary users and their jobs to be done. -->
 
-## Requirements and scope
+## D. Requirements
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Must-have and nice-to-have requirements, and what is out of scope. -->
 
-## Prototype and architecture
+## E. Prioritization
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- How features were ranked (impact, effort, risk) and what was cut. -->
 
-## Development and testing
+## F. Design
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Key screens or flows, with screenshots of the real product. -->
 
-## Observed adoption and success metrics
+## G. Architecture
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Stack, data flow, and important engineering decisions. Link the repository. -->
 
-## Roadmap and commercialization assumptions
+## H. Metrics
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Proposed success metrics versus observed results, clearly separated. -->
 
-## Risks and limitations
+## I. Commercialization
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Pricing or adoption assumptions, labeled as assumptions. -->
 
-## Demo and source documentation
+## J. Roadmap
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Next releases and what would decide them. -->

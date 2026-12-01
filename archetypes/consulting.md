@@ -14,7 +14,7 @@ params:
   categories: []
   career_fields: []
   industries: []
-  project_type: Case Study
+  project_type: Consulting Report
   methods: []
   tools: []
   business_skills: []
@@ -23,50 +23,55 @@ params:
   approach: ""
   executive_summary: ""
   evidence_note: ""
+  business_lens:
+    decision: ""
+    stakeholders: []
+    transferable: ""
   links: []
   sources: []
   downloads: []
   embeds: []
 ---
 <!-- Authoring template, not completed work. Keep draft: true until reviewed.
-     Public GitHub source is visible even when a website draft is unpublished. -->
+     Public GitHub source is visible even when a website draft is unpublished.
+     Delete any section you cannot support with real evidence. -->
 
-## Situation and complication
+## Situation
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- The context the decision-maker already agrees with. -->
 
-## Key decision
+## Complication
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- What changed or what is at risk. -->
 
-## Hypotheses and issue structure
+## Key question
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- The single question the work answers. -->
 
-## Data and sources
+## Issue tree and hypotheses
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- How the question breaks down, and the hypotheses tested. -->
 
-## Analysis and validation
+## Data and analysis
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Sources and methods for each branch. Link the model or deck. -->
 
 ## Strategic alternatives
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Options considered, with criteria and trade-offs. -->
 
 ## Recommendation
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- The answer first, then the three to five supporting points. -->
 
-## Financial assumptions and scenarios
+## Estimated impact
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
-
-## Implementation roadmap
-
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Label as estimated, with assumptions and a range. -->
 
 ## Risks and limitations
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- What could go wrong and what the analysis cannot show. -->
+
+## Implementation roadmap
+
+<!-- Phases, owners, and the metrics to monitor. -->

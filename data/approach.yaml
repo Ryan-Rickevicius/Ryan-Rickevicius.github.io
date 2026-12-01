@@ -1,0 +1,17 @@
+# The 8-step problem-solving approach shown on About.
+- title: Start with the decision
+  description: Who needs an answer, by when, and what would they do differently?
+- title: Define the question and metrics
+  description: Turn the decision into a measurable question with a clear success metric.
+- title: Understand the data
+  description: Where it comes from, how it was collected, and what is missing.
+- title: Choose the method
+  description: The simplest approach that can answer the question.
+- title: Validate
+  description: Check against a baseline, held-out data, and common sense.
+- title: Interpret in context
+  description: What the result means here, and how certain it is.
+- title: Recommend and communicate
+  description: Lead with the answer and explain it in the audience’s terms.
+- title: Evaluate results
+  description: Track what happened after the decision and learn from it.

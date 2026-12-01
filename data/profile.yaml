@@ -50,22 +50,43 @@ experience:
     swing and take tendencies and delivered findings to the coaching staff during
     the May–August 2025 season.
   project_refs: []
+# Skills grouped by domain. Add a link only when a public page shows the skill in use.
+# No proficiency bars or logo walls.
 skills:
-- label: Programming & analysis
+- label: Technical and analytical
   items:
-  - R
-  - Python
-  - SQL
-- label: Business tools
+  - name: R
+  - name: Python
+  - name: SQL
+  - name: Statistical modeling (GLMM)
+    link: /projects/pitch-tunneling/
+  - name: Data validation
+    link: /experience/
+- label: Financial and commercial
   items:
-  - Microsoft Excel
-  - Financial modeling
-  - Pivot Tables
-- label: Sports data & reporting
+  - name: Excel financial modeling
+  - name: Pivot tables
+- label: Product and technology
   items:
-  - TrackMan
-  - Scouting reports
-  - Data validation
+  - name: Data collection system design
+    link: /experience/
+  - name: Microsoft Access
+- label: Communication
+  items:
+  - name: Research poster presentation
+    link: /projects/pitch-tunneling/
+  - name: Postgame and scouting reports
+    link: /experience/
+  - name: PowerPoint
+- label: Sports-specific
+  items:
+  - name: TrackMan
+    link: /experience/
+  - name: MLB Statcast
+    link: /projects/pitch-tunneling/
+  - name: Game film analysis
+    link: /experience/
+resume_variants: []
 interests:
 - Marathon running
 - Ultimate frisbee

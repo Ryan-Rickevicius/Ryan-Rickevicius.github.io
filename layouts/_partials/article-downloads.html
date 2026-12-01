@@ -1,9 +1,26 @@
+{{- /* Deliverables & code: links, typed deliverables, and downloads. Projects need not have every type. */ -}}
 {{- $page := . -}}
-{{- with .Params.downloads -}}
-<section class="article-downloads" aria-labelledby="downloads-heading">
-  <h2 id="downloads-heading">Sources &amp; deliverables</h2>
+{{- $p := .Params -}}
+{{- if or $p.links $p.deliverables $p.downloads -}}
+<section class="article-downloads" id="resources" aria-labelledby="downloads-heading">
+  <h2 id="downloads-heading">Deliverables &amp; code</h2>
+  {{- with $p.links }}<nav class="deliverable-actions" aria-label="Project links">{{ range . }}{{ if and .title .url }}<a class="button button-outline" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} <span aria-hidden="true">↗</span></a>{{ end }}{{ end }}</nav>{{ end }}
   <div class="download-list">
-  {{- range . -}}
+  {{- range $p.deliverables -}}
+    {{- $href := "" -}}{{- $external := false -}}{{- $ext := "" -}}
+    {{- with .file -}}
+      {{- $media := partial "resolve-media.html" (dict "page" $page "path" .) -}}
+      {{- if $media.valid -}}{{- $href = $media.url -}}{{- $external = $media.external -}}{{- $ext = upper (strings.TrimPrefix "." (path.Ext .)) -}}{{- else -}}{{- errorf "Cannot resolve deliverable %q in %s" . $page.File.Path -}}{{- end -}}
+    {{- else -}}{{- with .url -}}{{- $href = . -}}{{- $external = true -}}{{- end -}}{{- end -}}
+    {{- if $href -}}
+      <a class="download-row" href="{{ $href | safeURL }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ else }} download{{ end }}>
+        <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v6h5M8 13h8M8 17h6"/></svg></span>
+        <span><strong>{{ .title | default .type }}</strong><small>{{ .type }}{{ with $ext }} · {{ . }}{{ end }}{{ if $external }} · Opens in a new tab{{ end }}</small></span>
+        <span class="download-arrow" aria-hidden="true">{{ if $external }}↗{{ else }}↓{{ end }}</span>
+      </a>
+    {{- end -}}
+  {{- end -}}
+  {{- range $p.downloads -}}
     {{- $file := .file | default "" -}}
     {{- $media := partial "resolve-media.html" (dict "page" $page "path" $file) -}}
     {{- if $media.valid -}}

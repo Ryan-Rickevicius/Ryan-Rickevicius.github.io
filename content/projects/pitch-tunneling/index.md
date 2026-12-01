@@ -17,6 +17,8 @@ params:
   career_fields: [Sports Analytics, Business Analytics]
   industries: [Sports]
   sport: Baseball
+  sports_domain: Performance
+  data_boundary: Public
   project_type: Research
   methods: ["Statistical Modeling", "Statistical Analysis"]
   business_skills: ["Research Communication", "Problem Definition"]

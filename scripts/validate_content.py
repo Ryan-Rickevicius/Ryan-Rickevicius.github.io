@@ -24,6 +24,10 @@ EASTERN = ZoneInfo("America/New_York")
 ERRORS: list[str] = []
 CATEGORIES = {"Strategy & Consulting", "Business Analytics", "Sports Analytics", "AI & Machine Learning", "Product & Technology", "Finance & Commercial Analytics"}
 STATUSES = {"Completed", "Ongoing", "Prototype", "Planned"}
+SPORTS_DOMAINS = {"Performance", "Business"}
+DATA_BOUNDARIES = {"Public", "Approved anonymized", "Synthetic"}
+ARTICLE_TYPES = {"Brief", "Executive note", "Strategy note", "Methodology", "Visualization study", "Research paper"}
+DELIVERABLE_TYPES = {"Executive summary", "Consulting deck", "Technical report", "Interactive dashboard", "Working app", "Source code", "Financial model", "Implementation roadmap", "LinkedIn summary"}
 
 
 def validate_project(path: Path, data: dict) -> None:
@@ -66,9 +70,49 @@ def validate_project_metadata(path: Path, params: dict) -> None:
                     error(path, f"{field} requires an HTTPS destination without credentials.")
             except ValueError:
                 error(path, f"{field} contains an invalid URL.")
+    for field, allowed in (("sports_domain", SPORTS_DOMAINS), ("data_boundary", DATA_BOUNDARIES), ("article_type", ARTICLE_TYPES)):
+        if params.get(field) not in (None, "") and params.get(field) not in allowed:
+            error(path, f"{field} must be one of: {', '.join(sorted(allowed))}.")
+    for field in ("key_findings", "proposed_metrics", "observed_results"):
+        value = params.get(field, [])
+        if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
+            error(path, f"{field} must be a list of nonempty strings.")
+    deliverables = params.get("deliverables", [])
+    if not isinstance(deliverables, list):
+        error(path, "deliverables must be a list.")
+    else:
+        for entry in deliverables:
+            if not isinstance(entry, dict) or entry.get("type") not in DELIVERABLE_TYPES:
+                error(path, f"each deliverable needs a type from: {', '.join(sorted(DELIVERABLE_TYPES))}.")
+                continue
+            file, url = entry.get("file"), entry.get("url")
+            if file:
+                if not isinstance(file, str) or not resource_exists(file, path):
+                    error(path, f"deliverable file does not exist: {file}")
+            elif not isinstance(url, str) or urlsplit(url).scheme != "https":
+                error(path, "each deliverable needs an existing file or an HTTPS url.")
     sections = params.get("case_sections", [])
     if not isinstance(sections, list) or any(not isinstance(s, dict) or not isinstance(s.get("title"), str) or not isinstance(s.get("body", ""), str) for s in sections):
         error(path, "case_sections must be a list of title/body text mappings.")
+
+
+def validate_profile(path: Path, data: object) -> None:
+    """Skills link only to site paths; resume variants must be real files."""
+    if not isinstance(data, dict):
+        error(path, "profile must be a mapping.")
+        return
+    for group in data.get("skills") or []:
+        for item in (group or {}).get("items") or []:
+            if isinstance(item, dict):
+                if not item.get("name") or (item.get("link") and not str(item["link"]).startswith("/")):
+                    error(path, "linked skills need a name and a site path starting with /.")
+            elif not isinstance(item, str) or not item.strip():
+                error(path, "skills must be text or name/link pairs.")
+    for variant in data.get("resume_variants") or []:
+        if not isinstance(variant, dict) or not variant.get("label") or not variant.get("file"):
+            error(path, "each resume variant needs a label and file.")
+        elif not resource_exists(str(variant["file"]), path):
+            error(path, f"resume variant file does not exist: {variant['file']}")
 
 
 def error(path: Path, message: str) -> None:
@@ -166,6 +210,8 @@ def main() -> int:
         bodies[relative] = match.group(2)
     config_path = ROOT / ".pages.yml"
     documents.append({"path": ".pages.yml", "yaml": config_path.read_text(encoding="utf-8")})
+    profile_path = ROOT / "data" / "profile.yaml"
+    documents.append({"path": "data/profile.yaml", "yaml": profile_path.read_text(encoding="utf-8")})
     try:
         parsed = parse_yaml_batch(documents)
     except RuntimeError as exc:
@@ -182,6 +228,9 @@ def main() -> int:
         data = item["data"]
         if not isinstance(data, dict):
             error(path, "metadata must be a mapping.")
+            continue
+        if path == profile_path:
+            validate_profile(path, data)
             continue
         if path == config_path:
             for key in ("media", "content"):

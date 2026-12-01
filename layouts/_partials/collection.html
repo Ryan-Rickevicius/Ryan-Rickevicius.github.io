@@ -8,6 +8,7 @@
       <label>Method<select aria-label="Method" name="method"><option value="">All methods</option></select></label>
       <label>Type<select aria-label="Type" name="type"><option value="">All types</option></select></label>
       {{ if $isProject }}<label>Status<select aria-label="Status" name="status"><option value="">All statuses</option></select></label>{{ end }}
+      {{ if $isProject }}<label>Sport<select aria-label="Sport" name="sport"><option value="">All sports</option></select></label>{{ end }}
     </div></details>
     <div class="filter-footer"><p data-result-count role="status" aria-live="polite" aria-atomic="true"></p><button type="reset" class="text-button">Clear filters</button><button type="button" class="text-button" data-share>Copy filtered link</button></div>
   </form>
@@ -16,7 +17,7 @@
     {{ range $projects }}
     {{ $categories := .Params.categories | default slice }}{{ with .Params.primary_category }}{{ $categories = $categories | append . }}{{ else }}{{ with .Params.category }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
     {{ $search := printf "%s %s %s %s %s %s %s %s" .Title (.Summary | plainify) .Plain (delimit (.Params.tools | default slice) " ") (delimit (.Params.business_skills | default slice) " ") (delimit (.Params.tags | default slice) " ") (delimit $categories " ") (delimit (.Params.methods | default slice) " ") }}
-    <div class="collection-item" data-item data-title="{{ .Title }}" data-search="{{ $search }}" data-category="{{ delimit (uniq $categories) "|" }}" data-career="{{ delimit (.Params.career_fields | default slice) "|" }}" data-industry="{{ delimit (.Params.industries | default slice) "|" }}" data-method="{{ delimit (.Params.methods | default slice) "|" }}" data-type="{{ .Params.project_type | default .Params.category }}" data-status="{{ .Params.status }}" data-featured="{{ .Params.featured | default false }}" data-weight="{{ .Weight }}" data-published="{{ .PublishDate.Unix }}" data-updated="{{ .Lastmod.Unix }}">
+    <div class="collection-item" data-item data-title="{{ .Title }}" data-search="{{ $search }}" data-category="{{ delimit (uniq $categories) "|" }}" data-career="{{ delimit (.Params.career_fields | default slice) "|" }}" data-industry="{{ delimit (.Params.industries | default slice) "|" }}" data-method="{{ delimit (.Params.methods | default slice) "|" }}" data-type="{{ .Params.project_type | default .Params.article_type | default .Params.category }}" data-sport="{{ .Params.sport }}" data-status="{{ .Params.status }}" data-featured="{{ .Params.featured | default false }}" data-weight="{{ .Weight }}" data-published="{{ .PublishDate.Unix }}" data-updated="{{ .Lastmod.Unix }}">
       {{ if $isProject }}{{ partial "project-card.html" . }}{{ else }}{{ partial "journal-entry.html" . }}{{ end }}
     </div>{{ end }}
   </div>

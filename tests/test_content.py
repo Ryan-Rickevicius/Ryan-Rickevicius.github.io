@@ -50,5 +50,21 @@ class PublicationSafety(unittest.TestCase):
         v.validate_project_metadata(self.path, {'methods': 'Statistical Analysis'})
         self.assertTrue(v.ERRORS)
 
+    def test_deliverable_requires_known_type(self):
+        v.validate_project_metadata(self.path, {'deliverables': [{'type': 'Slides', 'url': 'https://example.com'}]})
+        self.assertTrue(any('deliverable' in e for e in v.ERRORS))
+
+    def test_deliverable_with_https_url_passes(self):
+        v.validate_project_metadata(self.path, {'deliverables': [{'type': 'Source code', 'url': 'https://github.com/example/repo'}]})
+        self.assertEqual(v.ERRORS, [])
+
+    def test_sports_domain_is_restricted(self):
+        v.validate_project_metadata(self.path, {'sports_domain': 'Scouting'})
+        self.assertTrue(any('sports_domain' in e for e in v.ERRORS))
+
+    def test_resume_variant_needs_real_file(self):
+        v.validate_profile(v.ROOT / 'data/profile.yaml', {'resume_variants': [{'label': 'Consulting', 'file': '/resume/missing.pdf'}]})
+        self.assertTrue(any('resume variant' in e for e in v.ERRORS))
+
 if __name__ == '__main__':
     unittest.main()

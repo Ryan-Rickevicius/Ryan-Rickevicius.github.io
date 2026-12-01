@@ -23,46 +23,58 @@ params:
   approach: ""
   executive_summary: ""
   evidence_note: ""
+  sport: ""
+  # Performance (basketball: shot quality, lineups, rotations, salary cap/roster, tracking;
+  # baseball: pitch design/sequencing, run expectancy, injury risk, valuation/scouting)
+  # or Business (ticket pricing, attendance, sponsorship/media rights, merchandise, franchise valuation).
+  sports_domain: Performance
+  # Public, Approved anonymized, or Synthetic. Never publish team or NDA data.
+  data_boundary: Public
+  business_lens:
+    decision: ""
+    stakeholders: []
+    transferable: ""
   links: []
   sources: []
   downloads: []
   embeds: []
 ---
 <!-- Authoring template, not completed work. Keep draft: true until reviewed.
-     Public GitHub source is visible even when a website draft is unpublished. -->
+     Public GitHub source is visible even when a website draft is unpublished.
+     Delete any section you cannot support with real evidence. -->
 
-## Coaching or front-office decision
+## The organizational or competitive decision
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Who decides what, and when (front office, coaching staff, business operations)? Tie the analysis to that decision. -->
 
-## Data sources and publication permissions
+## Domain
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- State whether this is sports performance or sports business, and which sub-area. -->
 
-## Question and hypotheses
+## Data and permissions
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Use public data or an approved, anonymized case study. Name the source, season or period, sample size, and what was excluded. -->
 
-## Methods and validation
+## Method
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Explain the model or analysis and why it fits the question. -->
+
+## Validation and benchmarks
+
+<!-- Compare against a simple baseline or league benchmark. Report out-of-sample checks where possible. -->
+
+## Context adjustments
+
+<!-- Park, opponent, era, usage, or market adjustments, and why they matter. -->
 
 ## Findings
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Lead with the conclusion. Use headings that state the finding. -->
 
-## Practical application
+## Recommendation
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
-
-## Performance implications
-
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- What the decision-maker should do, and what would change the recommendation. -->
 
 ## Limitations
 
-<!-- Add evidence-supported content; remove this section if unavailable. -->
-
-## Technical documentation
-
-<!-- Add evidence-supported content; remove this section if unavailable. -->
+<!-- Sample size, missing variables, observational design, and what the analysis cannot show. -->
