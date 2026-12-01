@@ -14,8 +14,8 @@
   <meta property="og:description" content="{{ .Description | default site.Params.description }}">
   <meta property="og:type" content="{{ if eq .Section "blog" }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{ $socialImage := "images/social-card.png" | absURL }}
-  {{ $socialAlt := "Ryan Rickevicius — sports, data, and business analytics" }}
+  {{ $socialImage := "images/social-card-2026-12.png" | absURL }}
+  {{ $socialAlt := "Ryan Rickevicius: analytics, strategy, and technology. Turning data into decisions that create value." }}
   {{ with .Params.cover }}{{ $media := partial "resolve-media.html" (dict "page" $ "path" .) }}{{ if $media.valid }}{{ $socialImage = $media.url | absURL }}{{ $socialAlt = $.Params.cover_alt }}{{ end }}{{ end }}
   <meta property="og:image" content="{{ $socialImage }}">
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}

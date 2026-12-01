@@ -1,0 +1,5 @@
+{{- /* Shown after the case study body so readers reach the content first. */ -}}
+<div class="project-after">
+{{ with .Params.business_lens }}{{ if or .decision .stakeholders .transferable }}<section class="business-lens" aria-labelledby="lens-heading"><p class="eyebrow">Beyond the box score</p><h2 id="lens-heading">Business lens</h2><dl>{{ with .decision }}<div><dt>Decision supported</dt><dd>{{ . }}</dd></div>{{ end }}{{ with .stakeholders }}<div><dt>Stakeholders</dt><dd><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}{{ with .transferable }}<div><dt>Where it transfers</dt><dd>{{ . }}</dd></div>{{ end }}</dl></section>{{ end }}{{ end }}
+{{ with .Params.evidence_note }}<aside class="evidence-note" aria-label="Evidence and availability"><strong>Evidence &amp; availability</strong><p>{{ . }}</p></aside>{{ end }}
+</div>
