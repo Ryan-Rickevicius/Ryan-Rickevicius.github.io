@@ -1,0 +1,8 @@
+<div class="capability-grid">{{ range hugo.Data.capabilities }}{{ $building := ne .status "Demonstrated" }}{{ $title := .title }}
+  <article class="capability-card{{ if $building }} is-building{{ end }}">
+    <p class="capability-status">{{ if $building }}Growth area{{ else }}Demonstrated{{ end }}</p>
+    <h3>{{ .title }}</h3>
+    <p>{{ .description }}</p>
+    {{ with .evidence }}<ul class="capability-evidence" aria-label="Evidence: {{ $title }}">{{ range . }}<li><a href="{{ .url | relURL }}">{{ .label }}</a></li>{{ end }}</ul>{{ else }}<p class="capability-note">Not yet demonstrated in published work. See <a href="{{ "direction/" | relURL }}#agenda">growth areas</a>.</p>{{ end }}
+  </article>{{ end }}
+</div>

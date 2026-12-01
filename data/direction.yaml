@@ -1,0 +1,23 @@
+# Direction page: positioning thesis, industry focus, and long-term growth areas.
+thesis: Organizations have more data than ever and too few people who can connect it to strategy, technology, and financial outcomes. I want to be one of those people, first as an analyst, then as an advisor, and eventually as a leader.
+industries:
+- name: Sports
+  note: Specialization
+  description: Where my analytical work began and where I hold a competitive edge.
+- name: Consulting
+  note: Target sector
+  description: Structured problem-solving and recommendations for senior decision-makers.
+- name: Corporate strategy
+  note: Target sector
+  description: Analytics, finance, and strategy inside large organizations.
+- name: Technology
+  note: Target sector
+  description: Data products, AI applications, and product management.
+# Long-term growth areas. These are interests, not current or scheduled projects.
+agenda:
+- title: Financial modeling & valuation
+  description: Understanding the financial case behind a recommendation, from unit economics to valuation.
+- title: Applied machine learning
+  description: Extending a statistics foundation toward predictive modeling and AI applications.
+- title: Product development
+  description: Turning analysis into tools people use, starting from a clear user problem.
