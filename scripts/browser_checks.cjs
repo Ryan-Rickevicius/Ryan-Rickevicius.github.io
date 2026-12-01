@@ -65,7 +65,8 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
       assert.ok(await visible().count() >= 1, 'published writing is listed');
     }
     await page.goto(base);
-    assert.equal(await page.locator('.project-card').count(),1,'only completed work is featured');
+    assert.equal(await page.locator('.feature-case, .project-card').count(),1,'only completed work is featured');
+    assert.ok(await page.locator('.stat-strip li').count()>=1,'headline numbers are shown');
     assert.equal(await page.locator('.glance-panel').count(),1,'recruiter summary is present');
     assert.equal(await page.locator('.project-card .status-label').filter({hasText:'Ongoing'}).count(),0);
     fs.mkdirSync('test-artifacts',{recursive:true});

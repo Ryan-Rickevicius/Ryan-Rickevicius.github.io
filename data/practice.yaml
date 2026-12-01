@@ -1,0 +1,22 @@
+# Practice areas on the homepage. "status" is a short honest label:
+# use Core or Specialization only for areas backed by experience or projects.
+- title: Business analytics
+  status: Core
+  description: Statistical modeling, data validation, and reporting in R, Python, SQL, and Excel.
+  link_label: See the research
+  link: /projects/pitch-tunneling/
+- title: Sports analytics
+  status: Specialization
+  description: Original research on MLB data, plus scouting, TrackMan, and performance analysis with four teams.
+  link_label: See experience
+  link: /experience/
+- title: Strategy and consulting
+  status: Career focus
+  description: Turning analysis into a clear recommendation for the person who has to decide. This is where I'm aiming my internship search.
+  link_label: What I'm looking for
+  link: /about/
+- title: AI, product, and finance
+  status: Next to learn
+  description: Machine learning, financial modeling and valuation, and building analytical tools people actually use.
+  link_label: About me
+  link: /about/

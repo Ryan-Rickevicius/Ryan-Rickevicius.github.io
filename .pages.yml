@@ -129,6 +129,13 @@ components:
       label: Evidence, availability, and limitations
       type: text
       description: State what can be checked publicly and what is unavailable or confidential.
+    - name: key_stat
+      label: Key result number (optional, e.g. +25.3%)
+      type: string
+      description: Shown large on the homepage and case study. Use only a documented result.
+    - name: key_stat_label
+      label: Key result explanation
+      type: text
     - name: verified_outcome
       label: Verified outcome (optional)
       type: text
@@ -299,11 +306,14 @@ content:
     label: Introduction
     type: object
     fields:
+    - name: title_line
+      label: Degree and school line under your name
+      type: string
     - name: headline
-      label: Main headline
+      label: One-line value statement
       type: string
     - name: eyebrow
-      label: Small heading above the headline
+      label: Small heading above your name
       type: string
   - name: body
     label: Additional introduction
@@ -636,6 +646,42 @@ content:
     label: Interests
     type: string
     list: true
+- name: highlights
+  label: Homepage headline numbers
+  type: file
+  path: data/highlights.yaml
+  format: yaml
+  list: true
+  fields:
+  - name: value
+    label: Number
+    type: string
+    required: true
+  - name: label
+    label: What it counts (must match the resume or a project page)
+    type: string
+    required: true
+- name: practice
+  label: Homepage focus areas
+  type: file
+  path: data/practice.yaml
+  format: yaml
+  list: true
+  fields:
+  - name: title
+    type: string
+    required: true
+  - name: status
+    label: Label (Core, Specialization, Career focus, Next to learn)
+    type: string
+  - name: description
+    type: text
+  - name: link_label
+    label: Link text
+    type: string
+  - name: link
+    label: Link path, e.g. /about/
+    type: string
 - name: capabilities
   label: Capabilities (project skills table)
   type: file

@@ -4,6 +4,7 @@ description: "Ryan Rickevicius is a Business Analytics and Sport Management stud
 summary: "Business Analytics and Sport Management student at Quinnipiac University."
 draft: false
 params:
-  eyebrow: Quinnipiac University · Class of 2028
-  headline: Business analytics student working in baseball and basketball analytics.
+  title_line: Business Analytics & Sport Management · Quinnipiac University, Class of 2028
+  eyebrow: Business Analytics · Strategy · Sports Analytics
+  headline: I turn unstructured data into decisions people actually act on.
 ---

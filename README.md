@@ -44,6 +44,8 @@ For a downloadable draft preview: **Actions → Preview drafts → Run workflow*
 | `content/projects/` | Project bundles and optional public deliverables |
 | `content/blog/` | Writing; established URLs and RSS preserved |
 | `data/profile.yaml` | Contact, education, experience, skills, and current resume |
+| `data/highlights.yaml` | Homepage headline numbers; use only figures from the resume or published projects |
+| `data/practice.yaml` | Homepage focus areas with honest status labels |
 | `data/capabilities.yaml` | Skills used in each project (table shown once two or more projects exist); *Demonstrated* entries must link to evidence; *Growth area* marks skills not yet shown (enforced by the validator) |
 | `data/disciplines.yaml` | Project filter disciplines (legacy homepage grid replaced by capabilities) |
 | `assets/uploads/` | Media published when referenced by eligible pages |

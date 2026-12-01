@@ -33,6 +33,8 @@ params:
     - MLB Statcast
     - Statistical modeling
   featured: true
+  key_stat: "+25.3%"
+  key_stat_label: "whiff probability for each 1-inch increase in Plate Distance Differential (p < 0.001)"
   verified_outcome: "Each 1-inch increase in Plate Distance Differential was associated with a 25.3% increase in whiff probability (p < 0.001)."
   role: Undergraduate Researcher
   organization: Quinnipiac University

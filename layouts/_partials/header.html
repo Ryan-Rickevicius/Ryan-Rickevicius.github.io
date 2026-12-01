@@ -4,9 +4,9 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>Menu</button>
   <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
     {{ range slice (dict "path" "experience" "label" "Experience") (dict "path" "projects" "label" "Projects") (dict "path" "blog" "label" "Writing") (dict "path" "about" "label" "About") (dict "path" "contact" "label" "Contact") }}
-      {{ $active := eq $.Section .path }}{{ $label := .label }}
-      {{ with site.GetPage .path }}<a href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ $label }}</a>{{ end }}
+      {{ $label := .label }}
+      {{ with site.GetPage .path }}{{ $active := or ($.Eq .) (.IsAncestor $) }}<a href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ $label }}</a>{{ end }}
     {{ end }}
-    {{ with site.GetPage "resume" }}<a class="nav-resume" href="{{ .RelPermalink }}" {{ if eq $.Section "resume" }}aria-current="page"{{ end }}>Resume</a>{{ end }}
+    {{ with site.GetPage "resume" }}<a class="nav-resume" href="{{ .RelPermalink }}" {{ if $.Eq . }}aria-current="page"{{ end }}>Resume</a>{{ end }}
   </nav>
 </header>
