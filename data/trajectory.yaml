@@ -31,12 +31,11 @@ industries:
 - name: Technology
   note: Target sector
   description: Data products, AI applications, and product management.
+# Long-term growth areas. These are interests, not current or scheduled projects.
 agenda:
 - title: Financial modeling & valuation
-  description: Three-statement models, unit economics, and the financial case behind a recommendation.
+  description: Understanding the financial case behind a recommendation, from unit economics to valuation.
 - title: Applied machine learning
-  description: Moving from descriptive and inferential statistics toward predictive models and computer vision.
-- title: Consulting case work
-  description: Hypothesis-driven problem solving, market sizing, and executive-ready storylines.
+  description: Extending a statistics foundation toward predictive modeling and AI applications.
 - title: Product development
-  description: Defining a user problem, prototyping an analytical tool, and iterating with feedback.
+  description: Turning analysis into tools people use, starting from a clear user problem.

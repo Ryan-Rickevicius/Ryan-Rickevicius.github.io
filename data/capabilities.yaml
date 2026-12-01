@@ -1,6 +1,6 @@
 # Capabilities shown on the homepage and Direction page.
 # status: "Demonstrated" requires at least one evidence link to published work or
-# listed experience. Use "Building" for capabilities still in development.
+# listed experience. Use "Growth area" for capabilities not yet shown in published work.
 - title: Problem structuring
   description: Turning an open question into a defined variable, a testable approach, and a decision someone can make.
   status: Demonstrated
@@ -43,9 +43,9 @@
     url: /experience/
 - title: Financial & commercial analysis
   description: "Financial modeling and the economics behind decisions: pricing, valuation, and return on investment."
-  status: Building
+  status: Growth area
   evidence: []
 - title: AI & machine learning
   description: Predictive modeling, computer vision, and responsible applications of AI to business problems.
-  status: Building
+  status: Growth area
   evidence: []

@@ -650,7 +650,7 @@ content:
       format: markdown
       media: false
 - name: trajectory
-  label: Trajectory, industries and agenda
+  label: Trajectory, industries and growth areas
   type: file
   path: data/trajectory.yaml
   format: yaml
@@ -694,7 +694,7 @@ content:
     - name: description
       type: text
   - name: agenda
-    label: Development agenda
+    label: Growth areas (long-term interests, not current projects)
     type: object
     list:
       collapsible:
@@ -723,7 +723,7 @@ content:
     options:
       values:
       - Demonstrated
-      - Building
+      - Growth area
   - name: evidence
     label: Evidence links
     type: object
