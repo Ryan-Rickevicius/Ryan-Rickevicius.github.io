@@ -38,9 +38,22 @@ The submitted resume is unchanged. Its claims have not been independently audite
 
 ## Verification
 
-Validation results are recorded in the linked Check portfolio workflow. Local validation passed for all content/CMS YAML, seven publication/resource-safety unit tests, JavaScript syntax, and whitespace checks. Hugo is not installed in the local workspace, so production compilation and browser acceptance run in GitHub Actions on the development branch before the final change is applied to main.
+Validation passed in [Check portfolio run 46742028406](https://github.com/Ryan-Rickevicius/Ryan-Rickevicius.github.io/actions/runs/46742028406) on the corrected development snapshot.
 
-The automated suite checks production links and fragments, JSON-LD, expected pages and resume, draft/source exclusion, real-browser search/filters/sorting/share state, keyboard menu behavior, reduced motion, no-JavaScript fallback, representative widths from 320 to 1920 pixels, and axe WCAG rules. Results and screenshots are retained as workflow artifacts for seven days.
+| Check | Result |
+| --- | --- |
+| Production Hugo build, internal destinations, metadata, and draft exclusion | Passed |
+| Content/CMS validation and seven publication/resource-safety tests | Passed |
+| Search, combined filters, URL restore, sorting, empty state, and copy link | Passed |
+| Research discovery and completed-only homepage features | Passed |
+| 11 pages at six widths (320, 390, 768, 1024, 1440, 1920 px) | Passed; no horizontal overflow |
+| Six axe scans across home, collection, and project pages at mobile/desktop widths | Passed; zero violations in the tested rule set |
+| Keyboard mobile navigation, reduced motion, no-JavaScript fallback | Passed |
+| Browser page errors and same-origin failed assets | None detected |
+
+ Local validation passed for all content/CMS YAML, seven publication/resource-safety unit tests, JavaScript syntax, and whitespace checks. Hugo is not installed in the local workspace; production compilation and browser acceptance were performed in GitHub Actions on the development branch before publication.
+
+The automated suite also checks production links and fragments, JSON-LD, expected pages and resume, draft/source exclusion, real-browser search/filters/sorting/share state, keyboard menu behavior, reduced motion, no-JavaScript fallback, representative widths from 320 to 1920 pixels, and axe WCAG rules. Results and screenshots are retained as workflow artifacts for seven days.
 
 Automated accessibility checks do not establish complete WCAG compliance. Manual screen-reader testing and Lighthouse/Core Web Vitals measurements are not included. External profile availability, CMS login/save behavior, and third-party embed availability cannot be guaranteed by internal build checks.
 

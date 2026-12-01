@@ -36,6 +36,18 @@ jobs:
         run: |
           hugo --gc --minify --buildDrafts=false --buildFuture=false --buildExpired=false
           python3 scripts/check_site.py public
+      - name: Check draft preview and reusable archetypes
+        run: |
+          HUGO_RELATIVEURLS=true hugo --buildDrafts --buildFuture --baseURL https://preview.invalid/ --destination "$RUNNER_TEMP/draft-preview"
+          python3 scripts/prepare_preview.py "$RUNNER_TEMP/draft-preview"
+          mkdir -p "$RUNNER_TEMP/template-check"
+          cp -a . "$RUNNER_TEMP/template-check/"
+          cd "$RUNNER_TEMP/template-check"
+          for kind in project consulting sports product finance; do
+            hugo new content --kind "$kind" "projects/template-$kind/index.md"
+          done
+          python3 scripts/validate_content.py .
+          hugo --buildDrafts --buildFuture --destination "$RUNNER_TEMP/template-preview"
       - name: Install isolated browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-tests" --no-package-lock --no-audit --no-fund playwright@1.62.1 @axe-core/playwright@4.10.2
