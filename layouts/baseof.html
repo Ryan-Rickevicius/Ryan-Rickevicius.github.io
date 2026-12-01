@@ -14,9 +14,20 @@
   <meta property="og:description" content="{{ .Description | default site.Params.description }}">
   <meta property="og:type" content="{{ if eq .Section "blog" }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:image" content="{{ "images/social-card.png" | absURL }}">
+  {{ $socialImage := "images/social-card.png" | absURL }}
+  {{ $socialAlt := "Ryan Rickevicius — sports, data, and business analytics" }}
+  {{ with .Params.cover }}{{ $media := partial "resolve-media.html" (dict "page" $ "path" .) }}{{ if $media.valid }}{{ $socialImage = $media.url | absURL }}{{ $socialAlt = $.Params.cover_alt }}{{ end }}{{ end }}
+  <meta property="og:image" content="{{ $socialImage }}">
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
   {{ if or .Draft (gt .PublishDate now) }}<meta name="robots" content="noindex,nofollow">{{ end }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ .Title | default site.Title }}">
+  <meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
+  <meta name="twitter:image" content="{{ $socialImage }}">
+  <meta property="og:image:alt" content="{{ $socialAlt }}">
+  <meta name="twitter:image:alt" content="{{ $socialAlt }}">
+  {{ partial "structured-data.html" . }}
+  {{ $nav := resources.Get "js/navigation.js" | minify | fingerprint }}<script src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

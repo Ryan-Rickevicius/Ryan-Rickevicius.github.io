@@ -9,6 +9,18 @@ weight: 3
 tags:
   - Baseball
 params:
+  project_id: trackman-scouting
+  status: Ongoing
+  primary_category: Sports Analytics
+  categories: [Business Analytics]
+  career_fields: [Sports Analytics, Business Analytics]
+  industries: [Sports]
+  sport: Baseball
+  project_type: Case Study
+  methods: ["Data Validation", "Descriptive Analysis"]
+  business_skills: ["Decision Support", "Stakeholder Communication"]
+  executive_summary: "Capture and validate TrackMan pitch data and prepare pitcher scouting reports for Quinnipiac Baseball, organizing tendencies by arsenal, count, sequence, and handedness."
+  evidence_note: "This is an overview of an ongoing team responsibility. Team datasets and scouting reports are not included, and no measured performance change is claimed."
   category: Scouting
   tools:
     - TrackMan

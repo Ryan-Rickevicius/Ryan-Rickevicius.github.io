@@ -10,6 +10,18 @@ tags:
   - Baseball
   - Research
 params:
+  project_id: pitch-tunneling
+  status: Completed
+  primary_category: Sports Analytics
+  categories: [Business Analytics]
+  career_fields: [Sports Analytics, Business Analytics]
+  industries: [Sports]
+  sport: Baseball
+  project_type: Research
+  methods: ["Statistical Modeling", "Statistical Analysis"]
+  business_skills: ["Research Communication", "Problem Definition"]
+  executive_summary: "Developed Plate Distance Differential using 2025 MLB Statcast data and a generalized linear mixed model to study whiff probability. Presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation."
+  evidence_note: "The full model output and research poster are not published here. Numerical effect sizes, validation results, and causal claims are not reported in this overview."
   category: Research
   tools:
     - MLB Statcast

@@ -1,5 +1,5 @@
 ---
-title: Analytics Journal
+title: Research & Insights
 description: "Research notes, methods, and analytical work by Ryan Rickevicius."
 summary: "Research notes, practical analysis, and the work behind the decisions."
 draft: false

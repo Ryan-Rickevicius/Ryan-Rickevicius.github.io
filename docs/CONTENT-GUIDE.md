@@ -81,3 +81,7 @@ For hand-written dates, use an ISO timestamp with a correct offset, such as `202
 The editor configuration follows the official [Pages CMS quick start](https://pagescms.org/docs/quick-start/), [field configuration](https://pagescms.org/docs/configuration/content/fields/), [date picker](https://pagescms.org/docs/configuration/fields/date/), [rich-text editor](https://pagescms.org/docs/configuration/fields/rich-text/), and [media configuration](https://pagescms.org/docs/configuration/media/).
 
 Embed formats follow [Datawrapper's sharing guide](https://www.datawrapper.de/academy/how-to-embed-charts), [Flourish's CMS embedding guide](https://helpcenter.flourish.studio/hc/en-us/articles/8761537208463-How-to-embed-Flourish-charts-in-your-CMS), and [Tableau's sharing guide](https://help.tableau.com/current/pro/desktop/en-us/shareworkbooks.htm).
+
+## December 2026 project system
+
+The journal is now labeled **Research & Insights**; its `/blog/` URLs, publication behavior, and media support are unchanged. **Selected work** is now **Projects**. See [PROJECT-SYSTEM.md](PROJECT-SYSTEM.md) for project statuses, filtering, specialized case-study templates, source/evidence fields, and the new Experience/Resume pages. Keep sensitive content outside this public repository even when marked draft.

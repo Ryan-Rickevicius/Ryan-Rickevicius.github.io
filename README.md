@@ -1,44 +1,56 @@
-# Ryan Rickevicius Portfolio
+# Ryan Rickevicius — Analytics, Strategy & Innovation
 
-Sports, data, and business analytics portfolio with an Analytics Journal.
-
-## Website and editor
+A Hugo portfolio connecting verified sports research and decision-support experience with a broader direction in business analytics, strategy, and technology. Current work and development interests are labeled separately.
 
 - Website: https://ryanrickevicius.com/
-- Content editor: https://app.pagescms.org/
+- Editor: https://app.pagescms.org/
 - Repository: https://github.com/Ryan-Rickevicius/Ryan-Rickevicius.github.io
 
-Sign into Pages CMS with GitHub, open this repository and its main branch, and choose **Analytics Journal** to add a post. The one-time GitHub App connection needs the repository owner's authorization. See the [content guide](docs/CONTENT-GUIDE.md) for step-by-step instructions and supported file and embed formats.
+## Start here
 
-## Routine updates
+Sign into Pages CMS with GitHub and open this repository. **Projects**, **Research & Insights**, **Homepage**, **About**, **Experience introduction**, **Resume introduction**, **Contact**, and **Profile, experience and resume** edit the underlying source files. The existing GitHub App connection requires the owner's authorization only if it has not already been connected.
 
-1. Create an article, enter a title and summary, and write or paste the content.
-2. Upload charts or reports. Add supported interactive embed URLs in Article details when needed.
-3. Choose the publication date and time in Eastern Time.
-4. Keep **Draft** on while writing. Turn it off when ready, then save.
+- [Project system and maintenance](docs/PROJECT-SYSTEM.md): metadata, filtering, case studies, profile, resume, and testing.
+- [Media and publication guide](docs/CONTENT-GUIDE.md): uploads, supported embeds, scheduling, and previews.
+- [Implementation report](docs/IMPLEMENTATION-REPORT.md): scope, factual basis, validation, limitations, and rollback.
+- [Executive summary](docs/templates/EXECUTIVE-SUMMARY.md) and [technical documentation](docs/templates/TECHNICAL-DOCUMENTATION.md) authoring aids.
 
-Saving updates GitHub. A successful build publishes eligible content. The workflow checks every 15 minutes at minutes 7, 22, 37, and 52. GitHub schedules may be delayed and public-repository schedules can pause after 60 days without activity. Images, PDFs, and interactive outputs use the same article styling automatically. A public repository also exposes draft source files before website publication.
+## Develop and validate
 
-The editor also supports Homepage, Selected work, About, Contact, and Profile, experience and resume. The public resume can be replaced through the editor. A custom interactive feature beyond the supported embeds may need a one-time integration.
+Use **Hugo 0.169.0**, Python 3.11+, and Ruby (standard YAML parser). The deployed site has no Node package dependency.
 
-## Preview a draft
+```sh
+hugo server
+python3 scripts/validate_content.py .
+python3 -m unittest discover -s tests -p 'test_*.py'
+hugo --gc --minify
+python3 scripts/check_site.py public
+```
 
-In GitHub open **Actions → Preview drafts → Run workflow**. Download the draft-website-preview artifact from the completed run. Unzip it and open index.html. It includes draft and scheduled posts and is not the published website. Production deployment always excludes drafts and future posts.
+For unfinished work use `hugo server --buildDrafts --buildFuture`. Create a new project with `hugo new content --kind project projects/my-project/index.md`; specialized kinds are `consulting`, `sports`, `product`, and `finance`. All begin as drafts. A project marked Planned cannot be published.
 
-## Local development
+The **Check portfolio** workflow installs isolated browser-testing dependencies and verifies production output, project discovery, mobile navigation, responsive layouts, and automated accessibility checks. See its pinned tool versions in `.github/workflows/check.yml`. Production assets do not include these dependencies.
 
-The project uses Hugo 0.169.0 and has no Node package dependency. With Hugo installed, run `hugo server` from this folder. Use `hugo server --buildDrafts --buildFuture` to inspect unfinished content locally. Validate content with `python3 scripts/validate_content.py .` before building. Ruby is used only for its standard YAML parser during validation.
+## Publication
 
-The **Publish portfolio** workflow validates content, builds static HTML, and deploys it to GitHub Pages. Configure **Settings → Pages → Source: GitHub Actions**. No server, database, or paid domain is required.
+**Publish portfolio** validates, builds, and deploys `main` through GitHub Pages. Use **Settings → Pages → Source: GitHub Actions**. The existing every-15-minute schedule supports future-dated publications; schedules can be delayed or paused by GitHub. Drafts and future entries are excluded from production.
 
-## Content structure
+For a downloadable draft preview: **Actions → Preview drafts → Run workflow**, then download the artifact. That preview includes unpublished work and is not the public website. A public GitHub repository exposes draft source even when Hugo excludes it. Keep private planning and team data outside the repository.
 
-- `content/blog/`: Markdown articles and optional page bundles.
-- `content/projects/`: curated case studies.
-- `data/profile.yaml`: biography, contact information, education, experience and tools.
-- `assets/uploads/`: article files, published only when referenced by an eligible page.
-- `static/resume/`: the public resume PDF.
-- `layouts/` and `assets/css/`: the shared website design.
-- `.pages.yml`: browser editor configuration.
+## Content and design
 
-The pitch-location illustration is a schematic. Research results are described only to the extent supported by the supplied resume. Add the original poster, figures and shareable reports through the editor when ready.
+| Location | Purpose |
+| --- | --- |
+| `content/projects/` | Project bundles and optional public deliverables |
+| `content/blog/` | Research & Insights; established URLs and RSS preserved |
+| `data/profile.yaml` | Contact, education, experience, skills, and current resume |
+| `data/disciplines.yaml` | Work areas and clearly labeled development interests |
+| `assets/uploads/` | Media published when referenced by eligible pages |
+| `static/resume/` | Public resume PDF; existing stable URL preserved |
+| `layouts/` | Shared pages, case-study components, metadata, and collections |
+| `assets/css/`, `assets/js/` | Design tokens, responsive styling, navigation, filtering |
+| `.pages.yml` | Pages CMS content editing |
+| `archetypes/`, `docs/templates/` | Reusable authoring templates, excluded from website output |
+| `scripts/`, `tests/` | Validation and production/browser acceptance checks |
+
+No visitor tracker, paid service, new hosting platform, fabricated project, or invented performance result was introduced. Original research figures, code, and shareable reports can be attached when available and cleared for publication.

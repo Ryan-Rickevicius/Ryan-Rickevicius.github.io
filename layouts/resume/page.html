@@ -1,0 +1,4 @@
+{{ define "main" }}
+<div class="wrap page-shell"><header class="page-header"><p class="eyebrow">Ryan Rickevicius</p><h1>{{ .Title }}</h1><div class="page-intro">{{ .Content }}</div></header>
+{{ with hugo.Data.profile.resume }}{{ $url := partial "resume-url.html" $ }}<div class="actions"><a class="button" href="{{ $url }}" download>Download resume (PDF)</a><a class="text-link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></div><p class="section-note">If the preview is unavailable on your device, use the download or open link above.</p><object class="resume-preview" data="{{ $url }}" type="application/pdf" aria-label="Ryan Rickevicius resume PDF"><p><a href="{{ $url }}">Open the resume PDF</a></p></object>{{ else }}<p>The resume is being updated. <a href="{{ "contact/" | relURL }}">Contact Ryan</a> for a copy.</p>{{ end }}
+</div>{{ end }}

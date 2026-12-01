@@ -9,11 +9,23 @@ weight: 2
 tags:
   - Baseball
 params:
+  project_id: first-pitch-analysis
+  status: Completed
+  primary_category: Sports Analytics
+  categories: [Business Analytics]
+  career_fields: [Sports Analytics, Business Analytics]
+  industries: [Sports]
+  sport: Baseball
+  project_type: Case Study
+  methods: ["Data Collection", "Descriptive Analysis"]
+  business_skills: ["Decision Support", "Stakeholder Communication"]
+  executive_summary: "Designed three data collection systems during my Westfield Starfires role to organize first-pitch outcomes, examine hitter and pitcher tendencies, and report findings to coaches."
+  evidence_note: "This overview documents my role and approach. It does not include a public dataset, system source code, or a measured performance improvement."
   category: Reporting
   tools:
     - Data collection
     - Baseball analysis
-  featured: false
+  featured: true
   role: Volunteer Sabermetrics Assistant
   organization: Westfield Starfires
   period: May – August 2025
