@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{ $p := hugo.Data.profile }}
-{{ $t := hugo.Data.direction }}
 {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
 {{ $completed := where $projects "Params.status" "Completed" }}
 {{ $featured := first 6 (where $completed "Params.featured" true) }}
@@ -11,47 +10,34 @@
       <h1>{{ .Params.headline }}</h1>
       <p class="hero-intro">{{ $p.introduction }}</p>
       {{ with .Content }}<div class="hero-intro">{{ . }}</div>{{ end }}
-      <div class="actions"><a class="button" href="{{ "projects/" | relURL }}">View projects <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "about/" | relURL }}">About me <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "resume/" | relURL }}">Resume <span aria-hidden="true">↗</span></a></div>
+      <div class="actions"><a class="button" href="{{ "projects/" | relURL }}">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "resume/" | relURL }}">View resume <span aria-hidden="true">↗</span></a></div>
     </div>
     <aside class="focus-panel" aria-labelledby="focus-title">
-      <p class="eyebrow">How I work</p><h2 id="focus-title">How I approach a project</h2>
-      <ol class="bridge-steps">
-        <li><span>01</span><div><strong>Data</strong><p>Get the data right first, and check it before trusting it.</p></div></li>
-        <li><span>02</span><div><strong>Analysis</strong><p>Use a method that fits the question.</p></div></li>
-        <li><span>03</span><div><strong>Recommendation</strong><p>Say what the results mean for the decision.</p></div></li>
-        <li><span>04</span><div><strong>Communication</strong><p>Explain it in terms the audience uses.</p></div></li>
-      </ol>
+      <p class="eyebrow">The direction</p><h2 id="focus-title">Better questions.<br>Useful analysis.<br>Clear decisions.</h2>
+      <p>Sports is where I have applied analytics. I’m building toward opportunities across business analytics, strategy, and technology.</p>
+      <a class="text-link" href="{{ "about/" | relURL }}">My background &amp; approach <span aria-hidden="true">↗</span></a>
     </aside>
   </section>
-  <div class="credentials"><span>{{ $p.university }}</span><span>Business Analytics &amp; Sport Management</span><span>Expected {{ $p.graduation }}</span>{{ with $p.gpa }}<span>GPA {{ . }}</span>{{ end }}</div>
-
-  <section class="section-space" aria-labelledby="capabilities-title">
-    <div class="section-heading"><div><p class="eyebrow">Skills</p><h2 id="capabilities-title">What I can do</h2></div><a href="{{ "about/" | relURL }}">More about me <span aria-hidden="true">↗</span></a></div>
-    {{ partial "capability-grid.html" . }}
-  </section>
-
+  <div class="credentials"><span>{{ $p.university }}</span><span>Business Analytics &amp; Sport Management</span><span>Expected {{ $p.graduation }}</span></div>
   {{ with $featured }}
   <section class="section-space" aria-labelledby="featured-title">
-    <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="featured-title">Research and analysis</h2></div><a href="{{ "projects/" | relURL }}">All projects <span aria-hidden="true">↗</span></a></div>
+    <div class="section-heading"><div><p class="eyebrow">Selected evidence</p><h2 id="featured-title">Questions turned into work.</h2></div><a href="{{ "projects/" | relURL }}">All projects <span aria-hidden="true">↗</span></a></div>
     <div class="project-grid">{{ range . }}{{ partial "project-card.html" . }}{{ end }}</div>
-    <p class="section-note">Projects use public data. Work I’ve done for teams is summarized on the <a href="{{ "experience/" | relURL }}">Experience</a> page.</p>
+    <p class="section-note">Project overviews describe completed work. Original reports, code, and detailed estimates are included only when available for publication.</p>
   </section>{{ end }}
-
-  {{ with $t }}
-  <section class="section-space" aria-labelledby="industries-title">
-    <div class="section-heading"><div><p class="eyebrow">Industries</p><h2 id="industries-title">Where I want to work</h2></div><a href="{{ "direction/" | relURL }}">Career goals <span aria-hidden="true">↗</span></a></div>
-    <div class="industry-grid">{{ range .industries }}<article class="industry-card{{ if eq .note "Experience" }} is-specialization{{ end }}"><p class="eyebrow">{{ .note }}</p><h3>{{ .name }}</h3><p>{{ .description }}</p></article>{{ end }}</div>
+  <section class="section-space" aria-labelledby="areas-title">
+    <div class="section-heading"><div><p class="eyebrow">Current work &amp; future direction</p><h2 id="areas-title">One analytical foundation. Several applications.</h2></div></div>
+    <div class="discipline-grid">{{ range hugo.Data.disciplines }}<article class="discipline-card"><p class="eyebrow">{{ .note }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p>{{ with .category }}<a class="text-link" href="{{ "projects/" | relURL }}?category={{ . | urlquery }}">Explore relevant projects <span aria-hidden="true">↗</span></a>{{ end }}</article>{{ end }}</div>
   </section>
-  {{ end }}
-
   <section class="section-space" aria-labelledby="experience-title">
-    <div class="section-heading"><div><p class="eyebrow">Experience</p><h2 id="experience-title">Where I’ve worked</h2></div><a href="{{ "experience/" | relURL }}">Full experience <span aria-hidden="true">↗</span></a></div>
+    <div class="section-heading"><div><p class="eyebrow">Experience</p><h2 id="experience-title">Working close to the decisions.</h2></div><a href="{{ "experience/" | relURL }}">Full experience <span aria-hidden="true">↗</span></a></div>
     <div class="experience-summary">{{ range $p.experience }}<article><p class="eyebrow">{{ .dates }}</p><h3>{{ .organization }}</h3><p>{{ .role }}</p></article>{{ end }}</div>
   </section>
   <section class="section-space latest-section" aria-labelledby="insights-title">
-    <div class="section-heading"><div><p class="eyebrow">Research &amp; Insights</p><h2 id="insights-title">Recent writing</h2></div><a href="{{ "blog/" | relURL }}">All writing <span aria-hidden="true">↗</span></a></div>
+    <div class="section-heading"><div><p class="eyebrow">Research &amp; Insights</p><h2 id="insights-title">The thinking behind the work.</h2></div><a href="{{ "blog/" | relURL }}">All writing <span aria-hidden="true">↗</span></a></div>
     {{ range first 3 (where site.RegularPages "Section" "blog").ByPublishDate.Reverse }}<article class="latest-row"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Summary | plainify }}</p></div><span class="row-arrow" aria-hidden="true">↗</span></article>{{ else }}<p class="subtle">Research notes will appear here when published.</p>{{ end }}
   </section>
-  <section class="home-contact"><div><p class="eyebrow">{{ $p.internship }}</p><h2>Get in touch</h2><p>I’m open to internship conversations, research collaboration, and questions about my work.</p></div><a class="text-link" href="{{ "contact/" | relURL }}">Contact me <span aria-hidden="true">↗</span></a></section>
+  <section class="section-space approach-section" aria-labelledby="approach-title"><p class="eyebrow">My approach</p><h2 id="approach-title">Start with the decision.</h2><p>Understand who needs an answer and why it matters. Check the data, choose a method that fits the question, and explain both the result and its limitations. The goal is an analysis someone can use.</p></section>
+  <section class="home-contact"><div><p class="eyebrow">{{ $p.internship }}</p><h2>Let’s talk about the next question.</h2><p>Career opportunities, research, and analytical projects.</p></div><a class="text-link" href="{{ "contact/" | relURL }}">Contact me <span aria-hidden="true">↗</span></a></section>
 </div>
 {{ end }}

@@ -1,5 +1,5 @@
 ---
 title: Experience
-description: Ryan Rickevicius’s analytics and team operations experience with the Wichita Falls NetBurners, Quinnipiac University, and the Westfield Starfires.
+description: Ryan Rickevicius’s sports analytics, scouting, and team operations experience with Quinnipiac University, the Westfield Starfires, and the Wichita Falls NetBurners.
 ---
-I’ve worked in analytics and team operations for four baseball and basketball organizations since 2025.
+My experience connects data collection and reporting with the people making decisions. It spans basketball analysis, baseball scouting, research, and the daily operations of college teams.

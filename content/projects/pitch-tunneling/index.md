@@ -1,7 +1,7 @@
 ---
 title: Quantifying the Tunnel
-description: "Undergraduate research on how the change in location between pitches relates to swing-and-miss rates, using 2025 MLB Statcast data."
-summary: "Does changing location from one pitch to the next lead to more swings and misses?"
+description: "Undergraduate research into how plate-position change between pitches relates to whiff probability, using 2025 MLB Statcast data."
+summary: "Exploring how changes in pitch location relate to swings and misses."
 date: "2026-10-27T00:00:00"
 publishDate: "2026-10-27T00:00:00"
 draft: false
@@ -20,27 +20,20 @@ params:
   project_type: Research
   methods: ["Statistical Modeling", "Statistical Analysis"]
   business_skills: ["Research Communication", "Problem Definition"]
-  business_lens:
-    decision: "Whether the change in location between pitches is worth tracking when evaluating pitch sequencing."
-    stakeholders:
-      - Faculty advisor
-      - Tri-State Sport Management Summit attendees
-    transferable: "The same steps apply to any new business metric. Define it clearly, test it with a suitable model, and be honest about what it can’t show."
-  executive_summary: "I created Plate Distance Differential (PDD) to measure how much a pitch’s location at the plate changes from the previous pitch, then tested it on 2025 MLB Statcast data with a generalized linear mixed model. Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). I presented the poster at the Tri-State Sport Management 2026 Annual Summit."
-  evidence_note: "Built on public 2025 MLB Statcast data. The full model output and poster aren’t posted here. The model is observational, so the result shows an association rather than cause and effect."
+  executive_summary: "Developed Plate Distance Differential using 2025 MLB Statcast data and a generalized linear mixed model to study whiff probability. Presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation."
+  evidence_note: "The full model output and research poster are not published here. Numerical effect sizes, validation results, and causal claims are not reported in this overview."
   category: Research
   tools:
     - MLB Statcast
     - Statistical modeling
   featured: true
-  verified_outcome: "Each 1-inch increase in Plate Distance Differential was associated with a 25.3% increase in whiff probability (p < 0.001)."
   role: Undergraduate Researcher
   organization: Quinnipiac University
   advisor: Dr. Deokkyung Ock
   period: April 2026
   question: How does plate-position change between pitches relate to whiff probability?
-  approach: "A new metric, Plate Distance Differential, tested with a generalized linear mixed model."
-  context: "2025 MLB Statcast data, presented in April 2026."
+  approach: "Plate Distance Differential and a generalized linear mixed model."
+  context: "2025 MLB Statcast data. Presented in April 2026."
   cover: ""
   downloads: []
   embeds: []
@@ -48,18 +41,20 @@ params:
 
 ## The question
 
-Hitters don’t see pitches one at a time in isolation. I wanted to know whether a bigger change in where consecutive pitches cross the plate makes a swing and miss more likely.
+Pitch sequencing involves more than looking at one pitch at a time. For this research, I examined how changes in plate position between pitches relate to the probability of a swing and miss.
 
-## Approach
+## Data and approach
 
-I created Plate Distance Differential (PDD) to measure that change in location from one pitch to the next. Using 2025 MLB Statcast data, I fit a generalized linear mixed model with whiff probability as the outcome. Dr. Deokkyung Ock at Quinnipiac University advised the project.
+I developed Plate Distance Differential, or PDD, to quantify plate-position change between pitches. The research used 2025 MLB Statcast data and a generalized linear mixed model to examine the relationship with whiff probability.
 
-## Result
+Dr. Deokkyung Ock advised the project at Quinnipiac University.
 
-Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001).
+## My contribution
 
-The data are observational, so this shows an association. It doesn’t prove that a change in location by itself causes swings and misses.
+I developed the PDD metric and applied the statistical model. I also presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation in Hackensack, New Jersey.
 
-## Presentation
+## Interpreting the work
 
-I presented the poster at the Tri-State Sport Management 2026 Annual Summit in Hackensack, New Jersey, in April 2026.
+The project connects a baseball question with a measurable variable and a statistical method. Its value depends on explaining how the metric is defined, what the model estimates, and the limits of the interpretation.
+
+This overview describes the research question and approach. Detailed estimates and figures belong with the full research materials so readers can evaluate them in context.

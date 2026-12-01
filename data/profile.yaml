@@ -1,11 +1,10 @@
 name: Ryan Rickevicius
 initials: RR
-tagline: Business Analytics and Sport Management, Quinnipiac University
-introduction: I’m a Business Analytics and Sport Management student at Quinnipiac University.
-  I build statistical models and reports, and I care most about whether the result changes
-  a decision. My experience so far is in baseball and basketball analytics, and I want to
-  bring the same skills to consulting, corporate strategy, and technology.
-internship: Seeking a Summer 2027 internship in analytics, strategy, or technology.
+tagline: Business Analytics & Strategy | Sports Analytics | Technology & Innovation
+introduction: I study Business Analytics and Sport Management at Quinnipiac University.
+  Through sports research, scouting, and reporting, I work on turning data into information
+  people can use to make decisions.
+internship: Seeking a Summer 2027 analytics internship.
 email: ryan.rickevicius@qu.edu
 linkedin: https://www.linkedin.com/in/ryanrickevicius/
 github: https://github.com/Ryan-Rickevicius
@@ -25,70 +24,31 @@ education:
 experience:
 - organization: Wichita Falls NetBurners Basketball Club
   role: Basketball Analytics Intern
-  location: Wichita Falls, TX (remote)
-  dates: November 2026 – Present
-  description: Remote analytics internship supporting the coaching staff.
-  highlights:
-  - Analyze game film and statistical data to evaluate individual and team performance,
-    identifying trends in offensive and defensive efficiency.
-  - Help develop postgame analytics reports highlighting key performance indicators,
-    player effectiveness, and actionable insights to support coaching decisions.
-  - Assist with season-long performance tracking to support data-driven basketball
-    operations and strategic decision-making.
-  impact: Contributes to the postgame reports the coaching staff uses to review performance.
-  capabilities:
-  - Performance analysis
-  - KPI reporting
-  - Film study
+  dates: November 2026 to Present
+  description: Analyze game film and statistical data to evaluate individual and team
+    performance. Help develop postgame reports and assist with season-long tracking
+    to support coaching decisions.
   project_refs: []
-- organization: Quinnipiac University Baseball
+- organization: Quinnipiac Baseball
   role: Student Manager
-  location: Hamden, CT
   dates: February 2026 – Present
-  description: Scouting and pitch-tracking support for a Division I baseball program.
-  highlights:
-  - Build pitcher scouting reports from TrackMan data, analyzing pitch arsenal tendencies,
-    count-specific sequencing, and handedness splits to inform opponent game-planning.
-  - Capture and validate TrackMan pitch-tracking data (type, velocity, movement) during
-    live games, maintaining a clean dataset the coaching staff and analytics group
-    rely on for scouting and player development.
-  impact: The coaching staff and analytics group use the pitch data I capture and check for scouting and player development.
-  capabilities:
-  - TrackMan
-  - Data validation
-  - Scouting reports
+  description: Build pitcher scouting reports from TrackMan data, including arsenal
+    tendencies, count-specific sequencing, and handedness splits. Capture and validate
+    live pitch data for scouting and player-development work.
   project_refs: []
-- organization: Quinnipiac University Men’s Basketball
+- organization: Quinnipiac Men's Basketball
   role: Student Manager
-  location: Hamden, CT
   dates: September 2025 – Present
-  description: Workout and game-day support for a Division I team of 15 student-athletes.
-  highlights:
-  - Support individual workouts and game-day operations for a Division I men’s basketball
-    program with 15 student-athletes.
-  - Facilitate communication among players, coaches, and staff to streamline operations
-    in high-pressure game environments.
-  impact: Keeps communication moving between players, coaches, and staff on game days.
-  capabilities:
-  - Operations
-  - Communication
-  - Game-day support
+  description: Support individual workouts and game-day operations for Quinnipiac’s
+    Division I men’s basketball program. Facilitate communication among players, coaches,
+    and staff in fast-paced team settings.
   project_refs: []
-- organization: Westfield Starfires (FCBL)
-  role: Sabermetrics Assistant (Volunteer)
-  location: Westfield, MA
+- organization: Westfield Starfires
+  role: Volunteer Sabermetrics Assistant
   dates: May – August 2025
-  description: Volunteer analytics role with a Futures Collegiate Baseball League team.
-  highlights:
-  - Designed three data collection systems tracking first-pitch outcomes, structuring
-    the data to isolate hitter and pitcher tendencies by count and situation.
-  - Analyzed first-pitch outcome data to identify swing and take tendencies, delivering
-    findings that shaped coaches’ in-game decisions on player aggression.
-  impact: My first-pitch findings shaped how aggressive the coaches wanted hitters to be.
-  capabilities:
-  - Data collection
-  - Analysis
-  - Presenting to coaches
+  description: Designed three data collection systems for first-pitch outcomes. Analyzed
+    swing and take tendencies and delivered findings to the coaching staff during
+    the May–August 2025 season.
   project_refs: []
 skills:
 - label: Programming & analysis
