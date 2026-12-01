@@ -1,9 +1,9 @@
 name: Ryan Rickevicius
 initials: RR
-tagline: Sports, data & business analytics
-introduction: I'm studying Sport Management and Business Analytics at Quinnipiac
-  University, where I work with baseball data, build scouting reports, and
-  conduct statistical research.
+tagline: Business Analytics & Strategy | Sports Analytics | Technology & Innovation
+introduction: I study Business Analytics and Sport Management at Quinnipiac University.
+  Through sports research, scouting, and reporting, I work on turning data into information
+  people can use to make decisions.
 internship: Seeking a Summer 2027 analytics internship.
 email: ryan.rickevicius@qu.edu
 linkedin: https://www.linkedin.com/in/ryanrickevicius/
@@ -12,87 +12,63 @@ location: Connecticut
 university: Quinnipiac University
 school: School of Business
 graduation: May 2028
-gpa: "3.64"
-resume: /resume/ryan-rickevicius-resume.pdf
+gpa: '3.64'
+resume: "/resume/ryan-rickevicius-resume.pdf"
 education:
-  - degree: B.S. Sport Management
-    school: Quinnipiac University
-    graduation: May 2028
-  - degree: B.S. Business Analytics
-    school: Quinnipiac University
-    graduation: May 2028
+- degree: B.S. Sport Management
+  school: Quinnipiac University
+  graduation: May 2028
+- degree: B.S. Business Analytics
+  school: Quinnipiac University
+  graduation: May 2028
 experience:
-  - organization: Wichita Falls NetBurners Basketball Club
-    role: Basketball Analytics Intern
-    dates: November 2026 to Present
-    description: As a Basketball Analytics Intern with the Wichita Falls NetBurners,
-      I work with game film and statistical data to help coaches better
-      understand how the team and individual players are performing. My role
-      involves tracking key performance metrics, identifying trends in offensive
-      and defensive efficiency, and putting together postgame reports that
-      highlight what the team is doing well and where improvements can be made.
-      I also help monitor player and team performance throughout the season to
-      identify patterns over time. What I enjoy most about this role is being
-      able to take raw data, turn it into meaningful insights, and communicate
-      those findings in a way that helps coaches make more informed decisions on
-      the court.
-  - organization: Quinnipiac Baseball
-    role: Student Manager
-    dates: February 2026 – Present
-    description: As a Student Manager for Quinnipiac University's Division I
-      baseball program, I work with TrackMan data to help the coaching staff
-      better understand pitcher performance and tendencies. During games, I help
-      collect and verify pitch-tracking data, including pitch type, velocity,
-      and movement, to make sure the information is accurate and reliable. I
-      also use this data to create scouting reports that break down pitching
-      tendencies, pitch sequencing, and performance against different types of
-      hitters. One of my favorite parts of this role is being able to take
-      information collected during games and turn it into useful insights that
-      support scouting, player development, and game preparation.
-  - organization: Quinnipiac Men's Basketball
-    role: Student Manager
-    dates: September 2025 – Present
-    description: As a Student Manager for Quinnipiac University's Division I men's
-      basketball program, I help support the day-to-day operations of the team,
-      from individual player workouts to game-day preparation. My role involves
-      working closely with players, coaches, and staff to make sure practices,
-      workouts, and games run as smoothly as possible. Being part of a
-      fast-paced college basketball environment has taught me the importance of
-      communication, organization, and attention to detail. What I enjoy most
-      about this experience is being able to contribute behind the scenes while
-      learning how a Division I basketball program operates and how different
-      people work together toward a common goal.
-  - organization: Westfield Starfires
-    role: Volunteer Sabermetrics Assistant
-    dates: May – August 2025
-    description: During my time as a Sabermetrics Assistant with the Westfield
-      Starfires, I focused on using baseball data to help coaches better
-      understand player tendencies and make more informed in-game decisions. One
-      of my main projects involved designing three data collection systems to
-      track first-pitch outcomes and identify how hitters and pitchers
-      approached different situations. I analyzed this information to uncover
-      patterns in swing decisions, plate discipline, and pitcher tendencies,
-      then shared my findings with the coaching staff. This experience gave me
-      the opportunity to build analytical tools from the ground up and see how
-      data could be used to influence real decisions during games.
+- organization: Wichita Falls NetBurners Basketball Club
+  role: Basketball Analytics Intern
+  dates: November 2026 to Present
+  description: Analyze game film and statistical data to evaluate individual and team
+    performance. Help develop postgame reports and assist with season-long tracking
+    to support coaching decisions.
+  project_refs: []
+- organization: Quinnipiac Baseball
+  role: Student Manager
+  dates: February 2026 – Present
+  description: Build pitcher scouting reports from TrackMan data, including arsenal
+    tendencies, count-specific sequencing, and handedness splits. Capture and validate
+    live pitch data for scouting and player-development work.
+  project_refs:
+  - "/projects/trackman-scouting"
+- organization: Quinnipiac Men's Basketball
+  role: Student Manager
+  dates: September 2025 – Present
+  description: Support individual workouts and game-day operations for Quinnipiac’s
+    Division I men’s basketball program. Facilitate communication among players, coaches,
+    and staff in fast-paced team settings.
+  project_refs: []
+- organization: Westfield Starfires
+  role: Volunteer Sabermetrics Assistant
+  dates: May – August 2025
+  description: Designed three data collection systems for first-pitch outcomes. Analyzed
+    swing and take tendencies and delivered findings to the coaching staff during
+    the May–August 2025 season.
+  project_refs:
+  - "/projects/first-pitch-analysis"
 skills:
-  - label: Programming
-    items:
-      - R
-      - Python
-      - SQL
-      - Tableau
-  - label: Analysis and reporting
-    items:
-      - Microsoft Excel
-      - Financial modeling
-      - Pivot Tables
-  - label: Sports data
-    items:
-      - TrackMan
-      - Scouting reports
-      - Data validation
+- label: Programming & analysis
+  items:
+  - R
+  - Python
+  - SQL
+- label: Business tools
+  items:
+  - Microsoft Excel
+  - Financial modeling
+  - Pivot Tables
+- label: Sports data & reporting
+  items:
+  - TrackMan
+  - Scouting reports
+  - Data validation
 interests:
-  - Marathon running
-  - Ultimate frisbee
-  - Baseball and basketball analytics
+- Marathon running
+- Ultimate frisbee
+- Baseball and basketball analytics

@@ -9,3 +9,4 @@ node_modules/
 .tools/
 __pycache__/
 *.pyc
+test-artifacts/

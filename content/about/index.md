@@ -1,19 +1,23 @@
 ---
 title: About Ryan
-description: Ryan Rickevicius studies Sport Management and Business Analytics at
-  Quinnipiac University and works with baseball scouting, reporting, and
-  research.
+description: Ryan Rickevicius studies Business Analytics and Sport Management at Quinnipiac University, with sports research experience and interests in strategy and technology.
 params:
-  headline: A sports background. An analytical mindset.
+  headline: A sports foundation. A broader business perspective.
 ---
-I'm Ryan Rickevicius, a student at Quinnipiac University pursuing dual degrees in Business Analytics and Sport Management. I've always been interested in understanding why things happen, whether that's what drives a team's performance, how data can reveal patterns, or how businesses can use information to make smarter decisions.
+I’m Ryan Rickevicius, a Business Analytics and Sport Management student at Quinnipiac University. I’m interested in how data can clarify a problem, test an assumption, and help someone decide what to do next.
 
-My passion for analytics has given me the opportunity to work with several sports organizations, including Quinnipiac University's Division I men's basketball and baseball programs, the Westfield Starfires, and the Wichita Falls NetBurners. Through these experiences, I've worked with performance data, developed tracking systems, and helped turn complex information into insights that coaches can actually use.
+## Where I have applied analytics
 
-Beyond working with teams, I've also explored the research side of analytics. One of my most meaningful projects involved analyzing MLB Statcast data to better understand how pitch sequencing affects a hitter's ability to make contact. That experience strengthened my interest in statistical modeling, programming, and finding answers to questions that aren't always obvious.
+My experience includes basketball analytics with the Wichita Falls NetBurners, baseball scouting and pitch-data validation at Quinnipiac, and first-pitch data collection with the Westfield Starfires. I also support Quinnipiac Men’s Basketball as a student manager.
 
-While sports first sparked my interest in analytics, my goals extend beyond the sports industry. I'm especially interested in business analytics, machine learning, and how data can help organizations solve problems, improve efficiency, and make better decisions. I enjoy working with tools like Python, R, SQL, and Excel, but what motivates me most is finding ways to make the results useful to others.
+In undergraduate research, I developed a pitch-location metric using MLB Statcast data and applied a statistical model to examine its relationship with whiff probability. These experiences have made the connection between analytical work and clear communication central to my approach.
 
-Outside of academics and analytics, I'm an avid runner who enjoys training for marathons, playing ultimate frisbee, and constantly challenging myself to improve.
+## Where I’m heading
 
-Ultimately, I'm someone who enjoys learning, solving problems, and taking on new challenges. Whether I'm analyzing a baseball game, developing a new project, or exploring an unfamiliar dataset, my goal is the same: turn data into meaningful insights that make a difference.
+I’m expanding my focus toward business analytics, strategy consulting, and technology while keeping sports as an industry specialization. AI, product development, corporate strategy, and financial analysis are areas I want to explore through further study and projects.
+
+My goal is to build a career that combines rigorous analysis, commercial understanding, and useful products. The work published here reflects my current experience; the broader interests guide what I want to develop next.
+
+## How I approach a problem
+
+Start with the decision and the people involved. Understand where the data comes from, use a method suited to the question, and explain uncertainty alongside the answer. An effective report should make the next decision clearer.

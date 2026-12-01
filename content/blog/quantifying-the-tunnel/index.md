@@ -9,6 +9,10 @@ tags:
   - Baseball
   - Research
 params:
+  primary_category: Sports Analytics
+  industries: [Sports]
+  methods: [Statistical Modeling]
+  executive_summary: A research question becomes useful when the measurement and model are clear. This note introduces the approach to studying plate-position change and whiff probability; it does not reproduce the full research findings.
   category: Research
   tools:
     - MLB Statcast

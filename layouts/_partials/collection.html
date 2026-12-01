@@ -1,0 +1,25 @@
+{{ $page := .page }}{{ $projects := .projects }}{{ $isProject := .isProject }}
+<section class="collection" data-collection aria-label="{{ if $isProject }}Project{{ else }}Research{{ end }} collection">
+  <form class="collection-controls" hidden role="search" aria-label="Filter {{ if $isProject }}projects{{ else }}research{{ end }}">
+    <div class="collection-primary"><label>Search<input name="q" type="search" placeholder="Question, tool, or topic" autocomplete="off"></label><label>Category<select name="category"><option value="">All categories</option></select></label><label>Sort<select name="sort"><option value="featured">Featured</option><option value="recent">Most recent</option><option value="updated">Recently updated</option><option value="az">Alphabetical</option></select></label></div>
+    <details class="more-filters"><summary>More filters</summary><div class="collection-secondary">
+      <label>Career relevance<select name="career"><option value="">All career fields</option></select></label>
+      <label>Industry<select name="industry"><option value="">All industries</option></select></label>
+      <label>Method<select name="method"><option value="">All methods</option></select></label>
+      <label>Type<select name="type"><option value="">All types</option></select></label>
+      {{ if $isProject }}<label>Status<select name="status"><option value="">All statuses</option></select></label>{{ end }}
+    </div></details>
+    <div class="filter-footer"><p data-result-count role="status" aria-live="polite" aria-atomic="true"></p><button type="reset" class="text-button">Clear filters</button><button type="button" class="text-button" data-share>Copy filtered link</button></div>
+  </form>
+  <noscript><p class="section-note">All published entries are shown below. Enable JavaScript to search, sort, and filter.</p></noscript>
+  <div class="{{ if $isProject }}project-grid{{ else }}research-grid{{ end }}" data-results>
+    {{ range $projects }}
+    {{ $categories := .Params.categories | default slice }}{{ with .Params.primary_category }}{{ $categories = $categories | append . }}{{ else }}{{ with .Params.category }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
+    {{ $search := printf "%s %s %s %s %s %s %s %s" .Title (.Summary | plainify) .Plain (delimit (.Params.tools | default slice) " ") (delimit (.Params.business_skills | default slice) " ") (delimit (.Params.tags | default slice) " ") (delimit $categories " ") (delimit (.Params.methods | default slice) " ") }}
+    <div class="collection-item" data-item data-title="{{ .Title }}" data-search="{{ $search }}" data-category="{{ delimit (uniq $categories) "|" }}" data-career="{{ delimit (.Params.career_fields | default slice) "|" }}" data-industry="{{ delimit (.Params.industries | default slice) "|" }}" data-method="{{ delimit (.Params.methods | default slice) "|" }}" data-type="{{ .Params.project_type | default .Params.category }}" data-status="{{ .Params.status }}" data-featured="{{ .Params.featured | default false }}" data-weight="{{ .Weight }}" data-published="{{ .PublishDate.Unix }}" data-updated="{{ .Lastmod.Unix }}">
+      {{ if $isProject }}{{ partial "project-card.html" . }}{{ else }}{{ partial "journal-entry.html" . }}{{ end }}
+    </div>{{ end }}
+  </div>
+  <div class="empty-state" data-empty hidden><h2>No published work matches these filters.</h2><p>Try another topic or clear the filters to see the full collection.</p><button class="button button-outline" type="button" data-clear>Clear filters</button></div>
+</section>
+{{ $js := resources.Get "js/collection.js" | minify | fingerprint }}<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

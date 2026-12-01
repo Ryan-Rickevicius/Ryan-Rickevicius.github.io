@@ -1,0 +1,5 @@
+{{ $current := . }}{{ $related := slice }}
+{{ range where (where site.RegularPages "Section" "projects") "Params.status" "Completed" }}
+  {{ if ne .RelPermalink $current.RelPermalink }}{{ if or (eq .Params.primary_category $current.Params.primary_category) (intersect (.Params.industries | default slice) ($current.Params.industries | default slice)) }}{{ $related = $related | append . }}{{ end }}{{ end }}
+{{ end }}
+{{ with first 3 $related }}<section class="related-projects"><h2>Related work</h2><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="subtle"> · {{ .Params.status }}</span></li>{{ end }}</ul></section>{{ end }}

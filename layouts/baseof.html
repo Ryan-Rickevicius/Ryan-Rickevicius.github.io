@@ -17,6 +17,13 @@
   <meta property="og:image" content="{{ "images/social-card.png" | absURL }}">
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
   {{ if or .Draft (gt .PublishDate now) }}<meta name="robots" content="noindex,nofollow">{{ end }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ .Title | default site.Title }}">
+  <meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
+  <meta name="twitter:image" content="{{ "images/social-card.png" | absURL }}">
+  <meta property="og:image:alt" content="Ryan Rickevicius — sports, data, and business analytics">
+  {{ partial "structured-data.html" . }}
+  {{ $nav := resources.Get "js/navigation.js" | minify | fingerprint }}<script src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

@@ -1,0 +1,55 @@
+name: Check portfolio
+on:
+  push:
+    branches: [main, portfolio-multidisciplinary-redesign]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HUGO_VERSION: '0.169.0'
+  TZ: America/New_York
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Hugo
+        run: |
+          set -euo pipefail
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$archive" -o "$RUNNER_TEMP/$archive"
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_checksums.txt" -o "$RUNNER_TEMP/checksums.txt"
+          cd "$RUNNER_TEMP"
+          sha256sum --check --ignore-missing checksums.txt
+          mkdir -p "$RUNNER_TEMP/hugo-bin"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/hugo-bin" hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+      - name: Validate content and publication rules
+        run: |
+          python3 scripts/validate_content.py .
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          node --check assets/js/navigation.js
+          node --check assets/js/collection.js
+      - name: Build and check production output
+        run: |
+          hugo --gc --minify --buildDrafts=false --buildFuture=false --buildExpired=false
+          python3 scripts/check_site.py public
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser-tests" --no-package-lock --no-audit --no-fund playwright@1.62.1 @axe-core/playwright@4.10.2
+          "$RUNNER_TEMP/browser-tests/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser, accessibility, and responsive checks
+        env:
+          NODE_PATH: ${{ runner.temp }}/browser-tests/node_modules
+        run: node scripts/browser_checks.cjs public
+      - name: Save test evidence and website preview
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: portfolio-check-evidence
+          path: |
+            test-artifacts/
+            public/
+          retention-days: 7

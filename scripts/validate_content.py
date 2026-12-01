@@ -22,6 +22,53 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 EASTERN = ZoneInfo("America/New_York")
 ERRORS: list[str] = []
+CATEGORIES = {"Strategy & Consulting", "Business Analytics", "Sports Analytics", "AI & Machine Learning", "Product & Technology", "Finance & Commercial Analytics"}
+STATUSES = {"Completed", "Ongoing", "Prototype", "Planned"}
+
+
+def validate_project(path: Path, data: dict) -> None:
+    params = data.get("params") or {}
+    if params.get("status") not in STATUSES:
+        error(path, "project status must be Completed, Ongoing, Prototype, or Planned.")
+    if params.get("status") == "Planned" and data.get("draft") is not True:
+        error(path, "Planned work must remain a draft.")
+    if not isinstance(data.get("draft"), bool):
+        error(path, "projects require an explicit draft true/false value.")
+    if params.get("primary_category") not in CATEGORIES:
+        error(path, "project primary_category must be a supported discipline.")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(params.get("project_id", ""))):
+        error(path, "project_id must be a stable lowercase slug.")
+    if data.get("draft") is False:
+        for field in ("executive_summary", "evidence_note"):
+            if not isinstance(params.get(field), str) or not params[field].strip():
+                error(path, f"published projects require {field}.")
+
+
+def validate_project_metadata(path: Path, params: dict) -> None:
+    for field in ("categories", "career_fields", "industries", "methods", "tools", "business_skills"):
+        value = params.get(field, [])
+        if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() or "|" in x for x in value):
+            error(path, f"{field} must be a list of nonempty strings without | separators.")
+        elif field == "categories" and any(x not in CATEGORIES for x in value):
+            error(path, "categories contains an unsupported discipline.")
+    for field in ("links", "sources"):
+        value = params.get(field, [])
+        if not isinstance(value, list):
+            error(path, f"{field} must be a list.")
+            continue
+        for entry in value:
+            if not isinstance(entry, dict) or not isinstance(entry.get("title"), str) or not entry["title"].strip() or not isinstance(entry.get("url"), str):
+                error(path, f"each {field} entry needs a title and HTTPS URL.")
+                continue
+            try:
+                url = urlsplit(entry["url"])
+                if url.scheme != "https" or not url.hostname or url.username or url.password:
+                    error(path, f"{field} requires an HTTPS destination without credentials.")
+            except ValueError:
+                error(path, f"{field} contains an invalid URL.")
+    sections = params.get("case_sections", [])
+    if not isinstance(sections, list) or any(not isinstance(s, dict) or not isinstance(s.get("title"), str) or not isinstance(s.get("body", ""), str) for s in sections):
+        error(path, "case_sections must be a list of title/body text mappings.")
 
 
 def error(path: Path, message: str) -> None:
@@ -125,6 +172,7 @@ def main() -> int:
         print(f"Content validation failed: {exc}", file=sys.stderr)
         return 1
     slugs: dict[str, Path] = {}
+    project_ids: set[str] = set()
     count = 0
     for item in parsed:
         path = ROOT / item["path"]
@@ -149,6 +197,16 @@ def main() -> int:
         if not isinstance(params, dict):
             error(path, "params must be a mapping.")
             continue
+        validate_project_metadata(path, params)
+        if path.is_relative_to(ROOT / "content" / "projects") and path.name != "_index.md":
+            validate_project(path, data)
+            project_id = params.get("project_id")
+            if isinstance(project_id, str):
+                if project_id in project_ids:
+                    error(path, "project_id must be unique.")
+                project_ids.add(project_id)
+        if data.get("lastmod"):
+            validate_time(path, "lastmod", data["lastmod"])
         is_article = path.is_relative_to(ROOT / "content" / "blog") and path.name != "_index.md"
         if is_article:
             if not isinstance(data.get("draft"), bool):

@@ -1,11 +1,7 @@
 ---
 title: Contact
-description: "Contact Ryan Rickevicius about Summer 2027 internships, analytics work, or research."
-summary: "Email, LinkedIn, and resume."
-draft: false
+description: Connect with Ryan Rickevicius about analytics opportunities, research, sports, and technology projects.
 params:
-  eyebrow: Contact
-  headline: Let's talk analytics.
+  headline: Let’s talk about your next question.
 ---
-
-I'm seeking a Summer 2027 internship in sports, data, or business analytics. I'd welcome a conversation about internship opportunities, research, or my work.
+I’m interested in conversations about business analytics, strategy, sports analytics, and technology. Reach out about internships, research collaboration, analytical projects, or professional networking.
