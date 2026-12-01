@@ -24,6 +24,7 @@ education:
   graduation: May 2028
 experience:
 - organization: Wichita Falls NetBurners Basketball Club
+  category: Analytics
   role: Basketball Analytics Intern
   location: Wichita Falls, TX (remote)
   dates: November 2026 – Present
@@ -44,6 +45,7 @@ experience:
   - Decision support
   project_refs: []
 - organization: Quinnipiac University Baseball
+  category: Analytics
   role: Student Manager
   location: Hamden, CT
   dates: February 2026 – Present
@@ -63,6 +65,7 @@ experience:
   - Report design
   project_refs: []
 - organization: Quinnipiac University Men’s Basketball
+  category: Team operations
   role: Student Manager
   location: Hamden, CT
   dates: September 2025 – Present
@@ -81,6 +84,7 @@ experience:
   - Execution under pressure
   project_refs: []
 - organization: Westfield Starfires (FCBL)
+  category: Analytics
   role: Sabermetrics Assistant (Volunteer)
   location: Westfield, MA
   dates: May – August 2025

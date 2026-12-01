@@ -42,28 +42,24 @@ params:
   embeds: []
 ---
 
-## Situation
+## Question
 
 Pitch sequencing involves more than looking at one pitch at a time. For this research, I examined how changes in plate position between pitches relate to the probability of a swing and miss.
 
-## Approach
+## Data and method
 
 I developed Plate Distance Differential, or PDD, to quantify plate-position change between pitches. The research used 2025 MLB Statcast data and a generalized linear mixed model to examine the relationship with whiff probability.
 
-Dr. Deokkyung Ock advised the project at Quinnipiac University.
-
 {{< figure src="/images/pitch-location.svg" alt="Schematic of two pitch paths ending at different spots in the strike zone, with the distance between them labeled plate distance differential." caption="Plate distance differential measures how far apart consecutive pitches cross the plate. Schematic for explanation only, not measured pitch data." >}}
 
-## My contribution
-
-I developed the PDD metric and applied the statistical model. I also presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation in Hackensack, New Jersey.
-
-## Finding
+## Result
 
 Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Because the data are observational, the result describes an association between sequencing and swing-and-miss outcomes rather than proving that location change alone causes whiffs.
-
-The work uses only public data, so it can be shared, reproduced, and extended.
 
 ## Implication
 
 For a pitching staff, the result suggests that how far a pitch's location moves from the previous pitch is worth tracking when evaluating sequencing. It does not, on its own, say which sequence to throw. Before it guides a game plan, the relationship should be checked within pitch types, counts, and individual pitchers, which this summary does not report.
+
+## My role
+
+I developed the PDD metric and applied the statistical model, advised by Dr. Deokkyung Ock at Quinnipiac University. I presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation in Hackensack, New Jersey.

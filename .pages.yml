@@ -590,6 +590,13 @@ content:
     fields:
     - name: organization
       type: string
+    - name: category
+      label: Group on Experience page
+      type: select
+      options:
+        values:
+        - Analytics
+        - Team operations
     - name: role
       type: string
     - name: location

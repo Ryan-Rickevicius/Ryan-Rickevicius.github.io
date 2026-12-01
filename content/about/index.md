@@ -10,7 +10,7 @@ I’m Ryan Rickevicius, a Business Analytics and Sport Management student at Qui
 
 ## Where I have applied analytics
 
-My experience includes basketball analytics with the Wichita Falls NetBurners, baseball scouting and pitch-data validation at Quinnipiac, and first-pitch data collection with the Westfield Starfires. I also support Quinnipiac Men’s Basketball as a student manager.
+I’ve worked in analytics and team operations for four baseball and basketball organizations since 2025. The [Experience](/experience/) page has the details for each role.
 
 In undergraduate research, I developed a pitch-location metric using MLB Statcast data and applied a statistical model to examine its relationship with whiff probability. These experiences have made the connection between analytical work and clear communication central to my approach.
 

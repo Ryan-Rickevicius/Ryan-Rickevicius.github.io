@@ -56,3 +56,5 @@ input,select,button{max-width:100%}button{cursor:pointer}a,button{touch-action:m
 /* Hero headline is a full sentence, not a slogan: smaller size, wider measure */
 .hero-strategy h1{font-size:clamp(2.4rem,3.9vw,3.5rem);max-width:19ch;line-height:1.08;letter-spacing:-.04em}
 @media(max-width:760px){.hero-strategy h1{font-size:clamp(2.1rem,8.4vw,2.8rem);max-width:none}}
+/* Experience grouped by role type */
+.experience-group+.experience-group{margin-top:34px}.experience-group-title{font-size:.78rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0;padding-bottom:10px;border-bottom:2px solid var(--line)}.experience-row h3{font-size:1.35rem;margin-bottom:2px}
