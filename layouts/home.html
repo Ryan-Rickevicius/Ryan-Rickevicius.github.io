@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $p := hugo.Data.profile }}
-{{ $t := hugo.Data.direction }}
+{{ $t := hugo.Data.industries }}
 {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
 {{ $completed := where $projects "Params.status" "Completed" }}
 {{ $featured := first 6 (where $completed "Params.featured" true) }}
@@ -11,7 +11,7 @@
       <h1>{{ .Params.headline }}</h1>
       <p class="hero-intro">{{ $p.introduction }}</p>
       {{ with .Content }}<div class="hero-intro">{{ . }}</div>{{ end }}
-      <div class="actions"><a class="button" href="{{ "projects/" | relURL }}">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "direction/" | relURL }}">Where I’m heading <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "resume/" | relURL }}">Resume <span aria-hidden="true">↗</span></a></div>
+      <div class="actions"><a class="button" href="{{ "projects/" | relURL }}">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "about/" | relURL }}#where-im-heading">Where I’m heading <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "resume/" | relURL }}">Resume <span aria-hidden="true">↗</span></a></div>
     </div>
     <aside class="focus-panel" aria-labelledby="focus-title">
       <p class="eyebrow">How I create value</p><h2 id="focus-title">The bridge from data to decisions.</h2>
@@ -38,21 +38,22 @@
   </section>
 
   <section class="section-space" aria-labelledby="capabilities-title">
-    <div class="section-heading"><div><p class="eyebrow">Capabilities</p><h2 id="capabilities-title">What I bring, and the evidence for it.</h2></div><a href="{{ "direction/" | relURL }}">Full capabilities <span aria-hidden="true">↗</span></a></div>
+    <div class="section-heading"><div><p class="eyebrow">Capabilities</p><h2 id="capabilities-title">What I bring, and the evidence for it.</h2></div></div>
     <ul class="capability-compact">{{ range hugo.Data.capabilities }}{{ $building := ne .status "Demonstrated" }}<li{{ if $building }} class="is-building"{{ end }}><div class="capability-compact-head"><h3>{{ .title }}</h3><span class="capability-status">{{ if $building }}Growth area{{ else }}Demonstrated{{ end }}</span></div>{{ with .evidence }}<p>{{ range $i, $e := . }}{{ if $i }} · {{ end }}<a href="{{ $e.url | relURL }}">{{ $e.label }}</a>{{ end }}</p>{{ else }}<p class="subtle">Not yet shown in published work.</p>{{ end }}</li>{{ end }}</ul>
   </section>
 
   {{ with $t }}
   <section class="section-space" aria-labelledby="industries-title">
-    <div class="section-heading"><div><p class="eyebrow">Industry focus</p><h2 id="industries-title">A sports specialization. A broader market.</h2></div><a href="{{ "direction/" | relURL }}">Where I’m heading <span aria-hidden="true">↗</span></a></div>
-    <div class="industry-grid">{{ range .industries }}<article class="industry-card{{ if eq .note "Specialization" }} is-specialization{{ end }}"><p class="eyebrow">{{ .note }}</p><h3>{{ .name }}</h3><p>{{ .description }}</p></article>{{ end }}</div>
+    <div class="section-heading"><div><p class="eyebrow">Industry focus</p><h2 id="industries-title">A sports specialization. A broader market.</h2></div><a href="{{ "about/" | relURL }}#where-im-heading">Where I’m heading <span aria-hidden="true">↗</span></a></div>
+    <div class="industry-grid">{{ range . }}<article class="industry-card{{ if eq .note "Specialization" }} is-specialization{{ end }}"><p class="eyebrow">{{ .note }}</p><h3>{{ .name }}</h3><p>{{ .description }}</p></article>{{ end }}</div>
   </section>
   {{ end }}
 
+  {{ $posts := (where site.RegularPages "Section" "blog") }}{{ if $posts }}
   <section class="section-space latest-section" aria-labelledby="insights-title">
     <div class="section-heading"><div><p class="eyebrow">Research &amp; Insights</p><h2 id="insights-title">The thinking behind the work.</h2></div><a href="{{ "blog/" | relURL }}">All writing <span aria-hidden="true">↗</span></a></div>
-    {{ range first 3 (where site.RegularPages "Section" "blog").ByPublishDate.Reverse }}<article class="latest-row"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Summary | plainify }}</p></div><span class="row-arrow" aria-hidden="true">↗</span></article>{{ else }}<p class="subtle">Research notes will appear here when published.</p>{{ end }}
-  </section>
+    {{ range first 3 $posts.ByPublishDate.Reverse }}<article class="latest-row"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Summary | plainify }}</p></div><span class="row-arrow" aria-hidden="true">↗</span></article>{{ end }}
+  </section>{{ end }}
   <section class="home-contact"><div><p class="eyebrow">{{ $p.internship }}</p><h2>Let’s talk about the next problem worth solving.</h2><p>Internships, consulting and analytics opportunities, research, and sports technology.</p></div><a class="text-link" href="{{ "contact/" | relURL }}">Contact me <span aria-hidden="true">↗</span></a></section>
 </div>
 {{ end }}

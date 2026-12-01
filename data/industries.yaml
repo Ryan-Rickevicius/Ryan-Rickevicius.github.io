@@ -1,0 +1,13 @@
+# Industry focus on the homepage.
+- name: Sports
+  note: Specialization
+  description: Where my analytical work began and where I hold a competitive edge.
+- name: Consulting
+  note: Target sector
+  description: Structured problem-solving and recommendations for senior decision-makers.
+- name: Corporate strategy
+  note: Target sector
+  description: Analytics, finance, and strategy inside large organizations.
+- name: Technology
+  note: Target sector
+  description: Data products, AI applications, and product management.

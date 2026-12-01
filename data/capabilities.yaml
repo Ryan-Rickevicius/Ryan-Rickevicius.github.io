@@ -1,4 +1,4 @@
-# Capabilities shown on the homepage and Direction page.
+# Capabilities shown on the homepage.
 # status: "Demonstrated" requires at least one evidence link to published work or
 # listed experience. Use "Growth area" for capabilities not yet shown in published work.
 - title: Problem structuring
@@ -8,15 +8,15 @@
   - label: Quantifying the Tunnel research
     url: /projects/pitch-tunneling/
 - title: Quantitative analysis
-  description: Statistical modeling, descriptive analysis, and data validation in R, Python, SQL, and Excel.
+  description: Statistical modeling, descriptive analysis, and data validation.
   status: Demonstrated
   evidence:
   - label: Mixed-model research on public Statcast data
     url: /projects/pitch-tunneling/
   - label: Basketball analytics internship
     url: /experience/#wichita-falls-netburners-basketball-club
-- title: Data systems & product thinking
-  description: Designing collection systems and reports around the people who use them, not just the data available.
+- title: Data collection and reporting
+  description: Designing data collection systems and reports around the people who use them.
   status: Demonstrated
   evidence:
   - label: TrackMan data validation, Quinnipiac Baseball

@@ -633,72 +633,25 @@ content:
     label: Interests
     type: string
     list: true
-- name: direction
-  label: Direction page
+- name: industries
+  label: Homepage industry focus
   type: file
-  path: content/direction/index.md
-  format: yaml-frontmatter
+  path: data/industries.yaml
+  format: yaml
+  list: true
   fields:
-  - name: title
-    label: Page title
+  - name: name
     type: string
     required: true
-  - name: description
-    label: Search description
-    type: text
-  - name: params
-    label: Page heading
-    type: object
-    fields:
-    - name: headline
-      label: Main headline
-      type: string
-  - name: body
-    label: Introduction
-    type: rich-text
+  - name: note
+    label: Label
+    type: select
     options:
-      format: markdown
-      media: false
-- name: direction_data
-  label: "Direction: thesis, industries and growth areas"
-  type: file
-  path: data/direction.yaml
-  format: yaml
-  fields:
-  - name: thesis
-    label: Positioning thesis
+      values:
+      - Specialization
+      - Target sector
+  - name: description
     type: text
-  - name: industries
-    label: Industry focus
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: "{name}"
-    fields:
-    - name: name
-      type: string
-    - name: note
-      label: Label
-      type: select
-      options:
-        values:
-        - Specialization
-        - Target sector
-    - name: description
-      type: text
-  - name: agenda
-    label: Growth areas (long-term interests, not current projects)
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: "{title}"
-    fields:
-    - name: title
-      type: string
-    - name: description
-      type: text
 - name: capabilities
   label: Capabilities
   type: file

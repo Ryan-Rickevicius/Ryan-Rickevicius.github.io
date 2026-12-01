@@ -5,6 +5,8 @@ summary: "Exploring how changes in pitch location relate to swings and misses."
 date: "2026-10-27T00:00:00"
 publishDate: "2026-10-27T00:00:00"
 draft: false
+aliases:
+  - /blog/quantifying-the-tunnel/
 weight: 1
 tags:
   - Baseball
@@ -20,12 +22,6 @@ params:
   project_type: Research
   methods: ["Statistical Modeling", "Statistical Analysis"]
   business_skills: ["Research Communication", "Problem Definition"]
-  business_lens:
-    decision: "Whether plate-position change between pitches is a useful lens for evaluating pitch sequencing."
-    stakeholders:
-      - Faculty research advisor
-      - Sport management research audience
-    transferable: "Defining a new metric, testing it with an appropriate statistical model, and stating its limits: the core of building a business KPI or evaluating an initiative."
   executive_summary: "Developed Plate Distance Differential using 2025 MLB Statcast data and a generalized linear mixed model to study whiff probability. Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Presented at the Tri-State Sport Management 2026 Annual Summit Poster Presentation."
   evidence_note: "Built entirely on public 2025 MLB Statcast data. The headline estimate is reported; the full model output and research poster are not yet published here. The result is an association from an observational model, not a causal claim."
   category: Research
@@ -67,3 +63,7 @@ I developed the PDD metric and applied the statistical model. I also presented t
 Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Because the data are observational, the result describes an association between sequencing and swing-and-miss outcomes rather than proving that location change alone causes whiffs.
 
 The work uses only public data, so it can be shared, reproduced, and extended.
+
+## Implication
+
+For a pitching staff, the result suggests that how far a pitch's location moves from the previous pitch is worth tracking when evaluating sequencing. It does not, on its own, say which sequence to throw. Before it guides a game plan, the relationship should be checked within pitch types, counts, and individual pitchers, which this summary does not report.

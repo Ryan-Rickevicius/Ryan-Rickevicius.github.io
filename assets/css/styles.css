@@ -53,3 +53,6 @@ input,select,button{max-width:100%}button{cursor:pointer}a,button{touch-action:m
 .capability-compact{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.capability-compact li{padding:14px 0;border-top:1px solid var(--line)}.capability-compact-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.capability-compact h3{font-size:1.02rem;margin:0}.capability-compact .capability-status{margin:0;flex:none;font-size:.6rem}.capability-compact p{margin:4px 0 0;font-size:.85rem;line-height:1.5}.capability-compact a{font-weight:600}
 @media(max-width:720px){.capability-compact{grid-template-columns:1fr}}
 .project-after{max-width:var(--reading-width,760px)}.project-after .business-lens{margin-top:8px}
+/* Hero headline is a full sentence, not a slogan: smaller size, wider measure */
+.hero-strategy h1{font-size:clamp(2.4rem,3.9vw,3.5rem);max-width:19ch;line-height:1.08;letter-spacing:-.04em}
+@media(max-width:760px){.hero-strategy h1{font-size:clamp(2.1rem,8.4vw,2.8rem);max-width:none}}
