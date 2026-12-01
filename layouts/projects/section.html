@@ -1,5 +1,4 @@
 {{ define "main" }}
-<div class="wrap page-shell"><header class="page-header"><p class="eyebrow">Ryan Rickevicius</p><h1>{{ .Title }}</h1><p class="page-intro">{{ .Summary | plainify }}</p></header><div class="section-intro prose">{{ .Content }}</div>
+<div class="wrap page-shell"><header class="page-header"><p class="eyebrow">Work, with context</p><h1>{{ .Title }}</h1><p class="page-intro">{{ .Summary | plainify }}</p></header><div class="section-intro prose">{{ .Content }}</div>
 {{ partial "collection.html" (dict "page" . "projects" .RegularPages.ByWeight "isProject" true) }}
-{{ partial "evidence-matrix.html" (dict "projects" .RegularPages.ByWeight) }}
 </div>{{ end }}

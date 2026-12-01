@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="wrap page-shell"><header class="page-header"><p class="eyebrow">Writing</p><h1>{{ .Title }}</h1><p class="page-intro">{{ .Description }}</p></header>{{ with .Content }}<div class="section-intro prose">{{ . }}</div>{{ end }}
+<div class="wrap page-shell"><header class="page-header"><p class="eyebrow">Questions · Methods · Interpretation</p><h1>{{ .Title }}</h1><p class="page-intro">{{ .Description }}</p></header>{{ with .Content }}<div class="section-intro prose">{{ . }}</div>{{ end }}
 {{ partial "collection.html" (dict "page" . "projects" .RegularPages.ByPublishDate.Reverse "isProject" false) }}
-<div class="journal-feed"><p>Get new posts by RSS</p><a href="{{ "blog/index.xml" | relURL }}">RSS feed <span aria-hidden="true">↗</span></a></div></div>
+<div class="journal-feed"><p>Follow new research and insights</p><a href="{{ "blog/index.xml" | relURL }}">RSS feed <span aria-hidden="true">↗</span></a></div></div>
 {{ end }}
