@@ -1,0 +1,45 @@
+# Capabilities shown on the homepage and Direction page.
+# status: "Demonstrated" requires at least one evidence link to published work or
+# listed experience. Use "Growth area" for capabilities not yet shown in published work.
+- title: Problem structuring
+  description: Turning an open question into a defined variable, a testable approach, and a decision someone can make.
+  status: Demonstrated
+  evidence:
+  - label: Quantifying the Tunnel research
+    url: /projects/pitch-tunneling/
+- title: Quantitative analysis
+  description: Statistical modeling, descriptive analysis, and data validation in R, Python, SQL, and Excel.
+  status: Demonstrated
+  evidence:
+  - label: Mixed-model research on public Statcast data
+    url: /projects/pitch-tunneling/
+  - label: Analytics roles
+    url: /experience/
+- title: Data systems & product thinking
+  description: Designing collection systems and reports around the people who use them, not just the data available.
+  status: Demonstrated
+  evidence:
+  - label: Data collection and validation roles
+    url: /experience/
+- title: Executive communication
+  description: Presenting findings to coaches, staff, and research audiences in a form that supports a decision.
+  status: Demonstrated
+  evidence:
+  - label: Tri-State Sport Management Summit poster
+    url: /projects/pitch-tunneling/
+  - label: Reporting to coaching staffs
+    url: /experience/
+- title: Stakeholder leadership
+  description: Facilitating communication among players, coaches, and staff in fast-paced Division I settings, and supporting coaching staffs with analysis.
+  status: Demonstrated
+  evidence:
+  - label: Division I operations role
+    url: /experience/
+- title: Financial & commercial analysis
+  description: "Financial modeling and the economics behind decisions: pricing, valuation, and return on investment."
+  status: Growth area
+  evidence: []
+- title: AI & machine learning
+  description: Predictive modeling, computer vision, and responsible applications of AI to business problems.
+  status: Growth area
+  evidence: []

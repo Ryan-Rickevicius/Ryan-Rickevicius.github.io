@@ -20,13 +20,20 @@ params:
   project_type: Research
   methods: ["Statistical Modeling", "Statistical Analysis"]
   business_skills: ["Research Communication", "Problem Definition"]
-  executive_summary: "Developed Plate Distance Differential using 2025 MLB Statcast data and a generalized linear mixed model to study whiff probability. Presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation."
-  evidence_note: "The full model output and research poster are not published here. Numerical effect sizes, validation results, and causal claims are not reported in this overview."
+  business_lens:
+    decision: "Whether plate-position change between pitches is a useful lens for evaluating pitch sequencing."
+    stakeholders:
+      - Faculty research advisor
+      - Sport management research audience
+    transferable: "Defining a new metric, testing it with an appropriate statistical model, and stating its limits: the core of building a business KPI or evaluating an initiative."
+  executive_summary: "Developed Plate Distance Differential using 2025 MLB Statcast data and a generalized linear mixed model to study whiff probability. Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Presented at the Tri-State Sport Management 2026 Annual Summit Poster Presentation."
+  evidence_note: "Built entirely on public 2025 MLB Statcast data. The headline estimate is reported; the full model output and research poster are not yet published here. The result is an association from an observational model, not a causal claim."
   category: Research
   tools:
     - MLB Statcast
     - Statistical modeling
   featured: true
+  verified_outcome: "Each 1-inch increase in Plate Distance Differential was associated with a 25.3% increase in whiff probability (p < 0.001)."
   role: Undergraduate Researcher
   organization: Quinnipiac University
   advisor: Dr. Deokkyung Ock
@@ -39,11 +46,11 @@ params:
   embeds: []
 ---
 
-## The question
+## Situation
 
 Pitch sequencing involves more than looking at one pitch at a time. For this research, I examined how changes in plate position between pitches relate to the probability of a swing and miss.
 
-## Data and approach
+## Approach
 
 I developed Plate Distance Differential, or PDD, to quantify plate-position change between pitches. The research used 2025 MLB Statcast data and a generalized linear mixed model to examine the relationship with whiff probability.
 
@@ -53,8 +60,12 @@ Dr. Deokkyung Ock advised the project at Quinnipiac University.
 
 I developed the PDD metric and applied the statistical model. I also presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation in Hackensack, New Jersey.
 
-## Interpreting the work
+## Finding
+
+Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Because the data are observational, the result describes an association between sequencing and swing-and-miss outcomes rather than proving that location change alone causes whiffs.
+
+The work uses only public data, so it can be shared, reproduced, and extended.
+
+## Interpretation and limits
 
 The project connects a baseball question with a measurable variable and a statistical method. Its value depends on explaining how the metric is defined, what the model estimates, and the limits of the interpretation.
-
-This overview describes the research question and approach. Detailed estimates and figures belong with the full research materials so readers can evaluate them in context.
