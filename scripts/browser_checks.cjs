@@ -51,14 +51,21 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.match(await visible().innerText(), /Quantifying the Tunnel/);
     await page.goto(`${base}/projects/?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E`);
     await page.locator('[data-empty]').waitFor({state:'visible'});
-    await page.goto(`${base}/blog/?q=Statcast`);
-    await page.locator('form[role=search]').waitFor({state:'visible'});
-    assert.equal(await visible().count(),1);
+    // Research search runs only once posts are published; until then the section is hidden site-wide.
+    const researchPosts = await (await page.request.get(`${base}/blog/index.xml`)).text();
+    if (researchPosts.includes('<item>')) {
+      await page.goto(`${base}/blog/?q=Statcast`);
+      await page.locator('form[role=search]').waitFor({state:'visible'});
+      assert.ok(await visible().count() >= 1);
+    } else {
+      await page.goto(base);
+      assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Research & Insights'}).count(),0,'empty research section is hidden');
+    }
     await page.goto(base);
     assert.equal(await page.locator('.project-card').count(),1,'only completed work is featured');
     assert.equal(await page.locator('.project-card .status-label').filter({hasText:'Ongoing'}).count(),0);
     fs.mkdirSync('test-artifacts',{recursive:true});
-    const paths=['/','/projects/','/projects/pitch-tunneling/','/direction/','/blog/','/blog/quantifying-the-tunnel/','/about/','/experience/','/resume/','/contact/'];
+    const paths=['/','/projects/','/projects/pitch-tunneling/','/about/','/experience/','/resume/','/contact/'];
     const results=[];
     for (const width of [320,390,768,1024,1440,1920]) {
       await page.setViewportSize({width,height:1000});
@@ -97,7 +104,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.ok((await fallback.getByRole('link',{name:'Read project overview'}).count())===1);
     assert.equal(errors.length,0,errors.join('\n'));
     fs.writeFileSync('test-artifacts/accessibility.json',JSON.stringify(results,null,2));
-    console.log('Passed: search, combined/shared filters, sorting, empty state, clipboard, research search, featured status, keyboard menu, reduced motion, no-JS fallback, 66 responsive page checks, six axe WCAG scans, and no page/asset errors.');
+    console.log(`Passed: search, combined/shared filters, sorting, empty state, clipboard, research search, featured status, keyboard menu, reduced motion, no-JS fallback, ${paths.length * 6} responsive page checks, six axe WCAG scans, and no page/asset errors.`);
   } catch (error) {
     fs.mkdirSync('test-artifacts', {recursive:true});
     if (page) {

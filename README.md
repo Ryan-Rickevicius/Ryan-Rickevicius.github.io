@@ -8,7 +8,7 @@ A Hugo portfolio connecting verified sports research and decision-support experi
 
 ## Start here
 
-Sign into Pages CMS with GitHub and open this repository. **Projects**, **Research & Insights**, **Homepage**, **Direction page**, **Capabilities**, **Direction: thesis, industries and growth areas**, **About**, **Experience introduction**, **Resume introduction**, **Contact**, and **Profile, experience and resume** edit the underlying source files. The existing GitHub App connection requires the owner's authorization only if it has not already been connected.
+Sign into Pages CMS with GitHub and open this repository. **Projects**, **Research & Insights**, **Homepage**, **Capabilities**, **Homepage industry focus**, **About**, **Experience introduction**, **Resume introduction**, **Contact**, and **Profile, experience and resume** edit the underlying source files. The existing GitHub App connection requires the owner's authorization only if it has not already been connected.
 
 - [Project system and maintenance](docs/PROJECT-SYSTEM.md): metadata, filtering, case studies, profile, resume, and testing.
 - [Media and publication guide](docs/CONTENT-GUIDE.md): uploads, supported embeds, scheduling, and previews.
@@ -45,7 +45,7 @@ For a downloadable draft preview: **Actions → Preview drafts → Run workflow*
 | `content/blog/` | Research & Insights; established URLs and RSS preserved |
 | `data/profile.yaml` | Contact, education, experience, skills, and current resume |
 | `data/capabilities.yaml` | Capability framework; *Demonstrated* entries must link to evidence; *Growth area* marks skills not yet shown (enforced by the validator) |
-| `data/direction.yaml` | Positioning thesis, industry focus, and long-term growth areas (Direction page) |
+| `data/industries.yaml` | Homepage industry focus |
 | `data/disciplines.yaml` | Project filter disciplines (legacy homepage grid replaced by capabilities) |
 | `assets/uploads/` | Media published when referenced by eligible pages |
 | `static/resume/` | Public resume PDF; existing stable URL preserved |

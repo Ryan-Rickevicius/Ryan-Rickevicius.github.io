@@ -3,7 +3,7 @@
 {{- $projects := .projects -}}
 {{- if and $caps (ge (len $projects) 2) -}}
 <section class="section-space" aria-labelledby="matrix-title">
-  <div class="section-heading"><div><p class="eyebrow">Capability evidence</p><h2 id="matrix-title">Which work demonstrates what.</h2></div><a href="{{ "direction/" | relURL }}">Capabilities &amp; direction <span aria-hidden="true">↗</span></a></div>
+  <div class="section-heading"><div><p class="eyebrow">Capability evidence</p><h2 id="matrix-title">Which work demonstrates what.</h2></div><a href="{{ "about/" | relURL }}">About me <span aria-hidden="true">↗</span></a></div>
   <div class="evidence-matrix-wrap" tabindex="0" role="region" aria-label="Capability evidence table">
     <table class="evidence-matrix">
       <thead><tr><th scope="col" style="text-align:left">Project</th>{{ range $caps }}<th scope="col">{{ .title }}</th>{{ end }}</tr></thead>

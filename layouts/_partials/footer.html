@@ -6,7 +6,7 @@
     <a href="{{ $p.linkedin }}">LinkedIn</a>
     <a href="{{ $p.github }}">GitHub</a>
     {{ with $p.resume }}<a href="{{ partial "resume-url.html" . }}">Resume</a>{{ end }}
-    {{ with site.GetPage "blog" }}<a href="{{ .RelPermalink }}index.xml">RSS</a>{{ end }}
+    {{ if (where site.RegularPages "Section" "blog") }}{{ with site.GetPage "blog" }}<a href="{{ .RelPermalink }}index.xml">RSS</a>{{ end }}{{ end }}
   </nav>
   <span class="footer-note">© {{ now.Year }}</span>
 </footer>
