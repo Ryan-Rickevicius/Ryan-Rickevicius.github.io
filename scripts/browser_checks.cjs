@@ -58,7 +58,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.locator('.project-card').count(),1,'only completed work is featured');
     assert.equal(await page.locator('.project-card .status-label').filter({hasText:'Ongoing'}).count(),0);
     fs.mkdirSync('test-artifacts',{recursive:true});
-    const paths=['/','/projects/','/projects/pitch-tunneling/','/blog/','/blog/quantifying-the-tunnel/','/about/','/experience/','/resume/','/contact/'];
+    const paths=['/','/projects/','/projects/pitch-tunneling/','/direction/','/blog/','/blog/quantifying-the-tunnel/','/about/','/experience/','/resume/','/contact/'];
     const results=[];
     for (const width of [320,390,768,1024,1440,1920]) {
       await page.setViewportSize({width,height:1000});

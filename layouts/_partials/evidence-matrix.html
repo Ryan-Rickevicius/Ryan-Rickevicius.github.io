@@ -1,0 +1,14 @@
+{{- /* Projects × demonstrated capabilities, derived from data/capabilities.yaml evidence links. */ -}}
+{{- $caps := where hugo.Data.capabilities "status" "Demonstrated" -}}
+{{- $projects := .projects -}}
+{{- if and $caps (ge (len $projects) 2) -}}
+<section class="section-space" aria-labelledby="matrix-title">
+  <div class="section-heading"><div><p class="eyebrow">Capability evidence</p><h2 id="matrix-title">Which work demonstrates what.</h2></div><a href="{{ "direction/" | relURL }}">Capabilities &amp; direction <span aria-hidden="true">↗</span></a></div>
+  <div class="evidence-matrix-wrap" tabindex="0" role="region" aria-label="Capability evidence table">
+    <table class="evidence-matrix">
+      <thead><tr><th scope="col" style="text-align:left">Project</th>{{ range $caps }}<th scope="col">{{ .title }}</th>{{ end }}</tr></thead>
+      <tbody>{{ range $projects }}{{ $url := .RelPermalink }}<tr><th scope="row"><a href="{{ $url }}">{{ .Title }}</a></th>{{ range $caps }}{{ $hit := false }}{{ range .evidence }}{{ if eq (.url | relURL) $url }}{{ $hit = true }}{{ end }}{{ end }}<td>{{ if $hit }}<span class="dot" role="img" aria-label="Demonstrated"></span>{{ else }}<span class="sr-only">Not shown</span>{{ end }}</td>{{ end }}</tr>{{ end }}</tbody>
+    </table>
+  </div>
+</section>
+{{- end -}}
