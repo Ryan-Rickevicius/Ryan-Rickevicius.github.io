@@ -9,11 +9,12 @@ const base = 'http://127.0.0.1:8765';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 (async () => {
   let browser;
+  let page;
   try {
     for (let i=0;i<40;i++) { try { if ((await fetch(base)).ok) break; } catch (_) {} await sleep(100); }
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
-    const page = await context.newPage();
+    page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => { if (response.status() >= 400 && response.url().startsWith(base)) errors.push(`${response.status()} ${response.url()}`); });
@@ -96,5 +97,12 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(errors.length,0,errors.join('\n'));
     fs.writeFileSync('test-artifacts/accessibility.json',JSON.stringify(results,null,2));
     console.log('Passed: search, combined/shared filters, sorting, empty state, clipboard, research search, featured status, keyboard menu, reduced motion, no-JS fallback, 66 responsive page checks, six axe WCAG scans, and no page/asset errors.');
+  } catch (error) {
+    fs.mkdirSync('test-artifacts', {recursive:true});
+    if (page) {
+      fs.writeFileSync('test-artifacts/failure.html', await page.content());
+      await page.screenshot({path:'test-artifacts/failure.png',fullPage:true});
+    }
+    throw error;
   } finally { if(browser) await browser.close(); server.kill(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

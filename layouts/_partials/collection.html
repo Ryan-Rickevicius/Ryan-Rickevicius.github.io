@@ -1,13 +1,13 @@
 {{ $page := .page }}{{ $projects := .projects }}{{ $isProject := .isProject }}
 <section class="collection" data-collection aria-label="{{ if $isProject }}Project{{ else }}Research{{ end }} collection">
   <form class="collection-controls" hidden role="search" aria-label="Filter {{ if $isProject }}projects{{ else }}research{{ end }}">
-    <div class="collection-primary"><label>Search<input name="q" type="search" placeholder="Question, tool, or topic" autocomplete="off"></label><label>Category<select name="category"><option value="">All categories</option></select></label><label>Sort<select name="sort"><option value="featured">Featured</option><option value="recent">Most recent</option><option value="updated">Recently updated</option><option value="az">Alphabetical</option></select></label></div>
+    <div class="collection-primary"><label>Search<input name="q" type="search" placeholder="Question, tool, or topic" autocomplete="off"></label><label>Category<select aria-label="Category" name="category"><option value="">All categories</option></select></label><label>Sort<select aria-label="Sort" name="sort"><option value="featured">Featured</option><option value="recent">Most recent</option><option value="updated">Recently updated</option><option value="az">Alphabetical</option></select></label></div>
     <details class="more-filters"><summary>More filters</summary><div class="collection-secondary">
-      <label>Career relevance<select name="career"><option value="">All career fields</option></select></label>
-      <label>Industry<select name="industry"><option value="">All industries</option></select></label>
-      <label>Method<select name="method"><option value="">All methods</option></select></label>
-      <label>Type<select name="type"><option value="">All types</option></select></label>
-      {{ if $isProject }}<label>Status<select name="status"><option value="">All statuses</option></select></label>{{ end }}
+      <label>Career relevance<select aria-label="Career relevance" name="career"><option value="">All career fields</option></select></label>
+      <label>Industry<select aria-label="Industry" name="industry"><option value="">All industries</option></select></label>
+      <label>Method<select aria-label="Method" name="method"><option value="">All methods</option></select></label>
+      <label>Type<select aria-label="Type" name="type"><option value="">All types</option></select></label>
+      {{ if $isProject }}<label>Status<select aria-label="Status" name="status"><option value="">All statuses</option></select></label>{{ end }}
     </div></details>
     <div class="filter-footer"><p data-result-count role="status" aria-live="polite" aria-atomic="true"></p><button type="reset" class="text-button">Clear filters</button><button type="button" class="text-button" data-share>Copy filtered link</button></div>
   </form>
