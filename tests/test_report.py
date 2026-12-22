@@ -52,3 +52,59 @@ class ReportValidation(unittest.TestCase):
         image = "![Altitude](/missing.png)"
         self.assertIn(image, v.validate_report(self.path, {"chapters": [{"blocks": [
             {"kind": "steps", "items": [{"title": "Step", "text": image}]}]}]}))
+
+
+class EditorContract(unittest.TestCase):
+    """Keep the real entry editable and detect renamed or missing form fields."""
+    def test_report_fields_and_values(self):
+        import shutil
+        if not shutil.which("ruby"):
+            self.skipTest("Uses the same safe Ruby YAML loader as the production workflow")
+        project = v.ROOT / "content/projects/pitch-tunneling/index.md"
+        config, example = v.parse_yaml_batch([
+            {"path": ".pages.yml", "yaml": (v.ROOT / ".pages.yml").read_text()},
+            {"path": str(project), "yaml": project.read_text().split("---", 2)[1]},
+        ])
+        config = config["data"]
+        projects = next(x for x in config["content"] if x["name"] == "projects")
+        fields = {x["name"]: x for x in projects["fields"]}
+        sections = {x["name"]: x for x in fields["chapters"]["fields"]}
+        self.assertEqual(sections["blocks"]["blockKey"], "kind")
+        self.assertEqual({block["name"] for block in sections["blocks"]["blocks"]},
+                         {"text", "steps", "note", "formula", "figure", "detail", "chart", "table"})
+
+        def check(fields, values):
+            names = {field["name"] for field in fields}
+            self.assertEqual(len(names), len(fields))
+            self.assertFalse(values.keys() - names, f"Missing inputs for {values.keys() - names}")
+            for field in fields:
+                if "component" in field:
+                    field = {**config["components"][field["component"]], **field}
+                name = field["name"]
+                value = values.get(name)
+                if field.get("required"):
+                    self.assertNotIn(value, (None, ""), name)
+                if value is None:
+                    continue
+                settings = field.get("options", {})
+                many = field.get("list") or settings.get("multiple")
+                if many:
+                    self.assertIsInstance(value, list, name)
+                for item in (value if many else [value]):
+                    if field["type"] == "object":
+                        check(field["fields"], item)
+                    elif field["type"] == "block":
+                        key = field["blockKey"]
+                        block = next(b for b in field["blocks"] if b["name"] == item[key])
+                        check(block["fields"], {k: v for k, v in item.items() if k != key})
+                    elif field["type"] == "select":
+                        self.assertIn(item, settings["values"])
+                    elif field["type"] == "boolean":
+                        self.assertIsInstance(item, bool)
+                    elif field["type"] == "number":
+                        self.assertIn(type(item), (float, int))
+                    else:
+                        self.assertIsInstance(item, str)
+                        if item and "pattern" in field:
+                            self.assertRegex(item, field["pattern"]["regex"])
+        check(projects["fields"], example["data"])

@@ -10,6 +10,7 @@ A Hugo portfolio connecting verified sports research and decision-support experi
 
 Sign into Pages CMS with GitHub and open this repository. **Projects**, **Research & Insights**, **Homepage**, **Capabilities**, **About page industry interests**, **About**, **Experience introduction**, **Resume introduction**, **Contact**, and **Profile, experience and resume** edit the underlying source files. The existing GitHub App connection requires the owner's authorization only if it has not already been connected.
 
+- [Write a project report in Pages CMS](docs/PROJECT-REPORTS.md) covers the report editor, charts, drafts and publication.
 - [Project system and maintenance](docs/PROJECT-SYSTEM.md): metadata, filtering, case studies, profile, resume, and testing.
 - [Media and publication guide](docs/CONTENT-GUIDE.md): uploads, supported embeds, scheduling, and previews.
 - [Implementation report](docs/IMPLEMENTATION-REPORT.md): scope, factual basis, validation, limitations, and rollback.

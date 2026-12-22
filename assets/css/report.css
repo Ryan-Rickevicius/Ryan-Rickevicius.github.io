@@ -115,15 +115,29 @@
   .report-hero .eyebrow::before { width: 18px; margin-right: 8px; }
 }
 @media print {
-  .report { padding: 0; --seam: 20pt; --gutter: 14pt; }
+  .report { padding: 0; --seam: 14pt; --gutter: 12pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .report .visual-title { display: none; }
+  .report .project-facts { break-inside: avoid; font-size: 9pt; grid-template-columns: repeat(3,1fr); gap: 12pt; margin-top: 16pt; padding-top: 12pt; }
+  .report .executive-summary { margin: 0; }
+  .report .brief-points { margin-top: 10pt; padding-top: 10pt; }
+  .report .report-steps li { padding-block: 9pt; }
+  .report .report-steps li::before { top: 9pt; }
+  .report .report-steps li, .report .report-section p { margin-bottom: 6pt; }
+  .report .report-section { break-inside: avoid; }
+  .report .article-body { line-height: 1.46; }
+  .report :is(.report-formula,.report-callout,.report-figure) { padding: 12pt; margin-block: 10pt; }
+  .report .report-section h3 { margin-top: 10pt; font-size: 13pt; }
+  .report .report-section :is(.report-formula,.report-callout,.report-figure) h3 { margin-top: 0; }
+  .report .report-detail { padding-block: 10pt; }
+  .report .report-grid { margin-top: 12pt; }
   .report-progress, .report-tools, .report-switch, .report-rail, .report-jump, .report .article-tags, .report .related-projects, .report .article-footer { display: none; }
   .report-hero.with-art, .report-grid { display: block; }
-  .report-hero h1 { font-size: 32pt; }
+  .report-hero h1 { font-size: 32pt; margin-block: 10pt; }
   .report-hero, .report-grid, .report-section + .report-section { padding-block: 12pt; }
   .report .article-body, .report .report-deck, .report .brief-points { font-size: 10.5pt; }
   .report-section > h2, .report .executive-summary h2 { font-size: 18pt; }
-  .report-visual { display: flex; background: transparent; align-items: flex-start; flex-wrap: wrap; margin-top: 14pt; }
-  .report-visual figure { width: 48%; margin-right: 2%; }
+  .report-visual { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12pt; background: transparent; border-radius: 0; margin-top: 12pt; }
+  .report-visual img { max-height: 150pt; object-fit: contain; }
   .report-visual figcaption, .report-visual strong { color: black; font-size: 8pt; padding: 4pt 0; }
   .report [data-view][hidden] { display: block !important; }
   .report .executive-summary, .report-formula, .report-callout, .report-steps li, .chart-row, .report-detail { break-inside: avoid; }

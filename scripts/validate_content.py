@@ -317,7 +317,7 @@ def main() -> int:
             if slug in slugs:
                 error(path, f"duplicates the article address used by {slugs[slug].relative_to(ROOT)}.")
             slugs[slug] = path
-        elif data.get("publishDate") not in ("", None):
+        elif "publishDate" in data and (data["publishDate"] or not path.is_relative_to(ROOT / "content/projects")):
             validate_time(path, "publishDate", data["publishDate"])
         thumbnail = params.get("thumbnail")
         if thumbnail and (not isinstance(thumbnail, str) or not resource_exists(thumbnail, path)):

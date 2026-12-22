@@ -5,9 +5,9 @@ This Hugo site uses Markdown page bundles and `params` metadata. Pages CMS edits
 ## Add a project
 
 1. In Pages CMS, choose **Projects → Add**. Keep **Draft** enabled.
-2. Enter title, summary, description, a unique project ID, publication time, status, and primary discipline. Use `weight` for priority (smaller first).
+2. Enter a title, summary, a unique project ID, status and primary discipline. Set the publication time if needed. Use `weight` for priority (smaller first).
 3. Add only applicable career fields, industries, methods, tools, and business competencies. Filter options are derived from published entries; unsupported categories never generate empty landing pages.
-4. Write the executive summary and evidence note. Use the case study body for data sources, methods, findings, validation, recommendations, implementation, and limitations. Optional structured sections also accept Markdown.
+4. Write the executive summary and evidence note. Follow the [Pages CMS report guide](PROJECT-REPORTS.md) to build the cover, section navigation, tables, charts and technical notes. A short article can use **Additional article text** alone.
 5. Add actual files in downloads, HTTPS links for repositories/demos, sources, and supported embeds. Leave unavailable items blank. Add alt text to every cover.
 6. Preview and validate. Set status accurately, turn off Draft, and save when ready. A scheduled future publication still waits for an eligible build.
 
@@ -17,6 +17,8 @@ CLI alternative: `hugo new content --kind project projects/my-project/index.md`.
 
 | Field | Purpose |
 | --- | --- |
+| `brief` | Optional decision headline, key numbers, notes and cover images |
+| `chapters` | Ordered report sections with rich text and optional content blocks |
 | `params.project_id` | Stable unique ID for projects |
 | `slug` | Optional URL override; keep published paths stable |
 | `publishDate`, `lastmod` | Publication and update times; not project completion dates |
