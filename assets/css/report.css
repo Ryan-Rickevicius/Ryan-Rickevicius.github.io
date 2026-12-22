@@ -99,7 +99,7 @@ p{text-wrap:pretty}
 .formula{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:5%;border:1px solid var(--line);border-radius:14px;padding:22px 30px;margin:25px 0}
 .formula img{height:auto;width:100%;max-width:230px;margin:auto}
 .formula figcaption{border-left:1px solid var(--line);padding-left:30px}
-.formula strong{font-size:24px;display:block;margin:4px 0;letter-spacing:-.025em}
+.formula figcaption>strong{font-size:24px;display:block;margin:4px 0;letter-spacing:-.025em}
 .formula p{font-size:15.5px;color:var(--text)}
 .ref{font-size:.8em;vertical-align:super}
 .flow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:22px 0}
@@ -401,7 +401,7 @@ td{white-space:nowrap}
  .formula{display:grid;grid-template-columns:29% 1fr;margin:11pt 0}
  .formula img{max-width:110pt}
  .formula figcaption{padding:0 0 0 15pt;border-left:1px solid var(--line);border-top:0;margin:0}
- .formula strong{font-size:15pt}
+ .formula figcaption>strong{font-size:15pt}
  .formula p,.note,.inside,.steps p,.staff-lead p,.chart-caption,.refs,.dictionary{font-size:9.5pt;line-height:1.45}
  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:17pt;margin:10pt 0}
  .flow li{display:block;padding:3pt 0;font-size:9pt}
@@ -543,5 +543,5 @@ td{white-space:nowrap}
   .report:not(.simulation) .report-section{padding-block:10pt;border-top:1px solid var(--line)!important;break-inside:avoid}
   .simulation .report-chart [data-view][hidden]{display:none!important}
   .simulation .report-chart .chart-data{display:none!important}
-  .simulation .sheet:last-of-type .folds:nth-last-child(2){break-before:auto}
+ 
 }
