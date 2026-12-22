@@ -148,6 +148,8 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
       await bars.getByRole('button',{name,exact:true}).click();
       assert.equal(await bars.locator('[data-view]:visible').count(),1);
       assert.equal(await bars.locator('[data-view]:visible .plot').count(),3);
+      assert.ok(await bars.locator('[data-view]:visible .ticks span').evaluateAll(ticks=>
+        ticks.length===5 && ticks.every(t=>t.clientHeight<2*parseFloat(getComputedStyle(t).lineHeight))));
     }
     await bars.locator('[data-view]:visible summary').click();
     assert.equal(await bars.locator('tbody tr:visible').count(),3);
@@ -170,6 +172,11 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         await page.goto(base+path);
         await page.evaluate(() => document.fonts.ready);
         const sizes=await page.evaluate(() => ({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+        if (path===demoPath) {
+          const tick = page.locator('.comparison:visible .ticks span').last();
+          assert.equal(await tick.innerText(),'40%');
+          assert.ok(await tick.evaluate(t=>t.clientHeight<2*parseFloat(getComputedStyle(t).lineHeight)), 'axis end label stays on one line');
+        }
         assert.ok(sizes.scroll <= sizes.client+1, `${path} overflows at ${width}: ${JSON.stringify(sizes)}`);
       }
       if (width === 390 || width === 1440) {

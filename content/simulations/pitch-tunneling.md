@@ -105,6 +105,7 @@ chapters:
     The adjusted comparison asks what those rates would look like with a common mix of pitchers and pitch situations.
   blocks:
   - kind: chart
+    tenths: true
     style: Grouped bars
     title: Figure 02  /  Misses per 100 swings
     filter_label: After a fastball
@@ -245,6 +246,7 @@ chapters:
       two strikes and ended more often with a slider or changeup. A coach comparing the two groups directly
       would be comparing several things at once.
   - kind: chart
+    tenths: true
     style: Compact pairs
     title: Figure 03  /  Context across all swings
     unit: '%'
@@ -303,6 +305,7 @@ chapters:
       tool. The same pitchers appear in training and testing, so the comparison says nothing about an unfamiliar
       pitcher.
   - kind: chart
+    tenths: true
     style: Interval
     title: Figure 04  /  Adjusted wide-minus-close gap
     series: Adjusted gap

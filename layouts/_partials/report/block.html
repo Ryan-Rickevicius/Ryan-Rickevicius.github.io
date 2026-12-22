@@ -27,7 +27,7 @@
   {{ else if eq .kind "flow" }}
     {{ with .title }}<h3>{{ . }}</h3>{{ end }}
     {{ if .split }}
-      <div class="split" style="grid-template-columns:{{ int .split }}fr {{ sub 100 (int .split) }}fr">
+      <div class="split" style="--split:{{ int .split }}fr {{ sub 100 (int .split) }}fr">
         {{ range .items }}<div><span>{{ .title }}</span><strong>{{ .value }}</strong>{{ with .context }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
       </div>
     {{ else }}

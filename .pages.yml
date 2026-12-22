@@ -138,6 +138,7 @@ components:
         fields:
         - {name: title, label: Chart title, type: string, required: true}
         - {name: style, label: Chart style, type: select, options: {values: [Points, Grouped bars, Compact pairs, Interval]}, description: "Bars use nonnegative values. Compact pairs need two series. Interval uses a single estimate with both bounds."}
+        - {name: tenths, label: Show one decimal place on bars and intervals, type: boolean}
         - {name: ceiling, label: Axis limit for bars or interval, type: number, options: {min: 0, step: any}}
         - {name: filter_label, label: Label before filters, type: string}
         - {name: row_label, label: Group column heading, type: string}
