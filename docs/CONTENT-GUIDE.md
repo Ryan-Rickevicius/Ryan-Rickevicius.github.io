@@ -7,13 +7,17 @@ Use the browser editor for ordinary updates. It saves Markdown and uploaded file
 1. Open [Pages CMS](https://app.pagescms.org/) and sign in with your GitHub account.
 2. Install or authorize Pages CMS for **Ryan-Rickevicius.github.io**. Choose access to this repository when GitHub offers a repository selection.
 3. Open that repository on the **main** branch. The supplied `.pages.yml` configures the editing screens.
-4. Confirm that Analytics Journal, Selected work, About page, Contact page, and Profile, experience and resume are listed.
+4. Confirm that Research & Insights, Projects, About page, Contact page, and Profile, experience and resume are listed.
 
 This account connection requires your GitHub sign-in and authorization. Having the configuration in the repository does not itself grant the editor access. No separate content database or paid hosting plan is needed for this setup.
 
+## Write a project report
+
+Open **Projects** and follow the [report field guide](PROJECT-REPORTS.md) to assemble the brief, report sections and charts.
+
 ## Write a journal article
 
-1. Open **Analytics Journal** and choose **New**.
+1. Open **Research & Insights** and choose **New**.
 2. Enter a title and a short preview summary. The editor creates the filename from the title automatically. Keep the article’s address stable once it is published.
 3. Choose a publication date and time in **Eastern Time**. The site uses America/New_York, including daylight saving time. Enter the intended Eastern wall-clock time even if you are travelling.
 4. Keep **Keep as draft** switched on while working.
@@ -63,7 +67,7 @@ New custom interactions or a provider outside this list need a one-time integrat
 ## Update other pages
 
 - **Homepage:** Edit the main headline and small heading above it. The Profile screen holds the main introduction; Additional introduction is optional extra text.
-- **Selected work:** Edit the case-study title, summary, article, organization, role, period, cover image, reports, and supported embeds. The Main question, Analytical approach, and Data and project context fields supply the homepage's featured-project notes. Display order puts smaller numbers first. If several projects have Featured enabled, the lowest display-order number is used for the main homepage feature.
+- **Projects** Edit the case-study title, summary, article, organization, role, period, cover image, reports, and supported embeds. The Main question, Analytical approach, and Data and project context fields supply the homepage's featured-project notes. Display order puts smaller numbers first. If several projects have Featured enabled, the lowest display-order number is used for the main homepage feature.
 - **About page:** Edit the main headline and biography through labeled fields.
 - **Contact page:** Edit the main headline and introductory text. Change email and social links in the Profile screen.
 - **Profile, experience and resume:** Update the homepage introduction, internship interest, contact links, education, experience, skill groups, interests, or public resume PDF.

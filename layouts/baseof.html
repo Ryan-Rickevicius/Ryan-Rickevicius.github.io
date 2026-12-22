@@ -10,6 +10,12 @@
   <link rel="preload" href="{{ "fonts/inter-700.woff" | relURL }}" as="font" type="font/woff" crossorigin>
   {{ $css := resources.Get "css/styles.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ if and .IsPage (eq .Section "projects") (or .Params.chapters .Params.brief) }}
+    {{ $reportCSS := resources.Get "css/report.css" | minify | fingerprint }}
+    {{ $reportJS := resources.Get "js/report.js" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $reportCSS.RelPermalink }}" integrity="{{ $reportCSS.Data.Integrity }}">
+    <script src="{{ $reportJS.RelPermalink }}" integrity="{{ $reportJS.Data.Integrity }}" defer></script>
+  {{ end }}
   <meta name="theme-color" content="#f8faff">
   <meta property="og:title" content="{{ .Title | default site.Title }}">
   <meta property="og:description" content="{{ .Description | default site.Params.description }}">

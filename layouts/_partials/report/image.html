@@ -1,0 +1,7 @@
+{{- $media := partial "resolve-media.html" (dict "page" .page "path" .item.image) -}}
+{{- if $media.valid -}}
+  <img src="{{ $media.url | safeURL }}" alt="{{ .item.alt }}" decoding="async" loading="{{ if .cover }}eager{{ else }}lazy{{ end }}"
+    {{- if and $media.resource (eq $media.resource.ResourceType "image") (ne $media.resource.MediaType.SubType "svg") }} width="{{ $media.resource.Width }}" height="{{ $media.resource.Height }}"{{ end }}>
+{{- else -}}
+  {{- errorf "Cannot resolve report figure %q in %s" .item.image .page.File.Path -}}
+{{- end -}}
