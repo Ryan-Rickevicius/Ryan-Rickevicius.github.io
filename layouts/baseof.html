@@ -20,7 +20,7 @@
     {{ $nav := resources.Get "js/navigation.js" | minify | fingerprint }}<script src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}" defer></script>
   {{ end }}
   <meta name="theme-color" content="#f8faff">
-  <meta property="og:title" content="{{ .Title | default site.Title }}">
+  <meta property="og:title" content="{{ .Title | default site.Title }}{{ if eq .Section "simulations" }} · Simulation{{ end }}">
   <meta property="og:description" content="{{ .Description | default site.Params.description }}">
   <meta property="og:type" content="{{ if eq .Section "blog" }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
@@ -31,12 +31,12 @@
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
   {{ if or .Draft (gt .PublishDate now) (eq .Section "simulations") }}<meta name="robots" content="noindex,nofollow">{{ end }}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ .Title | default site.Title }}">
+  <meta name="twitter:title" content="{{ .Title | default site.Title }}{{ if eq .Section "simulations" }} · Simulation{{ end }}">
   <meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
   <meta name="twitter:image" content="{{ $socialImage }}">
   <meta property="og:image:alt" content="{{ $socialAlt }}">
   <meta name="twitter:image:alt" content="{{ $socialAlt }}">
-  {{ if ne .Section "simulations" }}{{ partial "structured-data.html" . }}{{ end }}
+  {{ partial "structured-data.html" . }}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

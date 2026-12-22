@@ -4,12 +4,21 @@ Open [Pages CMS](https://app.pagescms.org/), choose **Ryan-Rickevicius.github.io
 
 For a new report choose **New** at the top of Projects. Keep **Keep as draft** on while writing. Drafts are excluded from the website, but the GitHub repository is public. Use material you have permission to share.
 
+## Choose the page you want to edit
+
+| Pages CMS entry | Public page | Purpose |
+| --- | --- | --- |
+| Projects → Quantifying the Tunnel | [Original study](https://ryanrickevicius.com/projects/pitch-tunneling/) | The undergraduate study, reported estimate and caveats |
+| Pitch study simulation | [Interactive simulation](https://ryanrickevicius.com/simulations/pitch-tunneling/) | A separate example using fictional data throughout |
+
+Both screens use the same cover, sections and content blocks. The **Report** and **Simulation** tabs follow the paired paths under **Report cover and executive brief**. Leave the paths unchanged on these two pages. New projects can leave that field empty. A simulation stays out of project lists, feeds and the sitemap, but anyone with the link can read it. Keep real findings and simulated examples separate.
+
 ## Start with the decision
 
 1. Write the title and a one-sentence project summary. In **Project details**, enter a unique, permanent **Stable project ID** such as `lineup-spacing`, the **Project status**, and the **Primary discipline**. These three fields are needed even for drafts.
 2. Write the **Main question** in the words a coach or decision maker would use. The project card and report both use it. Enter a short **Executive summary** with the supported result and an **Evidence, availability, and limitations** note that states where the finding stops. Both are needed to publish. Add a **Practical takeaway** if the evidence suggests an action.
 3. In **Report cover and executive brief**, enter a **Decision headline**. Without one, the executive summary becomes the headline. Add up to three **Key numbers** with units, sample sizes or reference points. Leave unsupported numbers out.
-4. Add **Cover comparison** entries to show alternative views. Each needs a button label, image and screen reader description. The first image opens by default. Keep dimensions consistent and identify illustrative examples in the caption. With no comparison, the report uses the ordinary cover if one exists.
+4. Add **Cover comparison** entries to show alternative views. Each needs a button label, image and screen reader description. Set **Cover image shown first** to the position you want readers to see first. For example, use 2 to show Wide while keeping Close as the left button. Use the viewpoint field for a shared caption label. Keep dimensions consistent and identify illustrative examples in the caption. With no comparison, the report uses the ordinary cover if one exists.
 5. Add a **Report sections** item. Enter a heading, an optional short contents label and opening text. Use the toolbar for links, emphasis and lists. Drag sections into reading order. The site adds numbering and a contents list. A heading without text or blocks stays hidden.
 
 A short project can use **Additional article text** alone. In a full report, this text follows the last section. The existing **Extra plain sections** field is for simple text after the article.
@@ -21,13 +30,15 @@ Within a section choose **Additional content**. Mix and reorder these blocks as 
 | Choose | Enter | What appears |
 | --- | --- | --- |
 | Rich text | Optional subheading and formatted paragraphs | Text between figures or results |
-| Key point or caution | Heading, explanation and optional caution switch | A blue takeaway or amber limitation |
-| Formula or definition | Name, plain text expression and explanation of units | A highlighted definition |
+| Key point or caution | Heading, explanation and optional caution switch | A blue takeaway or amber limitation. Fill in **Recommendation label** for a navy panel |
+| Formula or definition | Name, plain text expression and explanation of units | An optional diagram alongside the expression |
 | Image or chart | Title, image, description and caption | A labeled figure with source context |
 | Spreadsheet table | Title and a rectangular copy from Excel or Sheets | A scrollable table with column and row headings |
 | Comparison chart | Numeric estimates, optional comparisons and bounds | A chart with exact values and optional view buttons |
+| Sample flow or split | Up to three stages with totals, or two groups with a whole percentage for group one | A sequence of counts or a proportional training and testing split |
+| Dataset download | A file under **Dataset for download** and a title in the block | A sidebar link and a download panel |
 | Numbered plan | One action and explanation per step | An ordered implementation or review plan |
-| Expandable technical note | A question and its answer | A detail readers can open and that expands for printing |
+| Expandable technical note | A question and its answer | An expandable explanation with optional equation, table or data dictionary |
 
 **Spreadsheet tables.** Copy the header row and values together. Use a label for the first column and keep line breaks out of individual cells. For manual entry, separate cells with a vertical bar, as in the following format example. Every row must have the same number of cells.
 
@@ -37,11 +48,20 @@ Review | Analyst | Confirm the sample
 Decision | Coach | Select clips
 ```
 
-**Comparison charts.** Enter one unit for the chart. A value of 8.5 with unit % means 8.5%. Add a view such as “Overall”, then a row for each group. Add another view to compare filters. Each view needs its own values. The site plots the supplied estimates on a shared scale. It does not fit a model or calculate uncertainty.
+**Comparison charts.** Choose a display.
+
+- **Points** works for positive and negative values on one scale.
+- **Grouped bars** compares nonnegative estimates with optional comparison bars and interval whiskers. Add counts and their headings for the expandable data table.
+- **Compact pairs** compares two nonnegative series in a smaller space. Omit interval fields.
+- **Interval** displays a single series with lower and upper bounds on a scale centered on zero.
+
+Enter one unit for the chart. A value of 8.5 with unit % means 8.5%. Add a view such as “Overall”, then a row for each group. Add another view to compare filters. Each view needs its own values. The site plots the supplied estimates on a shared scale. It does not fit a model or calculate uncertainty.
 
 - For a second series, give it a comparison label and supply a comparison value in every row.
 - For intervals, enter the interval label and give every row a lower and upper bound around the estimate. Zero is a valid value. Leave both the label and the corresponding numbers blank to omit a series or interval.
 - Use the view interpretation to explain what changed, and the caption to define the denominator, source and units.
+
+The sample CSV is a downloadable source. Its contents do not automatically update the fields. After changing the analysis, update the figures, sample totals, interpretation and dataset together. Use the simulation entry to inspect a complete example of each block.
 
 ## Help different readers find the right evidence
 
