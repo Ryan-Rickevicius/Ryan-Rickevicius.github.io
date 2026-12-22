@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="170" viewBox="0 0 230 170" role="img" aria-label="A right triangle with a five-inch horizontal side, a twelve-inch vertical side and a thirteen-inch diagonal.">
+    <path d="M79 140H129V20" fill="none" stroke="#7388a8" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <path d="M120 140v-9h9" fill="none" stroke="#7388a8"/>
+    <path d="M79 140L129 20" stroke="#194de2" stroke-width="3"/>
+    <circle cx="79" cy="140" r="6" fill="#194de2"/><circle cx="129" cy="20" r="6" fill="#d76e20"/>
+    <g fill="#132341" font-family="Inter,Arial,sans-serif" font-size="13">
+    <text x="104" y="160" text-anchor="middle">5 in</text><text x="142" y="85">12 in</text>
+    <text x="90" y="78" text-anchor="middle" font-weight="bold" fill="#1847c4" transform="rotate(-67.38 90 78)">13 in</text>
+    <text x="66" y="144" text-anchor="end">Pitch 1</text><text x="142" y="25">Pitch 2</text></g>
+   </svg>

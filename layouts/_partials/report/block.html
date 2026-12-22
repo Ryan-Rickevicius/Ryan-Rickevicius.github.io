@@ -5,26 +5,48 @@
     {{ with .title }}<h3>{{ . }}</h3>{{ end }}
     {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}
   {{ else if eq .kind "formula" }}
-    <div class="report-formula">
-      <h3>{{ .title }}</h3>
-      <p class="expression">{{ .expression }}</p>
-      {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}
-    </div>
+    <figure class="formula{{ if not .image }} no-image{{ end }}"{{ with .anchor }} id="{{ . }}"{{ end }}>
+      {{ if .image }}{{ partial "report/image.html" (dict "page" $page "item" .) }}{{ end }}
+      <figcaption><span class="smallcap">{{ .title }}</span><strong>{{ .expression }}</strong>
+        {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}
+      </figcaption>
+    </figure>
   {{ else if eq .kind "note" }}
-    <div class="report-callout{{ if .caution }} caution{{ end }}">
-      <h3>{{ .title }}</h3>
-      {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}
-    </div>
+    {{ if .badge }}
+      <div class="staff-lead"><div class="smallcap">{{ .badge }}</div><h3>{{ .title }}</h3>
+      {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}</div>
+    {{ else }}
+      <div class="note{{ if .caution }} caution{{ end }}"><strong>{{ .title }}</strong>
+      {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}</div>
+    {{ end }}
   {{ else if eq .kind "steps" }}
     {{ with .title }}<h3>{{ . }}</h3>{{ end }}
-    <ol class="report-steps">
-      {{ range .items }}<li><strong>{{ .title }}</strong>{{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}</li>{{ end }}
+    <ol class="steps">
+      {{ range .items }}<li><div><b>{{ .title }}</b>{{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}</div></li>{{ end }}
     </ol>
+  {{ else if eq .kind "flow" }}
+    {{ with .title }}<h3>{{ . }}</h3>{{ end }}
+    {{ if .split }}
+      <div class="split" style="grid-template-columns:{{ int .split }}fr {{ sub 100 (int .split) }}fr">
+        {{ range .items }}<div><span>{{ .title }}</span><strong>{{ .value }}</strong>{{ with .context }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+      </div>
+    {{ else }}
+      <ol class="flow">{{ range .items }}<li><strong>{{ .value }}</strong>{{ .title }}{{ with .context }}<span>{{ . }}</span>{{ end }}</li>{{ end }}</ol>
+    {{ end }}
   {{ else if eq .kind "detail" }}
-    <details class="report-detail">
-      <summary>{{ .title }}</summary>
-      {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}
-    </details>
+    <div class="folds">
+      <details class="report-detail"{{ if .expanded }} open{{ end }}{{ with .anchor }} id="{{ . }}"{{ end }}>
+        <summary>{{ .title }}</summary>
+        <div class="inside">
+          {{ with .text }}{{ $page.RenderString $markdown . }}{{ end }}
+          {{ with .equation }}<div class="equation">{{ . }}</div>{{ end }}
+          {{ with .after }}{{ $page.RenderString $markdown . }}{{ end }}
+          {{ if .cells }}{{ partial "report/table.html" (dict "title" (.table_title | default .title) "cells" .cells) }}{{ end }}
+          {{ with .terms }}<dl class="dictionary">{{ range . }}<dt>{{ .term }}</dt><dd>{{ .definition }}</dd>{{ end }}</dl>{{ end }}
+          {{ with .note }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </details>
+    </div>
   {{ else if eq .kind "figure" }}
     <figure class="report-figure">
       <h3>{{ .title }}</h3>
@@ -32,26 +54,22 @@
       {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
     </figure>
   {{ else if eq .kind "table" }}
-    {{ $lines := split (trim (replace .cells "\r" "") "\n") "\n" }}
-    {{ $separator := cond (in (index $lines 0) "\t") "\t" "|" }}
-    <figure class="report-table">
-      <div class="table-scroll" role="region" aria-label="{{ .title }}" tabindex="0">
-        <table>
-          <caption>{{ .title }}</caption>
-          <thead><tr>{{ range split (index $lines 0) $separator }}<th scope="col">{{ strings.TrimSpace . }}</th>{{ end }}</tr></thead>
-          <tbody>
-            {{ range after 1 $lines }}
-              {{ if strings.TrimSpace . }}<tr>{{ range $i, $cell := split . $separator }}
-                {{ if eq $i 0 }}<th scope="row">{{ strings.TrimSpace $cell }}</th>{{ else }}<td>{{ strings.TrimSpace $cell }}</td>{{ end }}
-              {{ end }}</tr>{{ end }}
-            {{ end }}
-          </tbody>
-        </table>
-      </div>
-      {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-    </figure>
+    <div class="report-table">{{ partial "report/table.html" . }}</div>
   {{ else if eq .kind "chart" }}
-    {{ partial "report/chart.html" . }}
+    {{ if and .style (ne .style "Points") }}
+      {{ partial "report/comparison.html" (dict "block" . "page" $page) }}
+    {{ else }}
+      {{ partial "report/chart.html" . }}
+    {{ end }}
+  {{ else if eq .kind "download" }}
+    {{ with $page.Params.brief.dataset }}
+      {{ $file := partial "resolve-media.html" (dict "page" $page "path" .) }}
+      {{ if $file.valid }}
+        <div class="file"><div><strong>{{ $.block.title }}</strong><span>{{ $.block.caption }}</span></div>
+          <a href="{{ $file.url }}" download class="action"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download {{ upper (strings.TrimPrefix "." (path.Ext .)) }}</a>
+        </div>
+      {{ end }}
+    {{ end }}
   {{ else }}
     {{ errorf "Unknown report block %q in %s" .kind $page.File.Path }}
   {{ end }}

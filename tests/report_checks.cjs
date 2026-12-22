@@ -39,14 +39,14 @@ module.exports = async function checkReport(page, base) {
     execFileSync('hugo',['--minify'],{cwd:temp,stdio:'inherit'});
     const html = name => fs.readFileSync(path.join(temp,'public/projects',name,'index.html'),'utf8');
     assert.ok(html('simple-fixture').includes('Extra article text.'));
-    assert.ok(!html('simple-fixture').includes('report-hero'));
+    assert.ok(!html('simple-fixture').includes('report-progress'));
     const rendered = html('report-fixture');
     assert.doesNotMatch(rendered, /NaN|ZgotmplZ|\+Inf|Empty section/);
     await page.route(fixtureUrl, route=>route.fulfill({contentType:'text/html',body:rendered}));
     await page.goto(fixtureUrl);
     assert.equal(await page.locator('.report-stats dd').first().innerText(),'0%');
     assert.equal(await page.locator('.report-section').count(),1);
-    assert.equal(await page.locator('.report-section > p strong').innerText(),'formatting');
+    assert.equal(await page.locator('.report-section .lead strong').innerText(),'formatting');
     assert.equal(await page.locator('.report-jump').count(),0);
     assert.equal(await page.locator('.report-table td').last().innerText(),'<test>');
     const chart=page.locator('.report-chart').first();

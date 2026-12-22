@@ -1,6 +1,6 @@
 {{- $isProject := eq .Section "projects" -}}
-{{- $report := and $isProject (or .Params.chapters .Params.brief) -}}
-<article class="wrap page-shell article-page{{ if $report }} report{{ else if $isProject }} project-page{{ end }}">
+{{- $report := and (or $isProject (eq .Section "simulations")) (or .Params.chapters .Params.brief) -}}
+<article class="{{ if $report }}report container{{ if eq .Section "simulations" }} simulation{{ end }}{{ else }}wrap page-shell article-page{{ if $isProject }} project-page{{ end }}{{ end }}">
   {{ if $report }}
     {{ partial "report/page.html" . }}
   {{ else }}
@@ -38,6 +38,7 @@
       {{- end -}}
     </div>
   {{ end }}
+  {{ if ne .Section "simulations" }}
   {{ partial "project-after.html" . }}
   {{- with .GetTerms "tags" }}<nav class="article-tags" aria-label="Article topics">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>{{ end -}}
   {{ partial "related-projects.html" . }}
@@ -51,4 +52,5 @@
       {{ end }}
     {{ end }}
   </footer>
+  {{ end }}
 </article>

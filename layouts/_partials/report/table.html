@@ -1,0 +1,17 @@
+{{ $lines := split (trim (replace .cells "\r" "") "\n") "\n" }}
+{{ $separator := cond (in (index $lines 0) "\t") "\t" "|" }}
+{{ if .prose }}<h3>{{ .title }}</h3>{{ end }}
+<div class="scroll table-scroll" role="region" aria-label="{{ .title }}" tabindex="0">
+  <table class="{{ if .prose }}decision{{ else }}scores{{ end }}">
+    <caption{{ if .prose }} class="sr-only"{{ end }}>{{ .title }}</caption>
+    <thead><tr>{{ range split (index $lines 0) $separator }}<th scope="col">{{ strings.TrimSpace . }}</th>{{ end }}</tr></thead>
+    <tbody>
+      {{ range after 1 $lines }}
+        {{ if strings.TrimSpace . }}<tr>{{ range $i, $cell := split . $separator }}
+          {{ if eq $i 0 }}<th scope="row">{{ strings.TrimSpace $cell }}</th>{{ else }}<td>{{ strings.TrimSpace $cell }}</td>{{ end }}
+        {{ end }}</tr>{{ end }}
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+{{ with .caption }}<p class="micro">{{ . }}</p>{{ end }}

@@ -61,17 +61,19 @@ class EditorContract(unittest.TestCase):
         if not shutil.which("ruby"):
             self.skipTest("Uses the same safe Ruby YAML loader as the production workflow")
         project = v.ROOT / "content/projects/pitch-tunneling/index.md"
-        config, example = v.parse_yaml_batch([
+        demo = v.ROOT / "content/simulations/pitch-tunneling.md"
+        config, simulation, example = v.parse_yaml_batch([
             {"path": ".pages.yml", "yaml": (v.ROOT / ".pages.yml").read_text()},
+            {"path": str(demo), "yaml": demo.read_text().split("---", 2)[1]},
             {"path": str(project), "yaml": project.read_text().split("---", 2)[1]},
         ])
         config = config["data"]
         projects = next(x for x in config["content"] if x["name"] == "projects")
         fields = {x["name"]: x for x in projects["fields"]}
-        sections = {x["name"]: x for x in fields["chapters"]["fields"]}
+        sections = {x["name"]: x for x in config["components"][fields["chapters"]["component"]]["fields"]}
         self.assertEqual(sections["blocks"]["blockKey"], "kind")
         self.assertEqual({block["name"] for block in sections["blocks"]["blocks"]},
-                         {"text", "steps", "note", "formula", "figure", "detail", "chart", "table"})
+                         {"text", "steps", "note", "formula", "figure", "detail", "chart", "table", "flow", "download"})
 
         def check(fields, values):
             names = {field["name"] for field in fields}
@@ -108,3 +110,5 @@ class EditorContract(unittest.TestCase):
                         if item and "pattern" in field:
                             self.assertRegex(item, field["pattern"]["regex"])
         check(projects["fields"], example["data"])
+        demo_fields = next(x for x in config["content"] if x["name"] == "tunnel_simulation")
+        check(demo_fields["fields"], simulation["data"])

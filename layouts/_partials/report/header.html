@@ -1,0 +1,24 @@
+{{- $demo := eq .Section "simulations" -}}
+{{- $other := false -}}
+{{- with .Params.brief.companion }}{{ $other = site.GetPage . }}{{ end -}}
+<header class="mast">
+  <div class="container bar">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ hugo.Data.profile.name }} home">{{ partial "brand-mark.html" . }}<span>{{ hugo.Data.profile.name }}</span></a>
+    <span class="demo{{ if not $demo }} original{{ end }}"><span aria-hidden="true"></span>{{ if $demo }}Simulated data{{ else }}{{ .Params.status | default "Project report" }}{{ end }}</span>
+    <nav class="switch" aria-label="Document views">
+      {{ if and $demo $other }}<a href="{{ $other.RelPermalink }}">Report</a>{{ else }}<a href="#overview" aria-current="page">Report</a>{{ end }}
+      {{ if $other }}
+        <a href="{{ if $demo }}#overview{{ else }}{{ $other.RelPermalink }}{{ end }}"{{ if $demo }} aria-current="page"{{ end }}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8"/></svg>Simulation
+        </a>
+      {{ else }}
+        <a href="{{ "projects/" | relURL }}">All projects</a>
+      {{ end }}
+    </nav>
+    <button class="action" type="button" id="print" aria-label="Print or save as PDF" data-print hidden>
+      <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>
+      <span>Print / PDF</span>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><div class="report-progress"></div></div>
+</header>

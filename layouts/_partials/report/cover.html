@@ -1,0 +1,50 @@
+{{ $brief := .Params.brief | default dict }}
+{{ $demo := eq .Section "simulations" }}
+<header class="hero{{ if not (or $brief.visuals .Params.cover) }} no-art{{ end }}">
+  <div class="hero-text">
+    <p class="label kicker"><span></span>{{ .Params.sport | default .Params.primary_category }} {{ .Params.project_type | default .Params.category }} <i>/</i> 01</p>
+    <h1>{{ .Title }}{{ if not (findRE "[.!?…]$" .Title) }}<span aria-hidden="true">.</span>{{ end }}</h1>
+    {{ with .Params.question | default .Description | default (.Summary | plainify) }}<p class="dek">{{ . }}</p>{{ end }}
+    <div class="byline">{{ .Params.author | default hugo.Data.profile.name }}
+      {{ if $demo }}<i>·</i> Portfolio concept{{ else if .Params.role }}<i>·</i> {{ .Params.role }}{{ else if not .PublishDate.IsZero }}<i>·</i> {{ .PublishDate.Format "January 2, 2006" }}{{ end }}
+      {{ if .Draft }}<i>·</i> Draft preview{{ end }}
+    </div>
+    {{ if $demo }}
+      <p class="disclaimer">Fictional case study. The findings here come from simulated pitches. The Report tab shows the original study.</p>
+    {{ else }}{{ with $brief.introduction }}<p class="disclaimer">{{ . }}</p>{{ end }}{{ end }}
+  </div>
+  {{ with $brief.visuals }}
+    <div class="pitch-fig report-visual" data-switcher data-default="{{ $brief.initial | default 1 }}">
+      <div class="pitch-top">
+        <span>01 &nbsp; / &nbsp; {{ $brief.visual_title | default "Illustration" }}</span>
+        {{ if gt (len .) 1 }}
+          <div class="seg report-switch" role="group" aria-label="Choose cover illustration" hidden>
+            {{ range . }}<button type="button" aria-pressed="false">{{ .title }}</button>{{ end }}
+          </div>
+        {{ end }}
+      </div>
+      {{ range . }}
+        <figure data-view>
+          {{ partial "report/image.html" (dict "page" $ "item" . "cover" true) }}
+          <figcaption><span>{{ $brief.viewpoint | default .title }}</span>{{ with .caption }}<span class="dimension">{{ . }}</span>{{ end }}</figcaption>
+        </figure>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ partial "article-cover.html" . }}
+  {{ end }}
+</header>
+<section class="brief executive-summary" aria-labelledby="summary-heading">
+  <div class="section-tag"><span>Executive brief</span>{{ if $demo }}<span>Simulated season</span>{{ else }}{{ with $.Params.context }}<span>{{ . }}</span>{{ end }}{{ end }}</div>
+  <h2 id="summary-heading">{{ $brief.headline | default .Params.executive_summary | default .Title }}</h2>
+  {{ if $brief.headline }}{{ with .Params.executive_summary }}<p>{{ . }}{{ with $.Params.practical_takeaway }} {{ . }}{{ end }}</p>{{ end }}{{ end }}
+  {{ if not $brief.headline }}{{ with .Params.practical_takeaway }}<p>{{ . }}</p>{{ end }}{{ end }}
+  {{ with $brief.metrics }}
+    <dl class="stats report-stats">
+    {{ range . }}<div><dt>{{ .title }}</dt><dd>{{ .value }}{{ with .unit }} <small>{{ . }}</small>{{ end }}</dd>{{ with .context }}<dd class="stat-context">{{ . }}</dd>{{ end }}</div>{{ end }}
+    </dl>
+  {{ end }}
+  {{ with $brief.note }}<p class="micro">{{ . }}</p>{{ end }}
+  {{ with .Params.evidence_note }}<p class="micro case-limits">{{ . }}</p>{{ end }}
+  {{ with .Params.verified_outcome }}<p class="micro"><strong>Verified outcome.</strong> {{ . }}</p>{{ end }}
+</section>
