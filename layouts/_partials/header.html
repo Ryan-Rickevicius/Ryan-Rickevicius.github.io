@@ -1,12 +1,20 @@
-{{ $profile := hugo.Data.profile }}
-<header class="site-header wrap">
-  <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ $profile.name }} home"><span class="monogram" aria-hidden="true">R<span>R</span></span><span>{{ $profile.name }}</span></a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>Menu</button>
-  <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
-    {{ range slice (dict "path" "projects" "label" "Projects") (dict "path" "blog" "label" "Research & Insights") (dict "path" "experience" "label" "Experience") (dict "path" "about" "label" "About") (dict "path" "contact" "label" "Contact") }}
-      {{ $active := eq $.Section .path }}{{ $label := .label }}
-      {{ $show := or (ne .path "blog") (gt (len (where site.RegularPages "Section" "blog")) 0) }}{{ with site.GetPage .path }}{{ if $show }}<a href="{{ .RelPermalink }}" {{ if $active }}aria-current="page"{{ end }}>{{ $label }}</a>{{ end }}{{ end }}
-    {{ end }}
-    {{ with site.GetPage "resume" }}<a class="nav-resume" href="{{ .RelPermalink }}" {{ if eq $.Section "resume" }}aria-current="page"{{ end }}>Resume</a>{{ end }}
-  </nav>
+{{ $p := hugo.Data.profile }}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ $p.name }} home">
+      <svg width="58" height="35" viewBox="0 0 67 38" aria-hidden="true" fill="currentColor">
+        <path fill-rule="evenodd" d="M0 36 9 2H25C40 2 38 20 26 24L32 36H21L14 18H21C27 18 28 10 23 10H17L10 36Z"/>
+        <path fill="#2055ee" d="M33 36 30 29 37 2H54C70 2 68 20 55 24L62 36H51L43 18H51C56 18 58 10 53 10H45L38 36Z"/>
+      </svg>{{ $p.name }}
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>Menu</button>
+    <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+      <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+      {{ range slice (dict "path" "projects" "label" "Projects") (dict "path" "blog" "label" "Research") (dict "path" "experience" "label" "Experience") (dict "path" "about" "label" "About") (dict "path" "resume" "label" "Resume") (dict "path" "contact" "label" "Contact") }}
+        {{ $active := eq $.Section .path }}
+        {{ $show := or (ne .path "blog") (gt (len (where site.RegularPages "Section" "blog")) 0) }}
+        {{ if $show }}<a href="{{ printf "%s/" .path | relURL }}"{{ if $active }} aria-current="page"{{ end }}{{ if eq .path "contact" }} class="nav-contact"{{ end }}>{{ .label }}{{ if eq .path "contact" }} {{ partial "arrow.html" "up" }}{{ end }}</a>{{ end }}
+      {{ end }}
+    </nav>
+  </div>
 </header>

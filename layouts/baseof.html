@@ -7,9 +7,10 @@
   <meta name="description" content="{{ .Description | default .Summary | default site.Params.description | plainify }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "icons/favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="preload" href="{{ "fonts/inter-700.woff" | relURL }}" as="font" type="font/woff" crossorigin>
   {{ $css := resources.Get "css/styles.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#f8faff">
   <meta property="og:title" content="{{ .Title | default site.Title }}">
   <meta property="og:description" content="{{ .Description | default site.Params.description }}">
   <meta property="og:type" content="{{ if eq .Section "blog" }}article{{ else }}website{{ end }}">
