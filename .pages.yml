@@ -8,6 +8,7 @@ media:
   - jpg
   - jpeg
   - webp
+  - svg
   rename: safe
 - name: documents
   label: Article downloads
@@ -29,6 +30,9 @@ media:
   - pdf
   rename: safe
 components:
+  report_text:
+    type: rich-text
+    options: {format: markdown, media: images, switcher: true}
   article_details:
     type: object
     label: Article details
@@ -467,8 +471,158 @@ content:
     list: true
   - name: params
     component: article_details
+    label: Project details
+    description: Set the stable project ID, status and primary discipline. To publish, also fill in Executive summary and Evidence, availability, and limitations.
+  - name: aliases
+    type: string
+    list: true
+    hidden: true
+  - name: date
+    type: string
+    hidden: true
+  - name: brief
+    label: Report cover and executive brief
+    type: object
+    description: The main question, executive summary, practical takeaway and evidence note come from Project details above.
+    fields:
+    - {name: headline, label: Decision headline, type: string, description: "What should the reader do or remember?"}
+    - name: metrics
+      label: Key numbers
+      type: object
+      description: Only show figures you can support. Include units and a comparison or denominator.
+      list:
+        max: 3
+        collapsible: {collapsed: true, summary: "{title} · {value}"}
+      fields:
+      - {name: title, label: Metric, type: string, required: true}
+      - {name: value, label: Value with units, type: string, required: true}
+      - {name: context, label: Baseline or interpretation, type: text}
+    - {name: note, label: Note below the numbers, type: text}
+    - name: visuals
+      label: Cover comparison
+      description: Add one or more images. Readers can switch between them. The first opens by default. Leave empty to use the regular cover.
+      type: object
+      list:
+        collapsible: {collapsed: true, summary: "{title}"}
+      fields:
+      - {name: title, label: Button label, type: string, required: true}
+      - {name: image, label: Illustration, type: image, required: true, options: {media: images}}
+      - {name: alt, label: Description for screen readers, type: string, required: true}
+      - {name: caption, label: Caption, type: text}
+  - name: chapters
+    label: Report sections
+    description: Drag sections to reorder. Each heading becomes a numbered item in the contents. Add optional blocks under the opening text. [Writing guide](https://github.com/Ryan-Rickevicius/Ryan-Rickevicius.github.io/blob/main/docs/PROJECT-REPORTS.md)
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: "{index}. {title}"}
+    fields:
+    - {name: title, label: Section heading, type: string, required: true}
+    - {name: label, label: Short contents label, type: string, description: "Optional. For example, Study design, Results or Staff guide."}
+    - {name: jump, label: Shortcut below the brief, type: string, description: "Optional. Enter link text to highlight this section."}
+    - name: anchor
+      label: Permanent link ending
+      type: string
+      description: Optional. Keep existing values unchanged to preserve shared links.
+      pattern: {regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Use lowercase letters, numbers and hyphens."}
+    - name: intro
+      label: Opening text
+      component: report_text
+    - name: blocks
+      label: Additional content
+      type: block
+      blockKey: kind
+      list:
+        collapsible: {collapsed: true, summary: "{title}"}
+      blocks:
+      - name: text
+        label: Rich text
+        fields:
+        - {name: title, label: Subheading, type: string}
+        - {name: text, label: Paragraphs and lists, component: report_text, required: true}
+      - name: note
+        label: Key point or caution
+        fields:
+        - {name: title, label: Heading, type: string, required: true}
+        - {name: text, label: Explanation, component: report_text, required: true}
+        - {name: caution, label: Highlight as a limitation, type: boolean, default: false}
+      - name: formula
+        label: Formula or definition
+        fields:
+        - {name: title, label: Name, type: string, required: true}
+        - {name: expression, label: Formula in plain text, type: string, required: true}
+        - {name: text, label: Variables and units, component: report_text}
+      - name: figure
+        label: Image or chart
+        fields:
+        - {name: title, label: Figure title, type: string, required: true}
+        - {name: image, label: Image, type: image, required: true, options: {media: images}}
+        - {name: alt, label: Description for screen readers, type: string, required: true}
+        - {name: caption, label: Caption and source, type: text}
+      - name: table
+        label: Spreadsheet table
+        fields:
+        - {name: title, label: Table title, type: string, required: true}
+        - name: cells
+          label: Table including headings
+          type: text
+          required: true
+          description: Copy a rectangular range directly from Excel or Sheets. Put headings on the first line. For manual entry use a vertical bar between cells on each line.
+        - {name: caption, label: Notes and source, type: text}
+      - name: chart
+        label: Comparison chart
+        fields:
+        - {name: title, label: Chart title, type: string, required: true}
+        - {name: unit, label: Unit, type: string, description: "For example %, pp or mph. Enter numbers alone in the rows."}
+        - {name: series, label: Estimate label, type: string, required: true, default: Estimate}
+        - {name: comparison, label: Optional comparison label, type: string, description: "For example, Unadjusted. Supply a comparison number in each row if used."}
+        - {name: interval, label: Optional interval label, type: string, description: "For example, 95% CI. Supply both bounds in each row if used."}
+        - name: views
+          label: Views
+          description: Use one view for a single chart or add more for filter buttons. All views use the same scale.
+          type: object
+          required: true
+          list:
+            min: 1
+            collapsible: {collapsed: true, summary: "{title}"}
+          fields:
+          - {name: title, label: View name, type: string, required: true, default: Overall}
+          - name: rows
+            label: Values
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible: {collapsed: true, summary: "{title} · {estimate}"}
+            fields:
+            - {name: title, label: Group, type: string, required: true}
+            - {name: estimate, label: Estimate, type: number, required: true}
+            - {name: other, label: Comparison, type: number}
+            - {name: low, label: Lower bound, type: number}
+            - {name: high, label: Upper bound, type: number}
+          - {name: takeaway, label: Interpretation of this view, type: text}
+        - {name: caption, label: Definition and source, type: text}
+      - name: steps
+        label: Numbered plan
+        fields:
+        - {name: title, label: Heading, type: string}
+        - name: items
+          label: Steps
+          type: object
+          required: true
+          list:
+            min: 1
+            collapsible: {collapsed: true, summary: "{title}"}
+          fields:
+          - {name: title, label: Action, type: string, required: true}
+          - {name: text, label: Who does what and how to evaluate it, component: report_text}
+      - name: detail
+        label: Expandable technical note
+        fields:
+        - {name: title, label: Question or heading, type: string, required: true}
+        - {name: text, label: Answer or method, component: report_text, required: true}
   - name: body
-    label: Case study
+    label: Additional article text
+    description: Optional. Use for a short article or extra text after the report sections.
     type: rich-text
     options:
       format: markdown

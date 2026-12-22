@@ -1,0 +1,5 @@
+{{ .Content }}
+{{ range .Params.case_sections }}{{ if and .title .body }}<section><h2>{{ .title }}</h2>{{ .body | markdownify }}</section>{{ end }}{{ end }}
+{{ with .Params.sources }}<section><h2 id="report-sources">Sources</h2><ul>{{ range . }}{{ if and .title .url }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>{{ with .note }} — {{ . }}{{ end }}</li>{{ end }}{{ end }}</ul></section>{{ end }}
+{{ partial "article-embeds.html" . }}
+{{ partial "article-downloads.html" . }}

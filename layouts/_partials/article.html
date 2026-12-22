@@ -1,42 +1,43 @@
 {{- $isProject := eq .Section "projects" -}}
-<article class="wrap page-shell article-page{{ if $isProject }} project-page{{ end }}">
-  <header class="article-header">
-    {{ if $isProject }}
-      <a class="back-link" href="{{ "projects/" | relURL }}"><span aria-hidden="true">←</span> All projects</a>
-      <p class="eyebrow">{{ with .Params.sport }}{{ . }} · {{ end }}{{ .Params.project_type | default .Params.category | default "Case study" }}{{ with .Params.status }} · {{ . }}{{ end }}</p>
-    {{ else }}
-      <a class="back-link" href="{{ "blog/" | relURL }}">Research &amp; Insights <span aria-hidden="true">/</span> {{ .Params.category | default "Analysis" }}</a>
-      <p class="eyebrow">{{ .Params.category | default "Research & Insights" }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
-    {{ end }}
-    <h1>{{ .Title }}</h1>
-    {{ $deck := .Description }}
-    {{ if $isProject }}{{ $deck = .Params.question | default $deck }}{{ end }}
-    {{ with $deck }}<p class="article-deck">{{ . }}</p>{{ end }}
-    <div class="article-meta">
-      <span>{{ .Params.author | default hugo.Data.profile.name | default "Ryan Rickevicius" }}</span>
-      {{ if not .PublishDate.IsZero }}
-        <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}"><span aria-hidden="true">·</span> <span class="sr-only">Published </span>{{ .PublishDate.Format "January 2, 2006" }}</time>
+{{- $report := and $isProject (or .Params.chapters .Params.brief) -}}
+<article class="wrap page-shell article-page{{ if $report }} report{{ else if $isProject }} project-page{{ end }}">
+  {{ if $report }}
+    {{ partial "report/page.html" . }}
+  {{ else }}
+    <header class="article-header">
+      {{ if $isProject }}
+        <a class="back-link" href="{{ "projects/" | relURL }}"><span aria-hidden="true">←</span> All projects</a>
+        <p class="eyebrow">{{ with .Params.sport }}{{ . }} · {{ end }}{{ .Params.project_type | default .Params.category | default "Case study" }}{{ with .Params.status }} · {{ . }}{{ end }}</p>
+      {{ else }}
+        <a class="back-link" href="{{ "blog/" | relURL }}">Research &amp; Insights <span aria-hidden="true">/</span> {{ .Params.category | default "Analysis" }}</a>
+        <p class="eyebrow">{{ .Params.category | default "Research & Insights" }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
       {{ end }}
-      <span class="reading-time">· {{ .ReadingTime }} min read</span>
-      {{ if .Draft }}<span class="draft-label">Draft preview</span>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ $deck := .Description }}
+      {{ if $isProject }}{{ $deck = .Params.question | default $deck }}{{ end }}
+      {{ with $deck }}<p class="article-deck">{{ . }}</p>{{ end }}
+      <div class="article-meta">
+        <span>{{ .Params.author | default hugo.Data.profile.name | default "Ryan Rickevicius" }}</span>
+        {{ if not .PublishDate.IsZero }}
+          <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}"><span aria-hidden="true">·</span> <span class="sr-only">Published </span>{{ .PublishDate.Format "January 2, 2006" }}</time>
+        {{ end }}
+        <span class="reading-time">· {{ .ReadingTime }} min read</span>
+        {{ if .Draft }}<span class="draft-label">Draft preview</span>{{ end }}
+      </div>
+      {{ if not $isProject }}{{ with .Params.tools }}<ul class="tool-list" aria-label="Tools and data">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ end }}
+    </header>
+    {{ if $isProject }}{{ partial "project-context.html" . }}{{ end }}
+    {{ partial "article-cover.html" . }}
+    {{- $tocLinks := findRE `<a ` .TableOfContents -}}
+    <div class="article-layout{{ if ge (len $tocLinks) 3 }} has-toc{{ end }}">
+      <div class="article-body prose">
+        {{ partial "article-content.html" . }}
+      </div>
+      {{- if ge (len $tocLinks) 3 -}}
+      <aside class="article-toc" aria-label="On this page"><p class="eyebrow">On this page</p>{{ .TableOfContents }}</aside>
+      {{- end -}}
     </div>
-    {{ if not $isProject }}{{ with .Params.tools }}<ul class="tool-list" aria-label="Tools and data">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ end }}
-  </header>
-  {{ if $isProject }}{{ partial "project-context.html" . }}{{ end }}
-  {{ partial "article-cover.html" . }}
-  {{- $tocLinks := findRE `<a ` .TableOfContents -}}
-  <div class="article-layout{{ if ge (len $tocLinks) 3 }} has-toc{{ end }}">
-    <div class="article-body prose">
-      {{ .Content }}
-      {{ range .Params.case_sections }}{{ if and .title .body }}<section><h2>{{ .title }}</h2>{{ .body | markdownify }}</section>{{ end }}{{ end }}
-      {{ with .Params.sources }}<section><h2>Sources</h2><ul>{{ range . }}{{ if and .title .url }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>{{ with .note }} — {{ . }}{{ end }}</li>{{ end }}{{ end }}</ul></section>{{ end }}
-      {{ partial "article-embeds.html" . }}
-      {{ partial "article-downloads.html" . }}
-    </div>
-    {{- if ge (len $tocLinks) 3 -}}
-    <aside class="article-toc" aria-label="On this page"><p class="eyebrow">On this page</p>{{ .TableOfContents }}</aside>
-    {{- end -}}
-  </div>
+  {{ end }}
   {{ partial "project-after.html" . }}
   {{- with .GetTerms "tags" }}<nav class="article-tags" aria-label="Article topics">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>{{ end -}}
   {{ partial "related-projects.html" . }}
