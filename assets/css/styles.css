@@ -178,6 +178,7 @@ ul, ol { padding-left: 1.2em; }
 .collection-note { margin-top: 34px; font-size: .96rem; max-width: var(--measure); color: var(--muted); }
 .collection-controls { position: relative; margin-bottom: 26px; background: var(--wash); padding: 16px; border-radius: 12px; }
 .collection-controls .collection-search { position: relative; margin-right: 150px; }
+.collection-controls:has(.more-filters[hidden]) .collection-search { margin-right: 0; }
 .collection-search svg { position: absolute; width: 19px; left: 14px; top: 14px; color: var(--muted); }
 .collection-search input[type=search] { padding-left: 42px; }
 .collection-search input::placeholder { color: var(--muted); opacity: 1; }
@@ -221,7 +222,8 @@ ul, ol { padding-left: 1.2em; }
 .plain-list { padding: 0; margin: 0; list-style: none; }
 .interests ul { gap: 15px 35px; margin: 0; }
 .experience-group+.experience-group { margin-top: 40px; }
-.experience-group h2 { padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin: 0; font-size: clamp(1.65rem, 2.6vw, 2rem); }
+.sport-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.sport-heading h2 { margin: 0; font-size: clamp(1.65rem, 2.6vw, 2rem); }
 .experience-row { display: grid; grid-template-columns: 25% minmax(0, var(--measure)); gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--line); }
 .experience-dates { color: var(--muted); font-size: .95rem; margin: 0; }
 .experience-location { display: block; font-size: .84rem; }
@@ -252,6 +254,7 @@ ul, ol { padding-left: 1.2em; }
 .article-header .eyebrow { margin: 28px 0 12px; }
 .article-meta, .entry-meta { color: var(--muted); font-size: .87rem; gap: 5px 10px; }
 .entry-meta span { color: var(--blue); font-weight: 700; }
+.article-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
 .article-cover { margin-block: 30px; }
 .executive-summary, .project-facts, .business-lens, .evidence-note, .article-body, .article-footer { max-width: var(--measure); }
 .executive-summary, .business-lens, .evidence-note { background: var(--wash); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); margin-block: 26px; }
@@ -379,6 +382,7 @@ thead { background: var(--wash); color: var(--ink); }
   .project-card-copy, .journal-entry-content { padding: 22px; }
   .card-art, .journal-thumbnail { flex: none; width: 100%; aspect-ratio: 2/1; min-height: 0; }
   .card-art.diagram { aspect-ratio: 3/2; }
+  .sport-heading .text-link { font-size: .82rem; }
   .collection-controls { padding: 12px; }
   .collection-controls .collection-search { margin-right: 118px; }
   .more-filters summary { padding-inline: 0; right: 12px; top: 12px; font-size: .81rem; }
@@ -401,6 +405,7 @@ thead { background: var(--wash); color: var(--ink); }
 }
 @media (max-width: 500px) {
   .industry-grid, .project-facts, .business-lens dl, .collection-secondary { grid-template-columns: 1fr; }
+  .article-meta .reading-time { display: none; }
   .hero .button { padding: 12px 14px; gap: 7px; font-size: .84rem; }
   .section-heading h2 { font-size: 1.58rem; }
   .section-heading { gap: 10px; }

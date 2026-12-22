@@ -57,6 +57,6 @@ For a downloadable draft preview: **Actions → Preview drafts → Run workflow*
 
 For a team role, set the sport and responsibility type. The homepage uses the one-line description, and Experience uses the highlights. Only include public responsibilities. The About page links demonstrated skills to their supporting roles or studies.
 
-For a study, keep the finding in the executive summary, describe a possible use in the practical takeaway and explain uncertainty in the evidence note. Use the optional thumbnail for a project card illustration. The cover remains separate. A single featured study links directly from the homepage. With several featured projects the button opens the collection.
+For a study, keep the finding in the executive summary, describe a possible use in the practical takeaway and explain uncertainty in the evidence note. Use the optional thumbnail for a project card illustration. The cover remains separate. A single featured study links directly from the homepage. With several featured projects the button opens the collection. Search works for one entry. Additional filters appear with a second entry or when following an existing filtered link.
 
 No visitor tracker, paid service, new hosting platform, fabricated project, or invented performance result was introduced. Original research figures, code, and shareable reports can be attached when available and cleared for publication.

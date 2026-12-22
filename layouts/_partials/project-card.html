@@ -16,6 +16,6 @@
     {{ with .Params.verified_outcome | default .Params.executive_summary }}
       <p class="card-finding">{{ . | truncate 180 }}</p>
     {{ end }}
-    <a class="text-link" href="{{ .RelPermalink }}">{{ if eq .Params.project_type "Research" }}Read the study{{ else }}Read project overview{{ end }} {{ partial "arrow.html" "right" }}</a>
+    <a class="text-link" href="{{ .RelPermalink }}">{{ if eq .Params.project_type "Research" }}Read the brief{{ else }}Read project overview{{ end }} {{ partial "arrow.html" "right" }}</a>
   </div>
 </article>

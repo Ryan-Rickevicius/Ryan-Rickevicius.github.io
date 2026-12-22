@@ -1,7 +1,17 @@
 <div class="experience-list">
   {{ range partialCached "experience-groups.html" site }}
     <section class="experience-group" aria-labelledby="{{ .sport | anchorize }}">
-      <h2 id="{{ .sport | anchorize }}" tabindex="-1">{{ .sport }}</h2>
+      <div class="sport-heading">
+        <h2 id="{{ .sport | anchorize }}" tabindex="-1">{{ .sport }}</h2>
+        {{ $studies := where (where site.RegularPages "Section" "projects") "Params.sport" .sport }}
+        {{ if eq (len $studies) 1 }}
+          {{ with index $studies 0 }}
+            <a class="text-link" href="{{ .RelPermalink }}">Public {{ if eq .Params.project_type "Research" }}research{{ else }}project{{ end }} {{ partial "arrow.html" "right" }}</a>
+          {{ end }}
+        {{ else if gt (len $studies) 1 }}
+          <a class="text-link" href="{{ "projects/" | relURL }}?sport={{ .sport }}">Public projects {{ partial "arrow.html" "right" }}</a>
+        {{ end }}
+      </div>
       {{ range .roles }}
         <article class="experience-row" id="{{ .organization | anchorize }}">
           <div class="experience-dates">

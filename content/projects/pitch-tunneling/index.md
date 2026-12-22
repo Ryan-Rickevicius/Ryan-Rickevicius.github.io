@@ -43,11 +43,11 @@ params:
   embeds: []
 ---
 
-## Question
+## Why look at pairs of pitches? {#question}
 
-Can the location of the previous pitch help explain a swing and miss on the next one? I wanted to study the pair of pitches together, so I needed a way to measure how much their locations changed.
+Two fastballs can finish in the same spot. One might follow a changeup at the bottom of the zone, the other a fastball near the same location. I wanted to capture the difference between those sequences.
 
-## Data and method
+## Measuring separation {#data-and-method}
 
 I developed **Plate Distance Differential (PDD)** to measure the distance in inches between the points where two consecutive pitches crossed the plate. I used public 2025 MLB Statcast data and a generalized linear mixed model to examine the relationship between PDD and whiff probability.
 
@@ -55,14 +55,16 @@ I developed **Plate Distance Differential (PDD)** to measure the distance in inc
 
 PDD describes where pitches finish. It does not measure how long they follow a similar path or when a hitter can tell them apart.
 
-## Result
+## Reported estimate {#result}
 
-The study reported a **25.3% increase in whiff probability per additional inch of PDD** (p < 0.001). The poster and full model output are unavailable on this page. Without the model specification and baseline probability, the scale of that estimate cannot be independently checked or translated into a change in percentage points.
+The original summary reports a 25.3% increase in whiff probability per additional inch of PDD (p < 0.001).
 
-## Implication
+The public summary omits the model output and baseline probability. Those details are needed to verify how the reported percentage was calculated and translate it into an absolute change in whiff probability.
 
-Before changing a game plan, I’d compare sequences from the same pitcher, in the same count, with the same pitch pairing. Does greater separation still correspond to more whiffs within those groups? That comparison is a proposed follow-up. The published summary does not report those splits.
+## Before changing a game plan {#implication}
 
-## My role
+I’d compare sequences from the same pitcher, in the same count, with the same pitch pairing. Does greater separation still correspond to more whiffs within those groups? The study summary leaves that question open.
+
+## My role and presentation {#my-role}
 
 I developed the metric and fit the model at Quinnipiac University with guidance from Dr. Deokkyung Ock. I presented a poster at the Tri-State Sport Management 2026 Annual Summit in Hackensack, New Jersey, in April 2026.

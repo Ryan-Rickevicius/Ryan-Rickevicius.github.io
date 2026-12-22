@@ -12,7 +12,14 @@
     {{ $deck := .Description }}
     {{ if $isProject }}{{ $deck = .Params.question | default $deck }}{{ end }}
     {{ with $deck }}<p class="article-deck">{{ . }}</p>{{ end }}
-    <div class="article-meta"><span>{{ .Params.author | default hugo.Data.profile.name | default "Ryan Rickevicius" }}</span>{{ if not .PublishDate.IsZero }}<span aria-hidden="true">·</span><span>Published</span><time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">{{ .PublishDate.Format "January 2, 2006" }}</time>{{ end }}<span>· {{ .ReadingTime }} min read</span>{{ if .Draft }}<span class="draft-label">Draft preview</span>{{ end }}</div>
+    <div class="article-meta">
+      <span>{{ .Params.author | default hugo.Data.profile.name | default "Ryan Rickevicius" }}</span>
+      {{ if not .PublishDate.IsZero }}
+        <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}"><span aria-hidden="true">·</span> <span class="sr-only">Published </span>{{ .PublishDate.Format "January 2, 2006" }}</time>
+      {{ end }}
+      <span class="reading-time">· {{ .ReadingTime }} min read</span>
+      {{ if .Draft }}<span class="draft-label">Draft preview</span>{{ end }}
+    </div>
     {{ if not $isProject }}{{ with .Params.tools }}<ul class="tool-list" aria-label="Tools and data">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ end }}
   </header>
   {{ if $isProject }}{{ partial "project-context.html" . }}{{ end }}
@@ -33,5 +40,14 @@
   {{ partial "project-after.html" . }}
   {{- with .GetTerms "tags" }}<nav class="article-tags" aria-label="Article topics">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>{{ end -}}
   {{ partial "related-projects.html" . }}
-  <footer class="article-footer"><a class="back-link" href="{{ if $isProject }}{{ "projects/" | relURL }}{{ else }}{{ "blog/" | relURL }}{{ end }}"><span aria-hidden="true">←</span> {{ if $isProject }}Back to projects{{ else }}Back to research &amp; insights{{ end }}</a></footer>
+  <footer class="article-footer">
+    <a class="back-link" href="{{ if $isProject }}{{ "projects/" | relURL }}{{ else }}{{ "blog/" | relURL }}{{ end }}">
+      <span aria-hidden="true">←</span> {{ if $isProject }}Back to projects{{ else }}Back to research &amp; insights{{ end }}
+    </a>
+    {{ if and $isProject .Params.sport }}
+      {{ with where (partialCached "experience-groups.html" site) "sport" .Params.sport }}
+        <a class="text-link" href="{{ "experience/" | relURL }}#{{ $.Params.sport | anchorize }}">{{ $.Params.sport }} experience {{ partial "arrow.html" "right" }}</a>
+      {{ end }}
+    {{ end }}
+  </footer>
 </article>

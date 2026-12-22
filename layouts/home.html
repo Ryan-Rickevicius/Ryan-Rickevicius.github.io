@@ -12,7 +12,7 @@
       <div class="actions">
         {{ if eq (len $featured) 1 }}
           {{ with index $featured 0 }}
-            <a class="button" href="{{ .RelPermalink }}">{{ if eq .Params.project_type "Research" }}Read the study{{ else }}View project{{ end }} {{ partial "arrow.html" "right" }}</a>
+            <a class="button" href="{{ .RelPermalink }}">{{ if eq .Params.project_type "Research" }}View case study{{ else }}View project{{ end }} {{ partial "arrow.html" "right" }}</a>
           {{ end }}
         {{ else }}
           <a class="button" href="{{ "projects/" | relURL }}">View projects {{ partial "arrow.html" "right" }}</a>

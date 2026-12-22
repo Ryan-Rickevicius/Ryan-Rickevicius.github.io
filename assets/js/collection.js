@@ -35,6 +35,8 @@
       field.value = value;
     });
     details.open = facets.some(key => form.elements.namedItem(key)?.value) || params.has('sort');
+    // A single entry needs search only. Still expose controls for shared filters.
+    details.hidden = items.length < 2 && !details.open;
     render(false);
   }
   function render(updateURL = true) {
