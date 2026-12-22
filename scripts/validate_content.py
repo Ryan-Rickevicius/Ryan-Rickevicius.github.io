@@ -9,6 +9,7 @@ relative to this script. It does not alter source files or publish anything.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -42,6 +43,80 @@ def validate_project(path: Path, data: dict) -> None:
         for field in ("executive_summary", "evidence_note"):
             if not isinstance(params.get(field), str) or not params[field].strip():
                 error(path, f"published projects require {field}.")
+
+
+def validate_report(path: Path, data: dict) -> str:
+    """Check cross-field rules the CMS cannot express. Return Markdown for image checks."""
+    rich_text = []
+    anchors = {"overview", "summary-heading", "report-sources", "main", "main-navigation",
+               "downloads-heading", "interactives-heading", "lens-heading"}
+    brief = data.get("brief") or {}
+    if not isinstance(brief, dict):
+        error(path, "Report cover and executive brief must be a group.")
+        return ""
+
+    def entries(group, key, label, required=False):
+        values = group.get(key) or []
+        if not isinstance(values, list) or any(not isinstance(x, dict) for x in values):
+            error(path, f"{label} must be a list of entries.")
+            return []
+        if required and not values:
+            error(path, f"Add at least one entry to {label}.")
+        return values
+
+    def check_image(item, label):
+        if not isinstance(item.get("image"), str) or not resource_exists(item["image"], path):
+            error(path, f"{label} needs a valid image.")
+        if not str(item.get("alt") or "").strip():
+            error(path, f"{label} needs a screen reader description.")
+
+    for item in entries(brief, "visuals", "Cover comparison"):
+        check_image(item, "Cover comparison")
+    metrics = entries(brief, "metrics", "Key numbers")
+    if len(metrics) > 3 or any(not x.get("title") or x.get("value") in ("", None) for x in metrics):
+        error(path, "Use up to three key numbers with labels and values.")
+
+    for i, section in enumerate(entries(data, "chapters", "Report sections"), 1):
+        anchor = section.get("anchor") or f"section-{i}"
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(anchor)) or str(anchor) in anchors:
+            error(path, f"Report section {i} needs a unique, lowercase link ending.")
+        anchors.add(str(anchor))
+        rich_text.append(section.get("intro"))
+        for j, block in enumerate(entries(section, "blocks", f"Section {i} blocks"), 1):
+            label = f"Report section {i}, block {j}"
+            kind = block.get("kind")
+            rich_text.append(block.get("text"))
+            if kind == "figure":
+                check_image(block, label)
+            elif kind == "steps":
+                for step in entries(block, "items", label, True):
+                    rich_text.append(step.get("text"))
+            elif kind == "table":
+                lines = [s for s in str(block.get("cells") or "").splitlines() if s.strip()]
+                sep = "\t" if lines and "\t" in lines[0] else "|"
+                columns = lines[0].split(sep) if lines else []
+                if (len(lines) < 2 or len(columns) < 2 or any(not c.strip() for c in columns)
+                        or any(len(s.split(sep)) != len(columns) for s in lines[1:])):
+                    error(path, f"{label} needs column headings and equally sized data rows.")
+            elif kind == "chart":
+                numbers = ["estimate"]
+                if block.get("comparison"):
+                    numbers.append("other")
+                if block.get("interval"):
+                    numbers.extend(["low", "high"])
+                for view in entries(block, "views", f"{label} views", True):
+                    for row in entries(view, "rows", f"{label} values", True):
+                        row_name = f"{label}, {view.get('title')} / {row.get('title')}"
+                        for key in ("other", "low", "high"):
+                            if key not in numbers and row.get(key) not in ("", None):
+                                error(path, f"{row_name} has {key} without a corresponding series or interval label.")
+                        if any(type(row.get(k)) not in (int, float) or not math.isfinite(row[k]) for k in numbers):
+                            error(path, f"{row_name} requires numeric values for {', '.join(numbers)}.")
+                        elif block.get("interval") and not row["low"] <= row["estimate"] <= row["high"]:
+                            error(path, f"{row_name} needs bounds surrounding the estimate.")
+            elif kind not in ("text", "note", "formula", "detail"):
+                error(path, f"{label} has an unknown type.")
+    return "\n".join(value for value in rich_text if isinstance(value, str))
 
 
 def validate_project_metadata(path: Path, params: dict) -> None:
@@ -224,6 +299,7 @@ def main() -> int:
         validate_project_metadata(path, params)
         if path.is_relative_to(ROOT / "content" / "projects") and path.name != "_index.md":
             validate_project(path, data)
+            bodies[item["path"]] += "\n" + validate_report(path, data)
             project_id = params.get("project_id")
             if isinstance(project_id, str):
                 if project_id in project_ids:
@@ -241,7 +317,7 @@ def main() -> int:
             if slug in slugs:
                 error(path, f"duplicates the article address used by {slugs[slug].relative_to(ROOT)}.")
             slugs[slug] = path
-        elif "publishDate" in data:
+        elif data.get("publishDate") not in ("", None):
             validate_time(path, "publishDate", data["publishDate"])
         thumbnail = params.get("thumbnail")
         if thumbnail and (not isinstance(thumbnail, str) or not resource_exists(thumbnail, path)):

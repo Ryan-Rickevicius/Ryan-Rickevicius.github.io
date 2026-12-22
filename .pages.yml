@@ -40,6 +40,7 @@ components:
     - name: project_id
       label: Stable project ID
       type: string
+      pattern: {regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Use a project ID like pitch-tunneling."}
       description: Use a unique lowercase slug; keep it unchanged after publication.
     - name: status
       label: Project status
@@ -64,6 +65,62 @@ components:
         - AI & Machine Learning
         - Product & Technology
         - Finance & Commercial Analytics
+    - name: question
+      label: Main question
+      type: text
+      description: Used in the homepage's featured-project summary when this project
+        is selected.
+    - name: executive_summary
+      label: Executive summary
+      type: text
+      description: Problem, contribution, and supported conclusion. Do not invent
+        missing results.
+    - name: practical_takeaway
+      label: Practical takeaway
+      type: text
+      description: Explain what a reader could do next. Distinguish a proposed check from a completed evaluation.
+    - name: evidence_note
+      label: Evidence, availability, and limitations
+      type: text
+      description: State what can be checked publicly and what is unavailable or confidential.
+    - name: verified_outcome
+      label: Verified outcome (optional)
+      type: text
+      description: Leave blank unless the outcome is documented. Separate observed
+        from modeled impact.
+    - name: sport
+      label: Sport, if relevant
+      type: string
+    - name: project_type
+      label: Project type
+      type: select
+      options:
+        values:
+        - Case Study
+        - Research
+        - Interactive Dashboard
+        - Software Product
+        - Analytical Model
+        - Consulting Report
+        - Financial Analysis
+    - name: role
+      label: Your role or contribution
+      type: string
+    - name: organization
+      label: Organization or research context
+      type: string
+    - name: period
+      label: When the work took place
+      type: string
+    - name: advisor
+      label: Research advisor or collaborator
+      type: string
+    - name: context
+      label: Data and project context
+      type: text
+    - name: approach
+      label: Analytical approach
+      type: text
     - name: categories
       label: Additional disciplines
       type: select
@@ -85,25 +142,10 @@ components:
       label: Industries
       type: string
       list: true
-    - name: sport
-      label: Sport, if relevant
-      type: string
     - name: methods
       label: Methods used
       type: string
       list: true
-    - name: project_type
-      label: Project type
-      type: select
-      options:
-        values:
-        - Case Study
-        - Research
-        - Interactive Dashboard
-        - Software Product
-        - Analytical Model
-        - Consulting Report
-        - Financial Analysis
     - name: business_skills
       label: Business competencies demonstrated
       type: string
@@ -124,28 +166,10 @@ components:
       - name: transferable
         label: Where it transfers beyond sports
         type: text
-    - name: executive_summary
-      label: Executive summary
-      type: text
-      description: Problem, contribution, and supported conclusion. Do not invent
-        missing results.
     - name: thumbnail
       label: Project card illustration (optional)
       type: string
       description: Enter an image path to use on the card instead of the cover.
-    - name: practical_takeaway
-      label: Practical takeaway
-      type: text
-      description: Explain what a reader could do next. Distinguish a proposed check from a completed evaluation.
-    - name: evidence_note
-      label: Evidence, availability, and limitations
-      type: text
-      description: State what can be checked publicly and what is unavailable or confidential.
-    - name: verified_outcome
-      label: Verified outcome (optional)
-      type: text
-      description: Leave blank unless the outcome is documented. Separate observed
-        from modeled impact.
     - name: links
       label: Code, demos, dashboards, and other resources
       type: object
@@ -176,11 +200,10 @@ components:
         label: Context
         type: text
     - name: case_sections
-      label: Optional structured case study sections
+      label: Extra plain sections (optional)
       type: object
       list: true
-      description: For data, hypotheses, validation, findings, recommendations, implementation,
-        risks, or product documentation. Empty sections do not render.
+      description: Use Report sections below for numbered projects. These plain sections appear after the article.
       fields:
       - name: title
         label: Section heading
@@ -211,29 +234,6 @@ components:
       label: Feature this work
       type: boolean
       default: false
-    - name: role
-      label: Your role or contribution
-      type: string
-    - name: organization
-      label: Organization or research context
-      type: string
-    - name: period
-      label: When the work took place
-      type: string
-    - name: advisor
-      label: Research advisor or collaborator
-      type: string
-    - name: question
-      label: Main question
-      type: text
-      description: Used in the homepage's featured-project summary when this project
-        is selected.
-    - name: approach
-      label: Analytical approach
-      type: text
-    - name: context
-      label: Data and project context
-      type: text
     - name: cover
       label: Cover image
       type: image
@@ -498,6 +498,7 @@ content:
       - {name: value, label: Value with units, type: string, required: true}
       - {name: context, label: Baseline or interpretation, type: text}
     - {name: note, label: Note below the numbers, type: text}
+    - {name: visual_title, label: Illustration heading, type: string}
     - name: visuals
       label: Cover comparison
       description: Add one or more images. Readers can switch between them. The first opens by default. Leave empty to use the regular cover.
@@ -595,10 +596,10 @@ content:
               collapsible: {collapsed: true, summary: "{title} · {estimate}"}
             fields:
             - {name: title, label: Group, type: string, required: true}
-            - {name: estimate, label: Estimate, type: number, required: true}
-            - {name: other, label: Comparison, type: number}
-            - {name: low, label: Lower bound, type: number}
-            - {name: high, label: Upper bound, type: number}
+            - {name: estimate, label: Estimate, type: number, options: {step: any}, required: true}
+            - {name: other, label: Comparison, type: number, options: {step: any}}
+            - {name: low, label: Lower bound, type: number, options: {step: any}}
+            - {name: high, label: Upper bound, type: number, options: {step: any}}
           - {name: takeaway, label: Interpretation of this view, type: text}
         - {name: caption, label: Definition and source, type: text}
       - name: steps

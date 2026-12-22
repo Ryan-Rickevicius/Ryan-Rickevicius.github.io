@@ -43,6 +43,7 @@ params:
   embeds: []
 brief:
   headline: Use pitch separation to select film for review.
+  visual_title: At the plate
   visuals:
     - title: Wide
       image: /uploads/images/plate-wide.svg

@@ -27,6 +27,7 @@
   </div>
   {{ with $brief.visuals }}
     <div class="report-visual" data-switcher>
+      {{ with $brief.visual_title }}<p class="visual-title">{{ . }}</p>{{ end }}
       {{ if gt (len .) 1 }}
         <div class="report-switch" role="group" aria-label="Choose cover illustration" hidden>
           {{ range . }}<button type="button" aria-pressed="false">{{ .title }}</button>{{ end }}

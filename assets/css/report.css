@@ -29,7 +29,10 @@
 .report-switch button { line-height: 1.3; padding: 9px 15px; font-weight: 700; font-size: .84rem; border: 0; color: var(--deep); border-radius: 7px; background: var(--wash); }
 .report-switch button[aria-pressed=true] { background: var(--blue); color: white; }
 .report-switch button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.report-visual .report-switch { padding: 16px 5% 8px; }
+.report-visual .report-switch { padding: 16px 5% 8px; justify-content: flex-end; }
+.visual-title { float: left; font-size: .76rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; margin: 24px 0 12px 5%; color: #c3d5f6; max-width: 80%; }
+.report-visual figure { clear: both; }
+@media (max-width: 380px) { .visual-title { margin-right: 5%; } .report-visual .report-switch { padding-inline: 8px; } }
 .report-visual button { background: #223961; color: #dbe9ff; }
 .report-visual button[aria-pressed=true] { background: white; color: var(--ink); }
 .report-visual button:focus-visible { outline-color: #91bbff; }
