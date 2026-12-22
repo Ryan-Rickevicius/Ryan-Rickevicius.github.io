@@ -1,7 +1,12 @@
 {{ define "main" }}
 <div class="wrap page-shell">
-  <header class="page-header"><p class="eyebrow">{{ .Params.eyebrow }}</p><h1>{{ .Title }}</h1><div class="page-intro">{{ .Content }}</div></header>
+  <header class="page-header">
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="page-intro">{{ .Summary | plainify }}</p>
+  </header>
   {{ partial "collection.html" (dict "projects" .RegularPages.ByWeight "isProject" true) }}
+  {{ with .Content }}<div class="collection-note">{{ . }}</div>{{ end }}
   {{ partial "evidence-matrix.html" (dict "projects" .RegularPages.ByWeight) }}
 </div>
 {{ end }}

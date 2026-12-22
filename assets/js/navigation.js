@@ -9,7 +9,7 @@
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open);
   });
-  nav.addEventListener('keydown', event => { if (event.key === 'Escape') { close(); toggle.focus(); } });
+  toggle.closest('header').addEventListener('keydown', event => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { close(); toggle.focus(); } });
   nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
   matchMedia('(min-width: 1041px)').addEventListener('change', close);
 })();

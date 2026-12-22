@@ -24,6 +24,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     {
       await page.locator('form[role=search]').waitFor({ state:'visible' });
       assert.equal(await visible().count(), 1, 'only publishable projects are listed');
+      await page.getByText('More filters', {exact:true}).click();
       const career = page.getByRole('button', {name:'Sports Analytics', exact:true});
       await career.click();
       assert.match(page.url(), /career=Sports\+Analytics/);
@@ -32,6 +33,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
       assert.equal(await career.getAttribute('aria-pressed'), 'true');
       await page.getByRole('button', {name:'All roles'}).click();
       assert.ok(!page.url().includes('career='));
+      await page.getByText('More filters', {exact:true}).click();
       await page.getByRole('searchbox').fill('tunnel');
       assert.equal(await visible().count(), 1);
       assert.match(await visible().innerText(), /Quantifying the Tunnel/);
@@ -70,7 +72,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
       assert.ok(await visible().count() >= 1);
     } else {
       await page.goto(base);
-      assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Research & Insights'}).count(),0,'empty research section is hidden');
+      assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:/^Research/}).count(),0,'empty research section is hidden');
     }
     await page.goto(base);
     assert.equal(await page.locator('.project-card').count(),1,'only completed work is featured');
@@ -90,9 +92,9 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         assert.ok(sizes.scroll <= sizes.client+1, `${path} overflows at ${width}: ${JSON.stringify(sizes)}`);
       }
       if (width === 390 || width === 1440) {
-        for (const path of ['/','/projects/','/projects/pitch-tunneling/']) {
+        for (const path of paths) {
           await page.goto(base+path);
-          await page.screenshot({path:`test-artifacts/${path.replaceAll('/','_') || 'home'}-${width}.png`,fullPage:true});
+          await page.screenshot({path:`test-artifacts/${path.split('/').filter(Boolean).join('-') || 'home'}-${width}.png`,fullPage:true});
           const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
           results.push({path,width,violations:scan.violations});
           assert.equal(scan.violations.length,0,JSON.stringify(scan.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
@@ -104,6 +106,9 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     const menu=page.getByRole('button',{name:'Menu',exact:true});
     await menu.focus(); await page.keyboard.press('Enter');
     assert.equal(await menu.getAttribute('aria-expanded'),'true');
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('aria-expanded'),'false');
+    await page.keyboard.press('Enter');
     await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Projects',exact:true}).focus();
     await page.keyboard.press('Escape');
     assert.equal(await menu.getAttribute('aria-expanded'),'false');
@@ -118,7 +123,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.ok((await fallback.getByRole('link',{name:'Read project overview'}).count())===1);
     assert.equal(errors.length,0,errors.join('\n'));
     fs.writeFileSync('test-artifacts/accessibility.json',JSON.stringify(results,null,2));
-    console.log(`Passed: search, combined/shared filters, sorting, empty state, clipboard, ${researchPosts.includes('<item>') ? 'research search,' : 'research hidden while empty,'} featured status, keyboard menu, reduced motion, no-JS fallback, ${paths.length * 6} responsive page checks, six axe WCAG scans, and no page/asset errors.`);
+    console.log(`Passed: search, combined/shared filters, sorting, empty state, clipboard, ${researchPosts.includes('<item>') ? 'research search,' : 'research hidden while empty,'} featured status, keyboard menu, reduced motion, no-JS fallback, ${paths.length * 6} responsive page checks, ${results.length} axe WCAG scans, and no page/asset errors.`);
   } catch (error) {
     fs.mkdirSync('test-artifacts', {recursive:true});
     if (page) {

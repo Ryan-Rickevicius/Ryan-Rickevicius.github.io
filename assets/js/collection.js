@@ -14,6 +14,7 @@
     if (!select) return;
     [...new Set(items.flatMap(item => values(item, key)))].sort((a, b) => a.localeCompare(b)).forEach(value => select.add(new Option(value, value)));
   });
+  const details = form.querySelector('details');
   const roleButtons = [...form.querySelectorAll('[data-career]')];
   const searchText = new Map(items.map(item => [item, normalize(item.dataset.search)]));
   roleButtons.forEach(button => button.addEventListener('click', () => {
@@ -33,9 +34,7 @@
       }
       field.value = value;
     });
-    form.querySelector('details').open = facets.slice(1).some(key =>
-      form.elements.namedItem(key)?.value && !(key === 'career' && roleButtons.some(b => b.dataset.career === form.elements.career.value))
-    );
+    details.open = facets.some(key => form.elements.namedItem(key)?.value) || params.has('sort');
     render(false);
   }
   function render(updateURL = true) {
@@ -44,6 +43,12 @@
     roleButtons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.career === form.elements.career.value));
     });
+    // Use either the role shortcuts or the select, including for old shared links.
+    if (roleButtons.length) {
+      const career = form.elements.career;
+      career.closest('label').hidden = roleButtons.some(button => button.dataset.career === career.value);
+    }
+    form.classList.toggle('filtered', !!(active.length || query.length || form.elements.sort.selectedIndex));
     let visible = 0;
     items.forEach(item => {
       const matches = query.every(term => searchText.get(item).includes(term)) && active.every(key => values(item, key).includes(form.elements.namedItem(key).value));
@@ -69,9 +74,9 @@
       try { history.replaceState(null, '', url); } catch (_) { /* Filtering still works offline. */ }
     }
   }
-  function clear() { form.reset(); form.querySelector('details').open = false; render(); form.elements.q.focus(); }
+  function clear() { form.reset(); details.open = false; render(); form.elements.q.focus(); }
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
-  form.addEventListener('input', () => render());
+  form.elements.q.addEventListener('input', () => render());
   form.addEventListener('change', event => { if (event.target.tagName === 'SELECT') render(); });
   form.addEventListener('reset', () => { setTimeout(() => render(), 0); });
   root.querySelector('[data-clear]').addEventListener('click', clear);
