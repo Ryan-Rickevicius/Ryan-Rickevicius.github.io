@@ -5,6 +5,10 @@
     <h1>{{ .Title }}</h1>
     <p class="page-intro">{{ .Summary | plainify }}</p>
   </header>
+  <aside class="team-referral" aria-label="Team roles">
+    <p>Looking for team experience?</p>
+    {{ partial "sport-links.html" "sport-jumps" }}
+  </aside>
   {{ partial "collection.html" (dict "projects" .RegularPages.ByWeight "isProject" true) }}
   {{ with .Content }}<div class="collection-note">{{ . }}</div>{{ end }}
   {{ partial "evidence-matrix.html" (dict "projects" .RegularPages.ByWeight) }}

@@ -37,7 +37,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
       await page.getByRole('searchbox').fill('tunnel');
       assert.equal(await visible().count(), 1);
       assert.match(await visible().innerText(), /Quantifying the Tunnel/);
-      await page.getByRole('searchbox').fill('scouting');
+      await page.getByRole('searchbox').fill('no-matching-study-7392');
       await page.locator('[data-empty]').waitFor({state:'visible'});
       await page.getByRole('button', {name:'Clear filters', exact:true}).first().click();
       await page.getByText('More filters', {exact:true}).click();
@@ -77,6 +77,29 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.goto(base);
     assert.equal(await page.locator('.project-card').count(),1,'only completed work is featured');
     assert.equal(await page.locator('.project-card .status-label').filter({hasText:'Ongoing'}).count(),0);
+    // A hiring reviewer can reach either sport and the featured study directly.
+    assert.ok(!(await page.locator('main').innerText()).includes('25.3%'));
+    for (const sport of ['basketball','baseball']) {
+      await page.goto(base);
+      await page.locator('.sport-band a[href$="#'+sport+'"]').click();
+      await page.waitForURL(base+'/experience/#'+sport);
+      const group=page.locator('.experience-group:has(#'+sport+')');
+      assert.ok(await group.locator('.experience-row').count() >= 2);
+      assert.equal(await page.locator('h2:target').getAttribute('id'),sport);
+    }
+    await page.goto(base+'/projects/?q=no-matching-study-7392');
+    await page.locator('[data-empty]').waitFor({state:'visible'});
+    assert.ok(await page.locator('.team-referral a[href$="#basketball"]').isVisible());
+    await page.goto(base);
+    const feature=page.locator('.hero .button').first();
+    if (await page.locator('.project-card').count()===1) {
+      assert.equal(await feature.getAttribute('href'),await page.locator('.project-card h3 a').getAttribute('href'));
+    }
+    await page.goto(base+'/projects/pitch-tunneling/');
+    assert.equal(await page.locator('.executive-summary .case-limits').count(),1);
+    assert.equal(await page.locator('.project-facts dt').first().innerText(),'My role');
+    assert.ok((await page.locator('#result + p').innerText()).includes('25.3%'));
+    await page.goto(base);
     fs.mkdirSync('test-artifacts',{recursive:true});
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.locator('.hero-art').evaluate(img => img.naturalWidth > 0), 'responsive hero loads');
@@ -127,7 +150,9 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     await fallback.goto(`${base}/projects/`);
     assert.ok(await fallback.locator('[data-item]:visible').count()>=1);
     assert.equal(await fallback.getByRole('navigation',{name:'Main navigation'}).isVisible(),true);
-    assert.ok((await fallback.getByRole('link',{name:'Read project overview'}).count())===1);
+    assert.ok(await fallback.locator('.project-card a.text-link').count()>=1);
+    await fallback.locator('.team-referral a[href$="#basketball"]').click();
+    await fallback.waitForURL(base+'/experience/#basketball');
     assert.equal(errors.length,0,errors.join('\n'));
     fs.writeFileSync('test-artifacts/accessibility.json',JSON.stringify(results,null,2));
     console.log(`Passed: search, combined/shared filters, sorting, empty state, clipboard, ${researchPosts.includes('<item>') ? 'research search,' : 'research hidden while empty,'} featured status, keyboard menu, reduced motion, no-JS fallback, ${paths.length * 6} responsive page checks, ${results.length} axe WCAG scans, and no page/asset errors.`);
