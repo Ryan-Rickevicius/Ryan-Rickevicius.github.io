@@ -1,4 +1,7 @@
 (() => {
+  const viewer = document.querySelector('[data-pdf-viewer]');
+  if (viewer && navigator.pdfViewerEnabled === false) viewer.hidden = true;
+
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('#main-navigation');
   if (!toggle || !nav) return;

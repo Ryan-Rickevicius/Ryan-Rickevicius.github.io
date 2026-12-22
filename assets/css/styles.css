@@ -217,6 +217,10 @@ ul, ol { padding-left: 1.2em; }
 .explore-link { border-top: 1px solid var(--line); text-decoration: none; }
 .explore-link p { color: var(--body); }
 .explore-link span { font-size: 1.7rem; }
+.resume-actions { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: clamp(20px,3vw,38px); background: var(--wash); border-radius: var(--radius); }
+.resume-actions h2 { font-size: 1.5rem; }
+.resume-actions p { margin-bottom: 4px; font-size: .96rem; }
+.resume-actions .actions { margin-top: 0; flex-direction: column; justify-content: center; }
 .resume-preview { display: block; width: 100%; height: 76vh; min-height: 420px; border: 1px solid var(--line); background: var(--wash); }
 
 /* Case studies, research and publication resources */

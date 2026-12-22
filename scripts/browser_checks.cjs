@@ -101,6 +101,13 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         }
       }
     }
+    await page.goto(base+'/resume/');
+    const pdf = await page.locator('.resume-preview').getAttribute('data');
+    assert.equal(await page.getByRole('link',{name:'Download resume (PDF)'}).getAttribute('href'),pdf);
+    assert.equal(await page.getByRole('link',{name:'Open PDF in a new tab'}).getAttribute('href'),pdf);
+    if (await page.evaluate(() => navigator.pdfViewerEnabled === false)) {
+      assert.equal(await page.locator('[data-pdf-viewer]').isVisible(),false);
+    }
     await page.setViewportSize({width:390,height:844});
     await page.goto(base);
     const menu=page.getByRole('button',{name:'Menu',exact:true});
