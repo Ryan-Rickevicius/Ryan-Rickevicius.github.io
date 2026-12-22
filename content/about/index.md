@@ -10,9 +10,9 @@ I’m Ryan Rickevicius, a Business Analytics and Sport Management student at Qui
 
 ## How I approach a question
 
-In [basketball](/experience/#basketball), I use film and statistics to look for patterns in offensive and defensive efficiency. In [baseball](/experience/#baseball), I check live TrackMan data and build scouting reports on how pitchers use their arsenals in different counts.
+In basketball, I use film and statistics to look for patterns in offensive and defensive efficiency. In baseball, I check live TrackMan data and build scouting reports on how pitchers use their arsenals in different counts.
 
-My [undergraduate research](/projects/pitch-tunneling/) grew out of a sequencing question. When two pitches cross the plate farther apart, is the batter more likely to swing and miss?
+My undergraduate research grew out of a sequencing question. When two pitches cross the plate farther apart, is the batter more likely to swing and miss?
 
 ## Where I’m heading
 
