@@ -20,11 +20,18 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     page.on('response', response => { if (response.status() >= 400 && response.url().startsWith(base)) errors.push(`${response.status()} ${response.url()}`); });
     const visible = () => page.locator('[data-item]:visible');
     await page.goto(`${base}/projects/`);
-    const projectFilters = await page.locator('form[role=search]').count() > 0;
-    // Filters appear once a list has 4+ entries. Update the expected counts below when that happens.
-    if (projectFilters) {
+    // Search is available even for a single case study.
+    {
       await page.locator('form[role=search]').waitFor({ state:'visible' });
       assert.equal(await visible().count(), 1, 'only publishable projects are listed');
+      const career = page.getByRole('button', {name:'Sports Analytics', exact:true});
+      await career.click();
+      assert.match(page.url(), /career=Sports\+Analytics/);
+      await page.reload();
+      await page.locator('form[role=search]').waitFor({state:'visible'});
+      assert.equal(await career.getAttribute('aria-pressed'), 'true');
+      await page.getByRole('button', {name:'All roles'}).click();
+      assert.ok(!page.url().includes('career='));
       await page.getByRole('searchbox').fill('tunnel');
       assert.equal(await visible().count(), 1);
       assert.match(await visible().innerText(), /Quantifying the Tunnel/);
@@ -54,9 +61,6 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
       assert.match(await visible().innerText(), /Quantifying the Tunnel/);
       await page.goto(`${base}/projects/?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E`);
       await page.locator('[data-empty]').waitFor({state:'visible'});
-    } else {
-      assert.ok(await visible().count() >= 1, 'published projects are listed without filters');
-      assert.equal(await page.locator('[data-empty]').count(), 0);
     }
     // Research search runs only once posts are published; until then the section is hidden site-wide.
     const researchPosts = await (await page.request.get(`${base}/blog/index.xml`)).text();
@@ -72,6 +76,9 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.locator('.project-card').count(),1,'only completed work is featured');
     assert.equal(await page.locator('.project-card .status-label').filter({hasText:'Ongoing'}).count(),0);
     fs.mkdirSync('test-artifacts',{recursive:true});
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.locator('.hero-art').evaluate(img => img.naturalWidth > 0), 'responsive hero loads');
+    assert.ok(await page.evaluate(() => [...document.fonts].some(face => face.family==='Inter' && face.status==='loaded')), 'local typeface loads');
     const paths=['/','/projects/','/projects/pitch-tunneling/','/about/','/experience/','/resume/','/contact/'];
     const results=[];
     for (const width of [320,390,768,1024,1440,1920]) {
@@ -111,7 +118,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.ok((await fallback.getByRole('link',{name:'Read project overview'}).count())===1);
     assert.equal(errors.length,0,errors.join('\n'));
     fs.writeFileSync('test-artifacts/accessibility.json',JSON.stringify(results,null,2));
-    console.log(`Passed: ${projectFilters ? 'search, combined/shared filters, sorting, empty state, clipboard,' : 'plain project list (filters appear at 4+ entries),'} ${researchPosts.includes('<item>') ? 'research search,' : 'research hidden while empty,'} featured status, keyboard menu, reduced motion, no-JS fallback, ${paths.length * 6} responsive page checks, six axe WCAG scans, and no page/asset errors.`);
+    console.log(`Passed: search, combined/shared filters, sorting, empty state, clipboard, ${researchPosts.includes('<item>') ? 'research search,' : 'research hidden while empty,'} featured status, keyboard menu, reduced motion, no-JS fallback, ${paths.length * 6} responsive page checks, six axe WCAG scans, and no page/asset errors.`);
   } catch (error) {
     fs.mkdirSync('test-artifacts', {recursive:true});
     if (page) {
