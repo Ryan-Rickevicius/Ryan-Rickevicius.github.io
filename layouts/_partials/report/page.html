@@ -1,4 +1,4 @@
-{{- $brief := .Params.brief | default dict -}}
+{{- $demo := eq .Section "simulations" -}}
 {{- $sections := slice -}}
 {{- range $i, $s := .Params.chapters -}}
   {{- if and $s.title (or $s.intro $s.blocks) -}}
@@ -6,104 +6,63 @@
     {{- $sections = $sections | append (merge $s (dict "id" $id "number" (printf "%02d" (add (len $sections) 2)))) -}}
   {{- end -}}
 {{- end -}}
-<div class="report-progress" aria-hidden="true"></div>
-<div class="report-tools">
-  <a class="back-link" href="{{ "projects/" | relURL }}"><span aria-hidden="true">←</span> All projects</a>
-  <button type="button" data-print hidden>
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM16 11.5h2"/></svg>
-    Print / PDF
-  </button>
+<div class="cover sheet" id="overview">
+  {{ partial "report/cover.html" . }}
+  {{ $shortcuts := where (where $sections "jump" "ne" nil) "jump" "ne" "" }}
+  {{ if $shortcuts }}
+    <nav class="jump report-jump" aria-label="Report shortcuts">
+      {{ range $shortcuts }}<a href="#{{ .id }}">{{ .jump }} <span aria-hidden="true">↓</span></a>{{ end }}
+    </nav>
+  {{ end }}
+  {{ with .Params.links }}
+    <nav class="jump" aria-label="Project resources">
+      {{ range . }}{{ if and .title .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} <span aria-hidden="true">↗</span></a>{{ end }}{{ end }}
+    </nav>
+  {{ end }}
 </div>
-<header class="report-hero{{ if or $brief.visuals .Params.cover }} with-art{{ end }}">
-  <div>
-    <p class="eyebrow">{{ .Params.sport | default .Params.primary_category }} {{ .Params.project_type | default .Params.category }}{{ with .Params.status }} <span>/</span> {{ . }}{{ end }}</p>
-    <h1>{{ .Title }}{{ if not (findRE "[.!?…]$" .Title) }}<span aria-hidden="true">.</span>{{ end }}</h1>
-    {{ with .Params.question | default .Description | default (.Summary | plainify) }}<p class="report-deck">{{ . }}</p>{{ end }}
-    <div class="article-meta">
-      <span>{{ .Params.author | default hugo.Data.profile.name }}</span>
-      {{ if not .PublishDate.IsZero }}<time datetime="{{ .PublishDate.Format "2006-01-02" }}"><span aria-hidden="true">·</span> <span class="sr-only">Published </span>{{ .PublishDate.Format "January 2, 2006" }}</time>{{ end }}
-      {{ if .Draft }}<span class="draft-label">Draft preview</span>{{ end }}
-    </div>
-  </div>
-  {{ with $brief.visuals }}
-    <div class="report-visual" data-switcher>
-      {{ with $brief.visual_title }}<p class="visual-title">{{ . }}</p>{{ end }}
-      {{ if gt (len .) 1 }}
-        <div class="report-switch" role="group" aria-label="Choose cover illustration" hidden>
-          {{ range . }}<button type="button" aria-pressed="false">{{ .title }}</button>{{ end }}
-        </div>
-      {{ end }}
-      {{ range . }}
-        <figure data-view>
-          {{ partial "report/image.html" (dict "page" $ "item" . "cover" true) }}
-          <figcaption><strong>{{ .title }}</strong>{{ with .caption }}<span>{{ . }}</span>{{ end }}</figcaption>
-        </figure>
-      {{ end }}
-    </div>
-  {{ else }}
-    {{ partial "article-cover.html" . }}
-  {{ end }}
-</header>
-<section id="overview" class="executive-summary" aria-labelledby="summary-heading">
-  <p class="eyebrow">Executive brief</p>
-  <h2 id="summary-heading">{{ $brief.headline | default .Params.executive_summary | default .Title }}</h2>
-  {{ if $brief.headline }}{{ with .Params.executive_summary }}<p>{{ . }}</p>{{ end }}{{ end }}
-  {{ with $brief.metrics }}
-    <dl class="report-stats">
-    {{ range . }}<div><dt>{{ .title }}</dt><dd>{{ .value }}</dd>{{ with .context }}<dd>{{ . }}</dd>{{ end }}</div>{{ end }}
-    </dl>
-  {{ end }}
-  {{ with $brief.note }}<p class="report-note">{{ . }}</p>{{ end }}
-  {{ if or .Params.practical_takeaway .Params.evidence_note .Params.verified_outcome }}
-    <div class="brief-points">
-      {{ with .Params.verified_outcome }}<div><h3>Verified outcome</h3><p>{{ . }}</p></div>{{ end }}
-      {{ with .Params.practical_takeaway }}<div><h3>Practical use</h3><p>{{ . }}</p></div>{{ end }}
-      {{ with .Params.evidence_note }}<div class="case-limits"><h3>Limits of the evidence</h3><p>{{ . }}</p></div>{{ end }}
-    </div>
-  {{ end }}
-</section>
-{{ $shortcuts := where $sections "jump" "ne" nil }}
-{{ if where $shortcuts "jump" "ne" "" }}
-  <nav class="report-jump" aria-label="Report shortcuts">
-    {{ range $shortcuts }}{{ if .jump }}<a href="#{{ .id }}">{{ .jump }} <span aria-hidden="true">↓</span></a>{{ end }}{{ end }}
-  </nav>
-{{ end }}
-{{ with .Params.links }}
-  <nav class="deliverable-actions" aria-label="Project resources">
-    {{ range . }}{{ if and .title .url }}<a class="button button-outline" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} <span aria-hidden="true">↗</span></a>{{ end }}{{ end }}
-  </nav>
-{{ end }}
-<div class="report-grid">
-  <aside class="report-rail" aria-label="Report guide">
+<div class="body-grid">
+  <aside class="rail report-rail" aria-label="Report guide">
     {{ if $sections }}
       <nav aria-label="Report contents">
-        <p class="eyebrow">In this report</p>
-        <a href="#overview"><span>01</span> Executive brief</a>
-        {{ range $sections }}<a href="#{{ .id }}"><span>{{ .number }}</span> {{ .label | default .title }}</a>{{ end }}
-        {{ if $.Params.sources }}<a href="#report-sources"><span>{{ printf "%02d" (add (len $sections) 2) }}</span> Sources</a>{{ end }}
+        <div class="smallcap">In this report</div>
+        <a href="#overview"><span>01</span>Executive brief</a>
+        {{ range $sections }}<a href="#{{ .id }}"><span>{{ .number }}</span>{{ .label | default .title }}</a>{{ end }}
+        <div class="rail-bottom">
+          {{ with .Params.brief.companion }}{{ with site.GetPage . }}
+            <a class="minor" href="{{ .RelPermalink }}"><span aria-hidden="true">⇄</span>{{ if $demo }}Read original report{{ else }}Explore simulation{{ end }}</a>
+          {{ end }}{{ end }}
+          {{ with .Params.brief.dataset }}{{ $media := partial "resolve-media.html" (dict "page" $ "path" .) }}
+            {{ if $media.valid }}<a class="minor" href="{{ $media.url }}" download><span aria-hidden="true">↓</span>{{ if $demo }}Simulated CSV{{ else }}Download data{{ end }}</a>{{ end }}
+          {{ end }}
+          <a class="minor" href="{{ "projects/" | relURL }}"><span aria-hidden="true">←</span>All projects</a>
+        </div>
       </nav>
     {{ end }}
   </aside>
-  <div class="article-body prose">
+  <div class="chapters article-body">
     {{ range $sections }}
-    <section class="report-section" aria-labelledby="{{ .id }}">
-      <p class="eyebrow">{{ .number }} <span>/</span> {{ .label | default "Report section" }}</p>
+    <section class="sheet report-section" aria-labelledby="{{ .id }}">
+      <p class="chapter">{{ .number }} <i>/</i> {{ .label | default "Report section" }}</p>
       <h2 id="{{ .id }}">{{ .title }}</h2>
-      {{ with .intro }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+      {{ with .intro }}<div class="lead">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
       {{ range .blocks }}{{ partial "report/block.html" (dict "page" $ "block" .) }}{{ end }}
     </section>
     {{ end }}
     {{ partial "article-content.html" . }}
-    {{ if or .Params.role .Params.organization .Params.context .Params.approach .Params.period .Params.tools .Params.advisor }}
-    <dl class="project-facts">
-      {{ with .Params.role }}<div><dt>My role</dt><dd>{{ . }}</dd></div>{{ end }}
-      {{ with .Params.organization }}<div><dt>Organization</dt><dd>{{ . }}</dd></div>{{ end }}
-      {{ with .Params.context }}<div><dt>Data &amp; context</dt><dd>{{ . }}</dd></div>{{ end }}
-      {{ with .Params.approach }}<div><dt>Method</dt><dd>{{ . }}</dd></div>{{ end }}
-      {{ if not (or .Params.context .Params.approach) }}{{ with .Params.tools }}<div><dt>Tools</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}{{ end }}
-      {{ with .Params.period }}<div><dt>Work period</dt><dd>{{ . }}</dd></div>{{ end }}
-      {{ with .Params.advisor }}<div><dt>Advisor or collaborator</dt><dd>{{ . }}</dd></div>{{ end }}
-    </dl>
+    {{ if not $demo }}
+      {{ if or .Params.role .Params.organization .Params.context .Params.approach .Params.period .Params.tools .Params.advisor }}
+      <dl class="project-facts">
+        {{ with .Params.role }}<div><dt>My role</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with .Params.organization }}<div><dt>Organization</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with .Params.context }}<div><dt>Data &amp; context</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with .Params.approach }}<div><dt>Method</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with .Params.tools }}<div><dt>Tools</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+        {{ with .Params.period }}<div><dt>Work period</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ with .Params.advisor }}<div><dt>Advisor or collaborator</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{ if not .PublishDate.IsZero }}<div><dt>Published</dt><dd>{{ .PublishDate.Format "January 2, 2006" }}</dd></div>{{ end }}
+      </dl>
+      {{ end }}
     {{ end }}
+    <div class="end"><a href="#overview">↑ Back to overview</a>{{ with .Params.brief.companion }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ if $demo }}Read original report{{ else }}Explore simulated data{{ end }} →</a>{{ end }}{{ end }}</div>
   </div>
 </div>

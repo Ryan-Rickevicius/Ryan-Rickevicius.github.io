@@ -1,0 +1,93 @@
+{{- $chart := .block -}}
+{{- $bars := eq $chart.style "Grouped bars" -}}
+{{- $compact := eq $chart.style "Compact pairs" -}}
+{{- $limit := 0.0 -}}
+{{- range $chart.views }}{{ range .rows }}
+  {{- $limit = math.Max $limit (math.Abs .estimate) -}}
+  {{- if $chart.comparison }}{{ $limit = math.Max $limit (math.Abs .other) }}{{ end -}}
+  {{- if $chart.interval }}{{ $limit = math.Max $limit (math.Max (math.Abs .high) (math.Abs .low)) }}{{ end -}}
+{{- end }}{{ end -}}
+{{- $limit = math.Max 0.01 $limit -}}
+{{- $max := math.Max $limit ($chart.ceiling | default (math.Ceil (mul 1.3 $limit))) -}}
+{{- $format := "%v" -}}
+{{- if $chart.tenths }}{{ $format = "%.1f" }}{{ end -}}
+{{- $unit := $chart.unit | default "" -}}
+<figure class="report-chart {{ if $bars }}chart{{ else if $compact }}context{{ else }}interval{{ end }}" data-switcher>
+  <div class="fig-no">{{ $chart.title }}{{ if eq .page.Section "simulations" }}<span>Simulated</span>{{ end }}</div>
+  {{ if gt (len $chart.views) 1 }}
+    <div class="filters report-switch" role="group" aria-label="Choose a view for {{ $chart.title }}" hidden>
+      {{ with $chart.filter_label }}<span>{{ . }}</span>{{ end }}
+      {{ range $chart.views }}<button type="button" aria-pressed="false">{{ .title }}</button>{{ end }}
+    </div>
+  {{ end }}
+  {{ range $chart.views }}
+    <div data-view>
+      {{ if $bars }}
+        <div class="chart-title"><b>{{ .headline | default .title }}</b>{{ with .sample }}<span>{{ . }}</span>{{ end }}</div>
+        <div class="legend">
+          {{ with $chart.comparison }}<span class="observed"><i></i>{{ . }}</span>{{ end }}
+          <span class="modeled"><i></i>{{ $chart.series }}</span>
+          {{ with $chart.interval }}<span><i></i>{{ . }}</span>{{ end }}
+        </div>
+        <div class="comparison" aria-hidden="true">
+        {{ range .rows }}
+          {{ $a := div (mul .estimate 100.0) $max }}
+          {{ $b := div (mul (.other | default 0) 100.0) $max }}
+          {{ $right := $a }}
+          {{ if $chart.interval }}{{ $right = div (mul .high 100.0) $max }}{{ end }}
+          <div class="band-row">
+            <div class="band-label">{{ .title }}{{ with .detail }}<small>{{ . }}</small>{{ end }}</div>
+            <div class="plot">
+              {{ if $chart.comparison }}
+                <span class="rawline" style="width:{{ $b }}%"></span>
+                <span class="bar-end actual{{ if gt $b 76 }} tight{{ end }}" style="left:calc({{ $b }}% + {{ if gt $b 76 }}-2{{ else }}7{{ end }}px)">{{ printf $format (float .other) }}{{ $unit }}</span>
+              {{ end }}
+              <span class="adjline" style="width:{{ $a }}%"></span>
+              {{ if $chart.interval }}{{ $left := div (mul .low 100.0) $max }}
+                <span class="ci" style="left:{{ $left }}%;width:{{ sub $right $left }}%"></span>
+              {{ end }}
+              <span class="bar-end fitted{{ if gt $right 76 }} tight{{ end }}" style="left:calc({{ $right }}% + {{ if gt $right 76 }}-2{{ else }}7{{ end }}px)">{{ printf $format (float .estimate) }}{{ $unit }}</span>
+            </div>
+          </div>
+        {{ end }}
+          <div class="band-row scale"><div></div><div class="ticks">{{ range seq 0 4 }}<span style="left:{{ mul . 25 }}%">{{ div (mul . $max) 4.0 }}{{ $unit }}</span>{{ end }}</div></div>
+        </div>
+        {{ with .takeaway }}<div class="chart-caption">{{ $.page.RenderString . }}</div>{{ end }}
+        <details class="chart-data"><summary>View figures as a table</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="{{ .title }} values">
+            <table><caption>{{ .title }}{{ with .sample }} · {{ . }}{{ end }}</caption>
+            <thead><tr><th scope="col">{{ $chart.row_label | default "Group" }}</th>
+              {{ with $chart.count_label }}<th scope="col">{{ . }}</th>{{ end }}
+              {{ with $chart.event_label }}<th scope="col">{{ . }}</th>{{ end }}
+              {{ with $chart.comparison }}<th scope="col">{{ . }}</th>{{ end }}
+              <th scope="col">{{ $chart.series }}</th>{{ with $chart.interval }}<th scope="col">{{ . }}</th>{{ end }}
+            </tr></thead>
+            <tbody>{{ range .rows }}<tr><th scope="row">{{ .title }}{{ with .detail }}<span class="sr-only"> {{ . }}</span>{{ end }}</th>
+              {{ if $chart.count_label }}<td>{{ .count }}</td>{{ end }}{{ if $chart.event_label }}<td>{{ .events }}</td>{{ end }}
+              {{ if $chart.comparison }}<td>{{ printf $format (float .other) }}{{ $unit }}</td>{{ end }}<td>{{ printf $format (float .estimate) }}{{ $unit }}</td>
+              {{ if $chart.interval }}<td>{{ printf $format (float .low) }}–{{ printf $format (float .high) }}{{ $unit }}</td>{{ end }}
+            </tr>{{ end }}</tbody></table>
+          </div>
+        </details>
+      {{ else if $compact }}
+        <div class="mix mixtop"><span>{{ .title }}</span><div class="meter"></div><span>{{ $chart.comparison }}</span><strong>{{ $chart.series }}</strong></div>
+        {{ range .rows }}
+          <div class="mix"><span>{{ .title }}</span><div class="meter" aria-hidden="true"><i style="width:{{ div (mul .other 100.0) $max }}%"></i><i style="width:{{ div (mul .estimate 100.0) $max }}%"></i></div><span>{{ printf $format (float .other) }}{{ $unit }}</span><strong>{{ printf $format (float .estimate) }}{{ $unit }}</strong></div>
+        {{ end }}
+      {{ else }}
+        {{ range .rows }}
+          {{ $left := add 50 (div (mul .low 50.0) $max) }}
+          {{ $width := div (mul (sub .high .low) 50.0) $max }}
+          <div class="estimate" role="img" aria-label="{{ .title }} {{ printf $format (float .estimate) }} {{ $unit }}, {{ $chart.interval }} {{ printf $format (float .low) }} to {{ printf $format (float .high) }}">
+            <div class="zero"></div>
+            <div class="whisker" style="left:{{ $left }}%;width:{{ $width }}%"><span>{{ printf $format (float .low) }}</span><span>{{ if gt .high 0 }}+{{ end }}{{ printf $format (float .high) }}</span></div>
+            <div class="point" style="left:{{ add 50 (div (mul .estimate 50.0) $max) }}%"><b>{{ if gt .estimate 0 }}+{{ end }}{{ printf $format (float .estimate) }} {{ $unit }}</b></div>
+            <small>0</small>
+          </div>
+        {{ end }}
+      {{ end }}
+      {{ if not $bars }}{{ with .takeaway }}<div class="chart-caption">{{ $.page.RenderString . }}</div>{{ end }}{{ end }}
+    </div>
+  {{ end }}
+  {{ with $chart.caption }}<figcaption>{{ $.page.RenderString . }}</figcaption>{{ end }}
+</figure>

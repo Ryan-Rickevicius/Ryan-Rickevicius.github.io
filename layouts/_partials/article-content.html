@@ -1,5 +1,16 @@
 {{ .Content }}
 {{ range .Params.case_sections }}{{ if and .title .body }}<section><h2>{{ .title }}</h2>{{ .body | markdownify }}</section>{{ end }}{{ end }}
-{{ with .Params.sources }}<section><h2 id="report-sources">Sources</h2><ul>{{ range . }}{{ if and .title .url }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>{{ with .note }} — {{ . }}{{ end }}</li>{{ end }}{{ end }}</ul></section>{{ end }}
+{{ with .Params.sources }}
+  {{ if eq $.Section "simulations" }}
+    <section id="report-sources"><h3>Sources and attribution</h3>
+      <ol class="refs">
+        {{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} ↗</a>{{ with .note }}<br>{{ . }}{{ end }}</li>{{ end }}
+        {{ with $.Params.brief.companion }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ hugo.Data.profile.name }} · {{ .Title }}</a><br>The original study supplied the research question. All figures on this page use fictional records.</li>{{ end }}{{ end }}
+      </ol>
+    </section>
+  {{ else }}
+    <section><h2 id="report-sources">Sources</h2><ul>{{ range . }}{{ if and .title .url }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>{{ with .note }} — {{ . }}{{ end }}</li>{{ end }}{{ end }}</ul></section>
+  {{ end }}
+{{ end }}
 {{ partial "article-embeds.html" . }}
 {{ partial "article-downloads.html" . }}

@@ -33,6 +33,203 @@ components:
   report_text:
     type: rich-text
     options: {format: markdown, media: images, switcher: true}
+  report_brief:
+    label: Report cover and executive brief
+    type: object
+    description: The main question, executive summary, practical takeaway and evidence note come from Project details above.
+    fields:
+    - {name: companion, label: Paired report or simulation path, type: string, description: "Keep the existing path for a linked study. Omit for standalone reports."}
+    - {name: introduction, label: Note below the byline, type: text}
+    - {name: dataset, label: Dataset for download, type: file, options: {media: documents}}
+    - {name: headline, label: Decision headline, type: string, description: "What should the reader do or remember?"}
+    - name: metrics
+      label: Key numbers
+      type: object
+      description: Only show figures you can support. Include units and a comparison or denominator.
+      list:
+        max: 3
+        collapsible: {collapsed: true, summary: "{title} · {value}"}
+      fields:
+      - {name: title, label: Metric, type: string, required: true}
+      - {name: value, label: Value with units, type: string, required: true}
+      - {name: unit, label: Optional smaller unit, type: string}
+      - {name: context, label: Baseline or interpretation, type: text}
+    - {name: note, label: Note below the numbers, type: text}
+    - {name: visual_title, label: Illustration heading, type: string}
+    - {name: viewpoint, label: Diagram viewpoint or common label, type: string}
+    - {name: initial, label: Cover image shown first, type: number, description: "Enter its position in the list, beginning at 1.", options: {min: 1}}
+    - name: visuals
+      label: Cover comparison
+      description: Add one or more images. Readers can switch between them. The first opens by default. Leave empty to use the regular cover.
+      type: object
+      list:
+        collapsible: {collapsed: true, summary: "{title}"}
+      fields:
+      - {name: title, label: Button label, type: string, required: true}
+      - {name: image, label: Illustration, type: image, required: true, options: {media: images}}
+      - {name: alt, label: Description for screen readers, type: string, required: true}
+      - {name: caption, label: Caption, type: text}
+  report_chapters:
+    label: Report sections
+    description: Drag sections to reorder. Each heading becomes a numbered item in the contents. Add optional blocks under the opening text. [Writing guide](https://github.com/Ryan-Rickevicius/Ryan-Rickevicius.github.io/blob/main/docs/PROJECT-REPORTS.md)
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: "{index}. {title}"}
+    fields:
+    - {name: title, label: Section heading, type: string, required: true}
+    - {name: label, label: Short contents label, type: string, description: "Optional. For example, Study design, Results or Staff guide."}
+    - {name: jump, label: Shortcut below the brief, type: string, description: "Optional. Enter link text to highlight this section."}
+    - name: anchor
+      label: Permanent link ending
+      type: string
+      description: Optional. Keep existing values unchanged to preserve shared links.
+      pattern: {regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Use lowercase letters, numbers and hyphens."}
+    - name: intro
+      label: Opening text
+      component: report_text
+    - name: blocks
+      label: Additional content
+      type: block
+      blockKey: kind
+      list:
+        collapsible: {collapsed: true, summary: "{title}"}
+      blocks:
+      - name: text
+        label: Rich text
+        fields:
+        - {name: title, label: Subheading, type: string}
+        - {name: text, label: Paragraphs and lists, component: report_text, required: true}
+      - name: note
+        label: Key point or caution
+        fields:
+        - {name: title, label: Heading, type: string, required: true}
+        - {name: text, label: Explanation, component: report_text, required: true}
+        - {name: badge, label: Recommendation label, type: string, description: "Supply a label to turn this into a navy recommendation panel."}
+        - {name: caution, label: Highlight as a limitation, type: boolean, default: false}
+      - name: formula
+        label: Formula or definition
+        fields:
+        - {name: title, label: Name, type: string, required: true}
+        - {name: expression, label: Formula in plain text, type: string, required: true}
+        - {name: text, label: Variables and units, component: report_text}
+        - {name: anchor, label: Permanent link ending, type: string}
+        - {name: image, label: Example diagram, type: image, options: {media: images}}
+        - {name: alt, label: Diagram description for screen readers, type: string}
+      - name: figure
+        label: Image or chart
+        fields:
+        - {name: title, label: Figure title, type: string, required: true}
+        - {name: image, label: Image, type: image, required: true, options: {media: images}}
+        - {name: alt, label: Description for screen readers, type: string, required: true}
+        - {name: caption, label: Caption and source, type: text}
+      - name: table
+        label: Spreadsheet table
+        fields:
+        - {name: title, label: Table title, type: string, required: true}
+        - {name: prose, label: Wrap long text in a decision table, type: boolean}
+        - name: cells
+          label: Table including headings
+          type: text
+          required: true
+          description: Copy a rectangular range directly from Excel or Sheets. Put headings on the first line. For manual entry use a vertical bar between cells on each line.
+        - {name: caption, label: Notes and source, type: text}
+      - name: chart
+        label: Comparison chart
+        fields:
+        - {name: title, label: Chart title, type: string, required: true}
+        - {name: style, label: Chart style, type: select, options: {values: [Points, Grouped bars, Compact pairs, Interval]}, description: "Bars use nonnegative values. Compact pairs need two series. Interval uses a single estimate with both bounds."}
+        - {name: tenths, label: Show one decimal place on bars and intervals, type: boolean}
+        - {name: ceiling, label: Axis limit for bars or interval, type: number, options: {min: 0, step: any}}
+        - {name: filter_label, label: Label before filters, type: string}
+        - {name: row_label, label: Group column heading, type: string}
+        - {name: count_label, label: Optional denominator heading for bar chart table, type: string}
+        - {name: event_label, label: Optional event heading for bar chart table, type: string}
+        - {name: unit, label: Unit, type: string, description: "For example %, pp or mph. Enter numbers alone in the rows."}
+        - {name: series, label: Estimate label, type: string, required: true, default: Estimate}
+        - {name: comparison, label: Optional comparison label, type: string, description: "For example, Unadjusted. Supply a comparison number in each row if used."}
+        - {name: interval, label: Optional interval label, type: string, description: "For example, 95% CI. Supply both bounds in each row if used."}
+        - name: views
+          label: Views
+          description: Use one view for a single chart or add more for filter buttons. All views use the same scale.
+          type: object
+          required: true
+          list:
+            min: 1
+            collapsible: {collapsed: true, summary: "{title}"}
+          fields:
+          - {name: title, label: View name, type: string, required: true, default: Overall}
+          - {name: headline, label: Headline above bars, type: string}
+          - {name: sample, label: Sample size label, type: string}
+          - name: rows
+            label: Values
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible: {collapsed: true, summary: "{title} · {estimate}"}
+            fields:
+            - {name: title, label: Group, type: string, required: true}
+            - {name: detail, label: Group definition, type: string}
+            - {name: count, label: Denominator for table, type: string}
+            - {name: events, label: Events for table, type: string}
+            - {name: estimate, label: Estimate, type: number, options: {step: any}, required: true}
+            - {name: other, label: Comparison, type: number, options: {step: any}}
+            - {name: low, label: Lower bound, type: number, options: {step: any}}
+            - {name: high, label: Upper bound, type: number, options: {step: any}}
+          - {name: takeaway, label: Interpretation of this view, type: text}
+        - {name: caption, label: Definition and source, type: text}
+      - name: flow
+        label: Sample flow or split
+        fields:
+        - {name: title, label: Optional heading, type: string}
+        - {name: split, label: First group percentage, type: number, description: "Enter a whole number for a two-group split. Otherwise leave blank for a flow.", options: {min: 1, max: 99}}
+        - name: items
+          label: Groups
+          type: object
+          required: true
+          list: {min: 1, max: 3, collapsible: {collapsed: true, summary: "{title}"}}
+          fields:
+          - {name: title, label: Group, type: string, required: true}
+          - {name: value, label: Value, type: string, required: true}
+          - {name: context, label: Explanation, type: text}
+      - name: download
+        label: Dataset download
+        fields:
+        - {name: title, label: Title, type: string, required: true, description: "Upload a dataset in Report cover and executive brief first."}
+        - {name: caption, label: File details, type: string}
+      - name: steps
+        label: Numbered plan
+        fields:
+        - {name: title, label: Heading, type: string}
+        - name: items
+          label: Steps
+          type: object
+          required: true
+          list:
+            min: 1
+            collapsible: {collapsed: true, summary: "{title}"}
+          fields:
+          - {name: title, label: Action, type: string, required: true}
+          - {name: text, label: Who does what and how to evaluate it, component: report_text}
+      - name: detail
+        label: Expandable technical note
+        fields:
+        - {name: title, label: Question or heading, type: string, required: true}
+        - {name: text, label: Answer or method, component: report_text, required: true}
+        - {name: expanded, label: Open initially, type: boolean}
+        - {name: anchor, label: Permanent link ending, type: string}
+        - {name: equation, label: Equation, type: string}
+        - {name: after, label: Explanation below equation, component: report_text}
+        - {name: table_title, label: Table heading, type: string}
+        - {name: cells, label: Optional spreadsheet table, type: text}
+        - {name: note, label: Note after table, type: text}
+        - name: terms
+          label: Data dictionary
+          type: object
+          list: {collapsible: {collapsed: true, summary: "{term}"}}
+          fields:
+          - {name: term, label: Field name, type: string, required: true}
+          - {name: definition, label: Meaning, type: text, required: true}
   article_details:
     type: object
     label: Article details
@@ -480,147 +677,8 @@ content:
   - name: date
     type: string
     hidden: true
-  - name: brief
-    label: Report cover and executive brief
-    type: object
-    description: The main question, executive summary, practical takeaway and evidence note come from Project details above.
-    fields:
-    - {name: headline, label: Decision headline, type: string, description: "What should the reader do or remember?"}
-    - name: metrics
-      label: Key numbers
-      type: object
-      description: Only show figures you can support. Include units and a comparison or denominator.
-      list:
-        max: 3
-        collapsible: {collapsed: true, summary: "{title} · {value}"}
-      fields:
-      - {name: title, label: Metric, type: string, required: true}
-      - {name: value, label: Value with units, type: string, required: true}
-      - {name: context, label: Baseline or interpretation, type: text}
-    - {name: note, label: Note below the numbers, type: text}
-    - {name: visual_title, label: Illustration heading, type: string}
-    - name: visuals
-      label: Cover comparison
-      description: Add one or more images. Readers can switch between them. The first opens by default. Leave empty to use the regular cover.
-      type: object
-      list:
-        collapsible: {collapsed: true, summary: "{title}"}
-      fields:
-      - {name: title, label: Button label, type: string, required: true}
-      - {name: image, label: Illustration, type: image, required: true, options: {media: images}}
-      - {name: alt, label: Description for screen readers, type: string, required: true}
-      - {name: caption, label: Caption, type: text}
-  - name: chapters
-    label: Report sections
-    description: Drag sections to reorder. Each heading becomes a numbered item in the contents. Add optional blocks under the opening text. [Writing guide](https://github.com/Ryan-Rickevicius/Ryan-Rickevicius.github.io/blob/main/docs/PROJECT-REPORTS.md)
-    type: object
-    list:
-      collapsible: {collapsed: true, summary: "{index}. {title}"}
-    fields:
-    - {name: title, label: Section heading, type: string, required: true}
-    - {name: label, label: Short contents label, type: string, description: "Optional. For example, Study design, Results or Staff guide."}
-    - {name: jump, label: Shortcut below the brief, type: string, description: "Optional. Enter link text to highlight this section."}
-    - name: anchor
-      label: Permanent link ending
-      type: string
-      description: Optional. Keep existing values unchanged to preserve shared links.
-      pattern: {regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Use lowercase letters, numbers and hyphens."}
-    - name: intro
-      label: Opening text
-      component: report_text
-    - name: blocks
-      label: Additional content
-      type: block
-      blockKey: kind
-      list:
-        collapsible: {collapsed: true, summary: "{title}"}
-      blocks:
-      - name: text
-        label: Rich text
-        fields:
-        - {name: title, label: Subheading, type: string}
-        - {name: text, label: Paragraphs and lists, component: report_text, required: true}
-      - name: note
-        label: Key point or caution
-        fields:
-        - {name: title, label: Heading, type: string, required: true}
-        - {name: text, label: Explanation, component: report_text, required: true}
-        - {name: caution, label: Highlight as a limitation, type: boolean, default: false}
-      - name: formula
-        label: Formula or definition
-        fields:
-        - {name: title, label: Name, type: string, required: true}
-        - {name: expression, label: Formula in plain text, type: string, required: true}
-        - {name: text, label: Variables and units, component: report_text}
-      - name: figure
-        label: Image or chart
-        fields:
-        - {name: title, label: Figure title, type: string, required: true}
-        - {name: image, label: Image, type: image, required: true, options: {media: images}}
-        - {name: alt, label: Description for screen readers, type: string, required: true}
-        - {name: caption, label: Caption and source, type: text}
-      - name: table
-        label: Spreadsheet table
-        fields:
-        - {name: title, label: Table title, type: string, required: true}
-        - name: cells
-          label: Table including headings
-          type: text
-          required: true
-          description: Copy a rectangular range directly from Excel or Sheets. Put headings on the first line. For manual entry use a vertical bar between cells on each line.
-        - {name: caption, label: Notes and source, type: text}
-      - name: chart
-        label: Comparison chart
-        fields:
-        - {name: title, label: Chart title, type: string, required: true}
-        - {name: unit, label: Unit, type: string, description: "For example %, pp or mph. Enter numbers alone in the rows."}
-        - {name: series, label: Estimate label, type: string, required: true, default: Estimate}
-        - {name: comparison, label: Optional comparison label, type: string, description: "For example, Unadjusted. Supply a comparison number in each row if used."}
-        - {name: interval, label: Optional interval label, type: string, description: "For example, 95% CI. Supply both bounds in each row if used."}
-        - name: views
-          label: Views
-          description: Use one view for a single chart or add more for filter buttons. All views use the same scale.
-          type: object
-          required: true
-          list:
-            min: 1
-            collapsible: {collapsed: true, summary: "{title}"}
-          fields:
-          - {name: title, label: View name, type: string, required: true, default: Overall}
-          - name: rows
-            label: Values
-            type: object
-            required: true
-            list:
-              min: 1
-              collapsible: {collapsed: true, summary: "{title} · {estimate}"}
-            fields:
-            - {name: title, label: Group, type: string, required: true}
-            - {name: estimate, label: Estimate, type: number, options: {step: any}, required: true}
-            - {name: other, label: Comparison, type: number, options: {step: any}}
-            - {name: low, label: Lower bound, type: number, options: {step: any}}
-            - {name: high, label: Upper bound, type: number, options: {step: any}}
-          - {name: takeaway, label: Interpretation of this view, type: text}
-        - {name: caption, label: Definition and source, type: text}
-      - name: steps
-        label: Numbered plan
-        fields:
-        - {name: title, label: Heading, type: string}
-        - name: items
-          label: Steps
-          type: object
-          required: true
-          list:
-            min: 1
-            collapsible: {collapsed: true, summary: "{title}"}
-          fields:
-          - {name: title, label: Action, type: string, required: true}
-          - {name: text, label: Who does what and how to evaluate it, component: report_text}
-      - name: detail
-        label: Expandable technical note
-        fields:
-        - {name: title, label: Question or heading, type: string, required: true}
-        - {name: text, label: Answer or method, component: report_text, required: true}
+  - {name: brief, component: report_brief}
+  - {name: chapters, component: report_chapters}
   - name: body
     label: Additional article text
     description: Optional. Use for a short article or extra text after the report sections.
@@ -629,6 +687,29 @@ content:
       format: markdown
       media: images
       rename: safe
+- name: tunnel_simulation
+  label: Pitch study simulation
+  type: file
+  path: content/simulations/pitch-tunneling.md
+  format: yaml-frontmatter
+  fields:
+  - {name: title, type: string, label: Simulation title, required: true}
+  - {name: description, type: text, label: Description}
+  - {name: draft, type: boolean, label: Keep as draft}
+  - name: build
+    type: object
+    hidden: true
+    fields:
+    - {name: list, type: string, default: never}
+  - name: sitemap
+    type: object
+    hidden: true
+    fields:
+    - {name: disable, type: boolean, default: true}
+  - {name: params, component: article_details, label: Simulation details}
+  - {name: brief, component: report_brief}
+  - {name: chapters, component: report_chapters}
+  - {name: body, label: Additional article text, component: report_text}
 - name: about
   label: About page
   type: file

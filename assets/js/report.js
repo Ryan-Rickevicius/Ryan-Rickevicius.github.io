@@ -14,11 +14,13 @@
       views.forEach((view, i) => { view.hidden = i !== index; });
     };
     buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
-    show(0);
+    const initial = Number(group.dataset.default || 1) - 1;
+    show(views[initial] ? initial : 0);
     controls.hidden = false;
+    group.setAttribute('aria-live','polite');
   }
 
-  const printButton = report.querySelector('[data-print]');
+  const printButton = document.querySelector('[data-print]');
   printButton.hidden = false;
   printButton.addEventListener('click', () => window.print());
   let closed = [];
@@ -30,8 +32,8 @@
     for (const detail of closed) detail.open = false;
   });
 
-  const bar = report.querySelector('.report-progress');
-  const links = [...report.querySelectorAll('.report-rail a')];
+  const bar = document.querySelector('.report-progress');
+  const links = [...report.querySelectorAll('.report-rail nav > a[href^="#"]')];
   const targets = links.map(link => document.getElementById(link.hash.slice(1)));
   let pending = false;
   const refresh = () => {
@@ -55,5 +57,11 @@
   window.addEventListener('scroll', queue, {passive: true});
   window.addEventListener('resize', queue);
   if ('ResizeObserver' in window) new ResizeObserver(queue).observe(report);
+  const expandAnchor = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.matches('details.report-detail')) target.open = true;
+  };
+  window.addEventListener('hashchange', expandAnchor);
+  expandAnchor();
   refresh();
 })();

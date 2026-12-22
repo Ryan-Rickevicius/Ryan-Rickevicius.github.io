@@ -76,6 +76,10 @@ def validate_report(path: Path, data: dict) -> str:
     if len(metrics) > 3 or any(not x.get("title") or x.get("value") in ("", None) for x in metrics):
         error(path, "Use up to three key numbers with labels and values.")
 
+    dataset = brief.get("dataset")
+    if dataset and (not isinstance(dataset, str) or not resource_exists(dataset, path)):
+        error(path, "The report dataset must be an available file.")
+
     for i, section in enumerate(entries(data, "chapters", "Report sections"), 1):
         anchor = section.get("anchor") or f"section-{i}"
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(anchor)) or str(anchor) in anchors:
@@ -86,12 +90,26 @@ def validate_report(path: Path, data: dict) -> str:
             label = f"Report section {i}, block {j}"
             kind = block.get("kind")
             rich_text.append(block.get("text"))
-            if kind == "figure":
+            rich_text.append(block.get("after"))
+            block_id = block.get("anchor")
+            if block_id:
+                if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(block_id)) or str(block_id) in anchors:
+                    error(path, f"{label} needs a unique, lowercase link ending.")
+                anchors.add(str(block_id))
+            if kind == "figure" or (kind == "formula" and block.get("image")):
                 check_image(block, label)
             elif kind == "steps":
                 for step in entries(block, "items", label, True):
                     rich_text.append(step.get("text"))
-            elif kind == "table":
+            elif kind == "download":
+                if not dataset:
+                    error(path, f"{label} needs a dataset under Report cover and executive brief.")
+            elif kind == "flow":
+                items = entries(block, "items", label, True)
+                split = block.get("split")
+                if split is not None and (type(split) is not int or not 1 <= split <= 99 or len(items) != 2):
+                    error(path, f"{label} needs two entries and a whole split percentage between 1 and 99.")
+            elif kind == "table" or (kind == "detail" and block.get("cells")):
                 lines = [s for s in str(block.get("cells") or "").splitlines() if s.strip()]
                 sep = "\t" if lines and "\t" in lines[0] else "|"
                 columns = lines[0].split(sep) if lines else []
@@ -99,6 +117,11 @@ def validate_report(path: Path, data: dict) -> str:
                         or any(len(s.split(sep)) != len(columns) for s in lines[1:])):
                     error(path, f"{label} needs column headings and equally sized data rows.")
             elif kind == "chart":
+                style = block.get("style") or "Points"
+                if style == "Compact pairs" and (not block.get("comparison") or block.get("interval")):
+                    error(path, f"{label} needs two series without intervals for compact pairs.")
+                if style == "Interval" and (not block.get("interval") or block.get("comparison")):
+                    error(path, f"{label} needs an interval and a single series.")
                 numbers = ["estimate"]
                 if block.get("comparison"):
                     numbers.append("other")
@@ -112,6 +135,8 @@ def validate_report(path: Path, data: dict) -> str:
                                 error(path, f"{row_name} has {key} without a corresponding series or interval label.")
                         if any(type(row.get(k)) not in (int, float) or not math.isfinite(row[k]) for k in numbers):
                             error(path, f"{row_name} requires numeric values for {', '.join(numbers)}.")
+                        elif style in ("Grouped bars", "Compact pairs") and any(row[k] < 0 for k in numbers):
+                            error(path, f"{row_name} needs nonnegative values. Choose Points for a signed scale.")
                         elif block.get("interval") and not row["low"] <= row["estimate"] <= row["high"]:
                             error(path, f"{row_name} needs bounds surrounding the estimate.")
             elif kind not in ("text", "note", "formula", "detail"):
@@ -297,6 +322,10 @@ def main() -> int:
             error(path, "params must be a mapping.")
             continue
         validate_project_metadata(path, params)
+        if path.is_relative_to(ROOT / "content/simulations") and path.name != "_index.md":
+            if (data.get("build") or {}).get("list") != "never" or (data.get("sitemap") or {}).get("disable") is not True:
+                error(path, "Simulations must stay out of the portfolio collections and sitemap.")
+            bodies[item["path"]] += "\n" + validate_report(path, data)
         if path.is_relative_to(ROOT / "content" / "projects") and path.name != "_index.md":
             validate_project(path, data)
             bodies[item["path"]] += "\n" + validate_report(path, data)

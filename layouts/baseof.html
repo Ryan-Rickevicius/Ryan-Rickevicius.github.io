@@ -1,23 +1,26 @@
+{{- $report := and .IsPage (in (slice "projects" "simulations") .Section) (or .Params.chapters .Params.brief) -}}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ hugo.Data.profile.name }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ if eq .Section "simulations" }} · Simulation{{ end }} | {{ hugo.Data.profile.name }}{{ end }}</title>
   <meta name="description" content="{{ .Description | default .Summary | default site.Params.description | plainify }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "icons/favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="preload" href="{{ "fonts/inter-700.woff" | relURL }}" as="font" type="font/woff" crossorigin>
-  {{ $css := resources.Get "css/styles.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-  {{ if and .IsPage (eq .Section "projects") (or .Params.chapters .Params.brief) }}
+  {{ if $report }}
     {{ $reportCSS := resources.Get "css/report.css" | minify | fingerprint }}
     {{ $reportJS := resources.Get "js/report.js" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $reportCSS.RelPermalink }}" integrity="{{ $reportCSS.Data.Integrity }}">
     <script src="{{ $reportJS.RelPermalink }}" integrity="{{ $reportJS.Data.Integrity }}" defer></script>
+  {{ else }}
+    {{ $css := resources.Get "css/styles.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+    {{ $nav := resources.Get "js/navigation.js" | minify | fingerprint }}<script src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}" defer></script>
   {{ end }}
   <meta name="theme-color" content="#f8faff">
-  <meta property="og:title" content="{{ .Title | default site.Title }}">
+  <meta property="og:title" content="{{ .Title | default site.Title }}{{ if eq .Section "simulations" }} · Simulation{{ end }}">
   <meta property="og:description" content="{{ .Description | default site.Params.description }}">
   <meta property="og:type" content="{{ if eq .Section "blog" }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
@@ -26,19 +29,18 @@
   {{ with .Params.cover }}{{ $media := partial "resolve-media.html" (dict "page" $ "path" .) }}{{ if $media.valid }}{{ $socialImage = $media.url | absURL }}{{ $socialAlt = $.Params.cover_alt }}{{ end }}{{ end }}
   <meta property="og:image" content="{{ $socialImage }}">
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
-  {{ if or .Draft (gt .PublishDate now) }}<meta name="robots" content="noindex,nofollow">{{ end }}
+  {{ if or .Draft (gt .PublishDate now) (eq .Section "simulations") }}<meta name="robots" content="noindex,nofollow">{{ end }}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ .Title | default site.Title }}">
+  <meta name="twitter:title" content="{{ .Title | default site.Title }}{{ if eq .Section "simulations" }} · Simulation{{ end }}">
   <meta name="twitter:description" content="{{ .Description | default site.Params.description }}">
   <meta name="twitter:image" content="{{ $socialImage }}">
   <meta property="og:image:alt" content="{{ $socialAlt }}">
   <meta name="twitter:image:alt" content="{{ $socialAlt }}">
   {{ partial "structured-data.html" . }}
-  {{ $nav := resources.Get "js/navigation.js" | minify | fingerprint }}<script src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  {{ partial "header.html" . }}
+  {{ if $report }}{{ partial "report/header.html" . }}{{ else }}{{ partial "header.html" . }}{{ end }}
   <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
   {{ partial "footer.html" . }}
 </body>

@@ -53,6 +53,11 @@ for path,page in pages.items():
         if not target.is_file(): errors.append(f'{path.relative_to(root)}: missing {link}')
         elif parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(root)}: missing fragment {link}')
+for simulation in root.glob('simulations/*/index.html'):
+    address = '/' + str(simulation.parent.relative_to(root)) + '/'
+    for listing in [root/'index.html', root/'projects/index.html', root/'blog/index.html', *root.rglob('*.xml')]:
+        if listing.is_file() and address in listing.read_text():
+            errors.append(f'{listing.relative_to(root)}: simulation appeared in a listing or feed')
 for required in ['index.html','projects/index.html','blog/index.html','experience/index.html','about/index.html','resume/index.html','contact/index.html','resume/ryan-rickevicius-resume.pdf','sitemap.xml','robots.txt']:
     if not (root/required).is_file(): errors.append(f'Missing required output: {required}')
 for forbidden in ['blog/start-a-new-analysis/index.html','docs','archetypes','data','tests']:

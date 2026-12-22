@@ -115,11 +115,11 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.goto(base+'/projects/pitch-tunneling/');
     assert.ok(await page.locator('.article-footer a[href$="#baseball"]').isVisible());
     for(const id of ['question','data-and-method','result','implication','my-role']) {
-      assert.equal(await page.locator('.article-body h2#'+id).count(),1);
+      assert.equal(await page.locator('.article-body #'+id).count(),1);
     }
     assert.equal(await page.locator('.executive-summary .case-limits').count(),1);
     assert.equal(await page.locator('.project-facts dt').first().innerText(),'My role');
-    assert.ok((await page.locator('#result + p').innerText()).includes('25.3%'));
+    assert.ok((await page.locator('#result + .lead').innerText()).includes('25.3%'));
     fs.mkdirSync('test-artifacts',{recursive:true});
     const cover = page.locator('.report-visual');
     assert.equal(await cover.locator('[data-view]:visible').count(),1);
@@ -127,11 +127,36 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.match(await cover.locator('img:visible').getAttribute('src'),/plate-close/);
     await page.locator('.report-jump a[href="#result"]').click();
     assert.equal(new URL(page.url()).hash,'#result');
-    await page.locator('.report-detail summary').first().click();
-    assert.ok(await page.locator('.report-detail p').first().isVisible());
-    await page.locator('.report-detail summary').first().click();
+    const folds = page.locator('.report-detail');
+    const openState = () => folds.evaluateAll(items=>items.map(item=>item.open));
+    const initialState = await openState();
+    const firstFold = folds.first();
+    await firstFold.locator('summary').click();
+    assert.equal(await firstFold.locator('p').first().isVisible(),!initialState[0]);
+    await firstFold.locator('summary').click();
+    assert.deepEqual(await openState(),initialState);
     await page.pdf({path:'test-artifacts/print-check.pdf',format:'Letter',margin:{top:'15mm',bottom:'15mm',left:'15mm',right:'15mm'}});
-    assert.equal(await page.locator('.report-detail[open]').count(),0);
+    assert.deepEqual(await openState(),initialState);
+    const demoPath = '/simulations/pitch-tunneling/';
+    await page.locator('.switch a[href="'+demoPath+'"]').click();
+    await page.waitForURL(base + demoPath);
+    assert.equal(await page.locator('.demo').innerText(),'Simulated data');
+    assert.ok(await page.locator('meta[name=robots]').getAttribute('content').then(x=>x.includes('noindex')));
+    await page.pdf({path:'test-artifacts/simulation-print.pdf',format:'Letter',preferCSSPageSize:true});
+    const bars = page.locator('.report-chart').first();
+    for (const name of ['Fastball','Slider','Changeup','All']) {
+      await bars.getByRole('button',{name,exact:true}).click();
+      assert.equal(await bars.locator('[data-view]:visible').count(),1);
+      assert.equal(await bars.locator('[data-view]:visible .plot').count(),3);
+      assert.ok(await bars.locator('[data-view]:visible .ticks span').evaluateAll(ticks=>
+        ticks.length===5 && ticks.every(t=>t.clientHeight<2*parseFloat(getComputedStyle(t).lineHeight))));
+    }
+    await bars.locator('[data-view]:visible summary').click();
+    assert.equal(await bars.locator('tbody tr:visible').count(),3);
+    const csv = await page.request.get(base + await page.locator('.file a').getAttribute('href'));
+    assert.equal((await csv.text()).trim().split('\n').length,12001);
+    await page.locator('.switch a[href="/projects/pitch-tunneling/"]').click();
+    await page.waitForURL(base+'/projects/pitch-tunneling/');
     await page.goto(base+'/projects/?q=Plate+Distance+Differential');
     assert.ok(await page.locator('[data-item]:visible a[href$="/pitch-tunneling/"]').count()>0);
     await require('../tests/report_checks.cjs')(page,base);
@@ -139,7 +164,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.locator('.hero-art').evaluate(img => img.naturalWidth > 0), 'responsive hero loads');
     assert.ok(await page.evaluate(() => [...document.fonts].some(face => face.family==='Inter' && face.status==='loaded')), 'local typeface loads');
-    const paths=['/','/projects/','/projects/pitch-tunneling/','/about/','/experience/','/resume/','/contact/'];
+    const paths=['/','/projects/','/projects/pitch-tunneling/',demoPath,'/about/','/experience/','/resume/','/contact/'];
     const results=[];
     for (const width of [320,390,768,1024,1440,1920]) {
       await page.setViewportSize({width,height:1000});
@@ -147,6 +172,11 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         await page.goto(base+path);
         await page.evaluate(() => document.fonts.ready);
         const sizes=await page.evaluate(() => ({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+        if (path===demoPath) {
+          const tick = page.locator('.comparison:visible .ticks span').last();
+          assert.equal(await tick.innerText(),'40%');
+          assert.ok(await tick.evaluate(t=>t.clientHeight<2*parseFloat(getComputedStyle(t).lineHeight)), 'axis end label stays on one line');
+        }
         assert.ok(sizes.scroll <= sizes.client+1, `${path} overflows at ${width}: ${JSON.stringify(sizes)}`);
       }
       if (width === 390 || width === 1440) {
