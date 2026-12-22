@@ -27,7 +27,7 @@ brief:
   headline: Use separation to select film. Keep pitch calls unchanged.
   metrics:
   - title: Swings analyzed
-    value: 6,130
+    value: '6,130'
     context: 12,000 pairs · 48 pitchers
   - title: Observed gap
     value: '+12.3'
@@ -82,13 +82,13 @@ chapters:
     title: Follow the sample
     items:
     - title: simulated pairs
-      value: 12,000
+      value: '12,000'
       context: 48 pitchers × 250 pairs
     - title: second-pitch swings
-      value: 6,130
+      value: '6,130'
       context: 5,870 takes excluded
     - title: swings and misses
-      value: 1,402
+      value: '1,402'
       context: 4,728 swings with contact
   - kind: text
     text: Each row represents one pitch pair. Pairs from the same pitcher share a simulated tendency to draw
@@ -123,7 +123,7 @@ chapters:
       rows:
       - title: Close
         detail: Below 6 in
-        count: 1,072
+        count: '1,072'
         events: '168'
         other: 15.7
         estimate: 22.4
@@ -131,7 +131,7 @@ chapters:
         high: 25.7
       - title: Middle
         detail: 6 to <12 in
-        count: 2,736
+        count: '2,736'
         events: '585'
         other: 21.4
         estimate: 23.3
@@ -139,7 +139,7 @@ chapters:
         high: 25.6
       - title: Wide
         detail: 12 in or more
-        count: 2,322
+        count: '2,322'
         events: '649'
         other: 28.0
         estimate: 22.6
@@ -161,7 +161,7 @@ chapters:
         high: 19.2
       - title: Middle
         detail: 6 to <12 in
-        count: 1,274
+        count: '1,274'
         events: '212'
         other: 16.6
         estimate: 17.4
@@ -199,7 +199,7 @@ chapters:
         high: 32.5
       - title: Wide
         detail: 12 in or more
-        count: 1,143
+        count: '1,143'
         events: '364'
         other: 31.8
         estimate: 28.3
