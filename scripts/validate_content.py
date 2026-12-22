@@ -243,6 +243,9 @@ def main() -> int:
             slugs[slug] = path
         elif "publishDate" in data:
             validate_time(path, "publishDate", data["publishDate"])
+        thumbnail = params.get("thumbnail")
+        if thumbnail and (not isinstance(thumbnail, str) or not resource_exists(thumbnail, path)):
+            error(path, "thumbnail image does not exist or has an unsupported URL.")
         cover = params.get("cover")
         if cover:
             if not isinstance(cover, str) or not resource_exists(cover, path):

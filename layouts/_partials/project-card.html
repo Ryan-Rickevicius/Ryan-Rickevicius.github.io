@@ -1,9 +1,8 @@
-{{ $cover := .Params.cover }}
-{{ if and (not $cover) (eq .Params.project_id "pitch-tunneling") }}{{ $cover = "/images/tunnel.webp" }}{{ end }}
+{{ $cover := .Params.thumbnail | default .Params.cover }}
 <article class="project-card">
   {{ with $cover }}
     {{ $media := partial "resolve-media.html" (dict "page" $ "path" .) }}
-    {{ if $media.valid }}<div class="card-art"><img src="{{ $media.url | safeURL }}" alt="" loading="lazy" decoding="async"></div>{{ end }}
+    {{ if $media.valid }}<div class="card-art{{ if strings.HasSuffix $cover ".svg" }} diagram{{ end }}"><img src="{{ $media.url | safeURL }}" alt="" loading="lazy" decoding="async"></div>{{ end }}
   {{ end }}
   <div class="project-card-copy">
     <div class="card-meta">
@@ -14,7 +13,9 @@
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p>{{ .Params.question | default (.Summary | plainify) | default .Description }}</p>
     {{ with .Params.tools }}<ul class="tool-list" aria-label="Tools and methods">{{ range first 3 . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-    {{ with .Params.verified_outcome }}<p class="verified-outcome">{{ . }}</p>{{ end }}
-    <a class="text-link" href="{{ .RelPermalink }}">Read project overview {{ partial "arrow.html" "right" }}</a>
+    {{ with .Params.verified_outcome | default .Params.executive_summary }}
+      <p class="card-finding">{{ . | truncate 180 }}</p>
+    {{ end }}
+    <a class="text-link" href="{{ .RelPermalink }}">{{ if eq .Params.project_type "Research" }}Read the brief{{ else }}Read project overview{{ end }} {{ partial "arrow.html" "right" }}</a>
   </div>
 </article>

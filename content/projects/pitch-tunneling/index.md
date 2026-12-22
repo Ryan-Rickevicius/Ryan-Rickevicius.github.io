@@ -22,44 +22,49 @@ params:
   project_type: Research
   methods: ["Statistical Modeling", "Statistical Analysis"]
   business_skills: ["Research Communication", "Problem Definition"]
-  executive_summary: "Developed Plate Distance Differential using 2025 MLB Statcast data and a generalized linear mixed model to study whiff probability. Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Presented at the Tri-State Sport Management 2026 Annual Summit Poster Presentation."
-  evidence_note: "Built entirely on public 2025 MLB Statcast data. The headline estimate is reported; the full model output and research poster are not yet published here. The result is an association from an observational model, not a causal claim."
+  executive_summary: "Batters were more likely to swing and miss when consecutive pitches crossed the plate farther apart in the 2025 MLB sample."
+  practical_takeaway: "A pitching coach could flag those sequences for film review and compare them with similar pitches that drew contact."
+  evidence_note: "The model shows an association. It cannot establish that moving the next pitch farther away will cause a whiff."
   category: Research
   tools:
     - MLB Statcast
-    - Statistical modeling
+    - Mixed-effects modeling
   featured: true
-  verified_outcome: "Each 1-inch increase in Plate Distance Differential was associated with a 25.3% increase in whiff probability (p < 0.001)."
   role: Undergraduate Researcher
   organization: Quinnipiac University
   advisor: Dr. Deokkyung Ock
   period: April 2026
-  question: How does plate-position change between pitches relate to whiff probability?
-  approach: "Plate Distance Differential and a generalized linear mixed model."
-  context: "2025 MLB Statcast data. Presented in April 2026."
+  question: How does the distance between consecutive pitches at the plate relate to swings and misses?
+  approach: Generalized linear mixed model
+  context: 2025 MLB Statcast
+  thumbnail: /images/pitch-location.svg
   cover: ""
   downloads: []
   embeds: []
 ---
 
-## Question
+## Why look at pairs of pitches? {#question}
 
-Pitch sequencing involves more than looking at one pitch at a time. For this research, I examined how changes in plate position between pitches relate to the probability of a swing and miss.
+Two fastballs can finish in the same spot. One might follow a changeup at the bottom of the zone, the other a fastball near the same location. I wanted to capture the difference between those sequences.
 
-## Data and method
+## Measuring separation {#data-and-method}
 
-I developed Plate Distance Differential, or PDD, to quantify plate-position change between pitches. The research used 2025 MLB Statcast data and a generalized linear mixed model to examine the relationship with whiff probability.
+I developed **Plate Distance Differential (PDD)** to measure the distance in inches between the points where two consecutive pitches crossed the plate. I used public 2025 MLB Statcast data and a generalized linear mixed model to examine the relationship between PDD and whiff probability.
 
-{{< figure src="/images/pitch-location.svg" alt="Schematic of two pitch paths ending at different spots in the strike zone, with the distance between them labeled plate distance differential." caption="Plate distance differential measures how far apart consecutive pitches cross the plate. Schematic for explanation only, not measured pitch data." >}}
+{{< figure src="/images/pitch-location.svg" alt="Two labeled pitch locations in a strike zone. A dashed segment between them marks Plate Distance Differential." caption="PDD measures separation at the plate. The diagram illustrates the measure using hypothetical locations." >}}
 
-## Result
+PDD describes where pitches finish. It does not measure how long they follow a similar path or when a hitter can tell them apart.
 
-Each 1-inch increase in PDD was associated with a 25.3% increase in whiff probability (p < 0.001). Because the data are observational, the result describes an association between sequencing and swing-and-miss outcomes rather than proving that location change alone causes whiffs.
+## Reported estimate {#result}
 
-## Implication
+The original summary reports a 25.3% increase in whiff probability per additional inch of PDD (p < 0.001).
 
-For a pitching staff, the result suggests that how far a pitch's location moves from the previous pitch is worth tracking when evaluating sequencing. It does not, on its own, say which sequence to throw. Before it guides a game plan, the relationship should be checked within pitch types, counts, and individual pitchers, which this summary does not report.
+The public summary omits the model output and baseline probability. Those details are needed to verify how the reported percentage was calculated and translate it into an absolute change in whiff probability.
 
-## My role
+## Before changing a game plan {#implication}
 
-I developed the PDD metric and applied the statistical model, advised by Dr. Deokkyung Ock at Quinnipiac University. I presented the research at the Tri-State Sport Management 2026 Annual Summit Poster Presentation in Hackensack, New Jersey.
+I’d compare sequences from the same pitcher, in the same count, with the same pitch pairing. Does greater separation still correspond to more whiffs within those groups? The study summary leaves that question open.
+
+## My role and presentation {#my-role}
+
+I developed the metric and fit the model at Quinnipiac University with guidance from Dr. Deokkyung Ock. I presented a poster at the Tri-State Sport Management 2026 Annual Summit in Hackensack, New Jersey, in April 2026.

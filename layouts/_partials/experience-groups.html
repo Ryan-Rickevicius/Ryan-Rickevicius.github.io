@@ -1,0 +1,18 @@
+{{- /* Preserve profile order and keep roles without a sport visible. */ -}}
+{{- $groups := slice -}}
+{{- $roles := hugo.Data.profile.experience -}}
+{{- $sports := slice -}}
+{{- range $roles -}}
+  {{- $sports = $sports | append (.sport | default "Other experience") -}}
+{{- end -}}
+{{- range uniq $sports -}}
+  {{- $sport := . -}}
+  {{- $members := slice -}}
+  {{- range $roles -}}
+    {{- if eq (.sport | default "Other experience") $sport -}}
+      {{- $members = $members | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $groups = $groups | append (dict "sport" $sport "roles" $members) -}}
+{{- end -}}
+{{- return $groups -}}

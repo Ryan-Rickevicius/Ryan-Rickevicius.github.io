@@ -8,7 +8,7 @@ A Hugo portfolio connecting verified sports research and decision-support experi
 
 ## Start here
 
-Sign into Pages CMS with GitHub and open this repository. **Projects**, **Research & Insights**, **Homepage**, **Capabilities**, **Homepage industry focus**, **About**, **Experience introduction**, **Resume introduction**, **Contact**, and **Profile, experience and resume** edit the underlying source files. The existing GitHub App connection requires the owner's authorization only if it has not already been connected.
+Sign into Pages CMS with GitHub and open this repository. **Projects**, **Research & Insights**, **Homepage**, **Capabilities**, **About page industry interests**, **About**, **Experience introduction**, **Resume introduction**, **Contact**, and **Profile, experience and resume** edit the underlying source files. The existing GitHub App connection requires the owner's authorization only if it has not already been connected.
 
 - [Project system and maintenance](docs/PROJECT-SYSTEM.md): metadata, filtering, case studies, profile, resume, and testing.
 - [Media and publication guide](docs/CONTENT-GUIDE.md): uploads, supported embeds, scheduling, and previews.
@@ -43,10 +43,10 @@ For a downloadable draft preview: **Actions → Preview drafts → Run workflow*
 | --- | --- |
 | `content/projects/` | Project bundles and optional public deliverables |
 | `content/blog/` | Research & Insights; established URLs and RSS preserved |
-| `data/profile.yaml` | Contact, education, experience, skills, and current resume |
+| `data/profile.yaml` | Contact, education, experience grouped by sport, skills, and current resume |
 | `data/capabilities.yaml` | Capability framework; *Demonstrated* entries must link to evidence; *Growth area* marks skills not yet shown (enforced by the validator) |
-| `data/industries.yaml` | Homepage industry focus |
-| `data/disciplines.yaml` | Project filter disciplines (legacy homepage grid replaced by capabilities) |
+| `data/industries.yaml` | About page industry interests |
+| `data/disciplines.yaml` | Project filter disciplines |
 | `assets/uploads/` | Media published when referenced by eligible pages |
 | `static/resume/` | Public resume PDF; existing stable URL preserved |
 | `layouts/` | Shared pages, case-study components, metadata, and collections |
@@ -54,5 +54,9 @@ For a downloadable draft preview: **Actions → Preview drafts → Run workflow*
 | `.pages.yml` | Pages CMS content editing |
 | `archetypes/`, `docs/templates/` | Reusable authoring templates, excluded from website output |
 | `scripts/`, `tests/` | Validation and production/browser acceptance checks |
+
+For a team role, set the sport and responsibility type. The homepage uses the one-line description, and Experience uses the highlights. Only include public responsibilities. The About page links demonstrated skills to their supporting roles or studies.
+
+For a study, keep the finding in the executive summary, describe a possible use in the practical takeaway and explain uncertainty in the evidence note. Use the optional thumbnail for a project card illustration. The cover remains separate. A single featured study links directly from the homepage. With several featured projects the button opens the collection. Search works for one entry. Additional filters appear with a second entry or when following an existing filtered link.
 
 No visitor tracker, paid service, new hosting platform, fabricated project, or invented performance result was introduced. Original research figures, code, and shareable reports can be attached when available and cleared for publication.

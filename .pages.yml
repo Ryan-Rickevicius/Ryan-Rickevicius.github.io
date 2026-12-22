@@ -125,6 +125,14 @@ components:
       type: text
       description: Problem, contribution, and supported conclusion. Do not invent
         missing results.
+    - name: thumbnail
+      label: Project card illustration (optional)
+      type: string
+      description: Enter an image path to use on the card instead of the cover.
+    - name: practical_takeaway
+      label: Practical takeaway
+      type: text
+      description: Explain what a reader could do next. Distinguish a proposed check from a completed evaluation.
     - name: evidence_note
       label: Evidence, availability, and limitations
       type: text
@@ -531,7 +539,7 @@ content:
     label: Short positioning line
     type: string
   - name: introduction
-    label: Homepage introduction
+    label: Profile description for search engines
     type: text
   - name: internship
     label: Internship interest
@@ -590,8 +598,12 @@ content:
     fields:
     - name: organization
       type: string
+    - name: sport
+      label: Sport on the Experience page
+      type: string
+      description: Use Basketball or Baseball for the existing groups. Roles without a sport appear under Other experience.
     - name: category
-      label: Group on Experience page
+      label: Type of responsibility
       type: select
       options:
         values:
@@ -611,7 +623,7 @@ content:
       type: text
       list: true
     - name: impact
-      label: Impact (keep to what the resume supports)
+      label: Additional documented outcome (optional)
       type: text
     - name: capabilities
       label: Capabilities applied
@@ -641,7 +653,7 @@ content:
     type: string
     list: true
 - name: industries
-  label: Homepage industry focus
+  label: About page industry interests
   type: file
   path: data/industries.yaml
   format: yaml

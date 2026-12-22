@@ -2,24 +2,18 @@
 title: About Ryan
 aliases:
   - /direction/
-description: Ryan Rickevicius studies Business Analytics and Sport Management at Quinnipiac University and works at the intersection of data, strategy, technology, and business value.
+description: Ryan Rickevicius studies Business Analytics and Sport Management at Quinnipiac University and works in basketball analysis and baseball scouting.
 params:
-  headline: A sports foundation. A business, strategy, and technology future.
+  headline: From game film to scouting reports
 ---
-I’m Ryan Rickevicius, a Business Analytics and Sport Management student at Quinnipiac University. I’m interested in how data can clarify a problem, test an assumption, and help someone decide what to do next.
+I’m Ryan Rickevicius, a Business Analytics and Sport Management student at Quinnipiac University. I’m interested in how coaches evaluate players and how teams prepare for an opponent.
 
-## Where I have applied analytics
+## How I approach a question
 
-I’ve worked in analytics and team operations for four baseball and basketball organizations since 2025. The [Experience](/experience/) page has the details for each role.
+In basketball, I use film and statistics to look for patterns in offensive and defensive efficiency. In baseball, I check live TrackMan data and build scouting reports on how pitchers use their arsenals in different counts.
 
-In undergraduate research, I developed a pitch-location metric using MLB Statcast data and applied a statistical model to examine its relationship with whiff probability. These experiences have made the connection between analytical work and clear communication central to my approach.
+My undergraduate research grew out of a sequencing question. When two pitches cross the plate farther apart, is the batter more likely to swing and miss?
 
 ## Where I’m heading
 
-I’m looking for a Business Analytics internship for Summer 2027. After graduation, I want to work where analysis feeds directly into business decisions, in business analytics, strategy consulting, or technology, while keeping sports as my specialization.
-
-The skills I most want to develop next are financial modeling and valuation, applied machine learning, and product development.
-
-## How I approach a problem
-
-Start with the decision and the people involved. Understand where the data comes from, use a method suited to the question, and explain uncertainty alongside the answer. An effective report should make the next decision clearer, and the best recommendations connect the analysis to its strategic and financial consequences.
+I want to work in player evaluation, development and game strategy. I’m also interested in how the same skills apply to business analytics, consulting and technology, especially when a decision depends on explaining uncertainty clearly.

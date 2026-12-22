@@ -1,4 +1,4 @@
-# Capabilities shown on the homepage.
+# Evidence links on the About and Projects pages.
 # status: "Demonstrated" requires at least one evidence link to published work or
 # listed experience. Use "Growth area" for capabilities not yet shown in published work.
 - title: Problem structuring
@@ -27,7 +27,7 @@
   description: Presenting findings to coaches, staff, and research audiences in a form that supports a decision.
   status: Demonstrated
   evidence:
-  - label: Tri-State Sport Management Summit poster
+  - label: Tri-State Sport Management Summit presentation details
     url: /projects/pitch-tunneling/
   - label: Postgame reports, Wichita Falls NetBurners
     url: /experience/#wichita-falls-netburners-basketball-club

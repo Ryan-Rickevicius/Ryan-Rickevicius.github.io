@@ -1,10 +1,36 @@
-{{- $exp := hugo.Data.profile.experience -}}
-{{- $groups := slice "Analytics" "Team operations" -}}
 <div class="experience-list">
-{{- range $groups -}}{{- $g := . -}}{{- with where $exp "category" $g -}}
-<section class="experience-group" aria-labelledby="group-{{ $g | anchorize }}"><h2 class="experience-group-title" id="group-{{ $g | anchorize }}">{{ $g }}</h2>
-{{- range . }}<article class="experience-row" id="{{ .organization | anchorize }}"><p class="experience-dates">{{ .dates }}{{ with .location }}<br><span class="experience-location">{{ . }}</span>{{ end }}</p><div><h3>{{ .organization }}</h3><p class="experience-role">{{ .role }}</p>{{ with .description }}<p>{{ . }}</p>{{ end }}{{ with .highlights }}<ul class="experience-highlights">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ with .impact }}<p class="experience-impact"><strong>Impact</strong> {{ . }}</p>{{ end }}{{ with .capabilities }}<ul class="capability-tags" aria-label="Capabilities applied">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ with .project_refs }}<ul class="experience-projects">{{ range . }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul>{{ end }}</div></article>{{ end -}}
-</section>
-{{- end -}}{{- end -}}
-{{- range $exp }}{{ if not (in $groups .category) }}<article class="experience-row" id="{{ .organization | anchorize }}"><p class="experience-dates">{{ .dates }}{{ with .location }}<br><span class="experience-location">{{ . }}</span>{{ end }}</p><div><h3>{{ .organization }}</h3><p class="experience-role">{{ .role }}</p>{{ with .description }}<p>{{ . }}</p>{{ end }}{{ with .highlights }}<ul class="experience-highlights">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ with .impact }}<p class="experience-impact"><strong>Impact</strong> {{ . }}</p>{{ end }}{{ with .capabilities }}<ul class="capability-tags" aria-label="Capabilities applied">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ with .project_refs }}<ul class="experience-projects">{{ range . }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul>{{ end }}</div></article>{{ end }}{{ end -}}
+  {{ range partialCached "experience-groups.html" site }}
+    <section class="experience-group" aria-labelledby="{{ .sport | anchorize }}">
+      <div class="sport-heading">
+        <h2 id="{{ .sport | anchorize }}" tabindex="-1">{{ .sport }}</h2>
+        {{ $studies := where (where site.RegularPages "Section" "projects") "Params.sport" .sport }}
+        {{ if eq (len $studies) 1 }}
+          {{ with index $studies 0 }}
+            <a class="text-link" href="{{ .RelPermalink }}">Public {{ if eq .Params.project_type "Research" }}research{{ else }}project{{ end }} {{ partial "arrow.html" "right" }}</a>
+          {{ end }}
+        {{ else if gt (len $studies) 1 }}
+          <a class="text-link" href="{{ "projects/" | relURL }}?sport={{ .sport }}">Public projects {{ partial "arrow.html" "right" }}</a>
+        {{ end }}
+      </div>
+      {{ range .roles }}
+        <article class="experience-row" id="{{ .organization | anchorize }}">
+          <div class="experience-dates">
+            {{ with .category }}<p class="eyebrow">{{ . }}</p>{{ end }}
+            {{ .dates }}{{ with .location }}<span class="experience-location">{{ . }}</span>{{ end }}
+          </div>
+          <div>
+            <h3>{{ .organization }}</h3>
+            <p class="experience-role">{{ .role }}</p>
+            {{ with .highlights }}
+              <ul class="experience-highlights">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+            {{ else }}{{ with .description }}<p>{{ . }}</p>{{ end }}{{ end }}
+            {{ with .impact }}<p class="experience-impact">{{ . }}</p>{{ end }}
+            {{ range .project_refs }}
+              {{ with site.GetPage . }}<a class="text-link" href="{{ .RelPermalink }}">{{ .Title }} {{ partial "arrow.html" "right" }}</a>{{ end }}
+            {{ end }}
+          </div>
+        </article>
+      {{ end }}
+    </section>
+  {{ end }}
 </div>

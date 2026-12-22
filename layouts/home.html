@@ -7,10 +7,16 @@
     <div class="hero-copy">
       <p class="eyebrow">{{ .Params.eyebrow }}</p>
       <h1>{{ $p.name }}<span aria-hidden="true">.</span></h1>
-      <p class="hero-intro">{{ .Summary | plainify | default .Params.headline }}</p>
+      <p class="hero-intro">{{ .Params.headline | default (.Summary | plainify) }}</p>
       {{ with .Content }}<div class="hero-intro">{{ . }}</div>{{ end }}
       <div class="actions">
-        <a class="button" href="{{ "projects/" | relURL }}">View projects {{ partial "arrow.html" "right" }}</a>
+        {{ if eq (len $featured) 1 }}
+          {{ with index $featured 0 }}
+            <a class="button" href="{{ .RelPermalink }}">{{ if eq .Params.project_type "Research" }}View case study{{ else }}View project{{ end }} {{ partial "arrow.html" "right" }}</a>
+          {{ end }}
+        {{ else }}
+          <a class="button" href="{{ "projects/" | relURL }}">View projects {{ partial "arrow.html" "right" }}</a>
+        {{ end }}
         <a class="button button-outline" href="{{ "resume/" | relURL }}">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>View resume
         </a>
@@ -20,11 +26,13 @@
          sizes="(max-width: 760px) 100vw, (max-width: 1300px) 53vw, 680px" width="1320" height="880" fetchpriority="high" alt="">
   </div>
 </div>
-{{ partial "credentials.html" $p }}
+<div class="sport-strip">
+  <div class="wrap">{{ partial "sport-links.html" "sport-band" }}</div>
+</div>
 <div class="wrap">
   {{ with $featured }}
     <section class="section-space featured" aria-labelledby="featured-title">
-      <div class="section-heading"><h2 id="featured-title">Featured {{ if eq (len .) 1 }}project{{ else }}projects{{ end }}</h2><a href="{{ "projects/" | relURL }}">All projects {{ partial "arrow.html" "right" }}</a></div>
+      <div class="section-heading"><h2 id="featured-title">{{ if and (eq (len .) 1) (eq (index . 0).Params.project_type "Research") }}Featured research{{ else }}Featured projects{{ end }}</h2><a href="{{ "projects/" | relURL }}">All projects {{ partial "arrow.html" "right" }}</a></div>
       <div class="project-grid">{{ range . }}{{ partial "project-card.html" . }}{{ end }}</div>
     </section>
   {{ end }}
@@ -36,24 +44,28 @@
       {{ end }}
     </section>
   {{ end }}
-  <section class="section-space" aria-labelledby="experience-title">
-    <div class="section-heading"><h2 id="experience-title">Experience</h2><a href="{{ "experience/" | relURL }}">Full experience {{ partial "arrow.html" "right" }}</a></div>
+  <section class="section-space team-summary" aria-labelledby="experience-title">
+    <div class="section-heading">
+      <h2 id="experience-title">Team experience</h2>
+      <a href="{{ "experience/" | relURL }}">All roles {{ partial "arrow.html" "right" }}</a>
+    </div>
     {{ range $p.experience }}
-      <article class="latest-row"><span>{{ .dates }}</span><div><h3><a href="{{ "experience/" | relURL }}#{{ .organization | anchorize }}">{{ .organization }}</a></h3><p>{{ .role }}</p></div>{{ partial "arrow.html" "up" }}</article>
+      <article class="latest-row">
+        <div>
+          <h3><a href="{{ "experience/" | relURL }}#{{ .organization | anchorize }}">{{ .organization }}</a></h3>
+          <p>{{ .role }}</p>
+        </div>
+        <p>{{ .description }}</p>
+        {{ partial "arrow.html" "right" }}
+      </article>
     {{ end }}
   </section>
-  <section class="section-space" aria-labelledby="capabilities-title">
-    <div class="section-heading"><div><h2 id="capabilities-title">Capabilities</h2></div></div>
-    <ul class="capability-compact">{{ range hugo.Data.capabilities }}{{ $building := ne .status "Demonstrated" }}<li{{ if $building }} class="is-building"{{ end }}><div class="capability-compact-head"><h3>{{ .title }}</h3><span class="capability-status">{{ if $building }}Growth area{{ else }}Demonstrated{{ end }}</span></div>{{ with .evidence }}<p>{{ range $i, $e := . }}{{ if $i }} · {{ end }}<a href="{{ $e.url | relURL }}">{{ $e.label }}</a>{{ end }}</p>{{ else }}<p class="subtle">Not yet shown in published work.</p>{{ end }}</li>{{ end }}</ul>
+</div>
+{{ partial "credentials.html" $p }}
+<div class="wrap">
+  <section class="home-contact">
+    <div><h2>Get in touch</h2><p>{{ $p.internship }}</p></div>
+    <a class="button" href="mailto:{{ $p.email }}">Email Ryan {{ partial "arrow.html" "up" }}</a>
   </section>
-
-  {{ with hugo.Data.industries }}
-  <section class="section-space" aria-labelledby="industries-title">
-    <div class="section-heading"><div><h2 id="industries-title">Industry focus</h2></div><a href="{{ "about/" | relURL }}#where-im-heading">Where I’m heading <span aria-hidden="true">↗</span></a></div>
-    <div class="industry-grid">{{ range . }}<article class="industry-card{{ if eq .note "Specialization" }} is-specialization{{ end }}"><p class="eyebrow">{{ .note }}</p><h3>{{ .name }}</h3><p>{{ .description }}</p></article>{{ end }}</div>
-  </section>
-  {{ end }}
-
-  <section class="home-contact"><div><h2>Get in touch</h2><p>{{ $p.internship }}</p></div><a class="button" href="{{ "contact/" | relURL }}">Contact me {{ partial "arrow.html" "up" }}</a></section>
 </div>
 {{ end }}

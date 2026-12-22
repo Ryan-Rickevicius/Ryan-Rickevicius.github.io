@@ -15,6 +15,10 @@ params:
   career_fields: []
   industries: []
   project_type: Case Study
+  sport: ""
+  role: ""
+  context: ""
+  thumbnail: ""
   methods: []
   tools: []
   business_skills: []
@@ -22,6 +26,7 @@ params:
   question: ""
   approach: ""
   executive_summary: ""
+  practical_takeaway: ""
   evidence_note: ""
   links: []
   sources: []

@@ -1,7 +1,7 @@
 ---
 title: Contact
-description: Connect with Ryan Rickevicius about analytics opportunities, research, sports, and technology projects.
+description: Contact Ryan Rickevicius about internships, sports analytics and research opportunities.
 params:
-  headline: Let’s talk about your next question.
+  headline: Get in touch
 ---
-I’m interested in conversations about business analytics, strategy, sports analytics, and technology. Reach out about internships, research collaboration, analytical projects, or professional networking.
+I’d be glad to discuss basketball or baseball analytics, player development, scouting and business strategy.

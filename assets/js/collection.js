@@ -35,6 +35,8 @@
       field.value = value;
     });
     details.open = facets.some(key => form.elements.namedItem(key)?.value) || params.has('sort');
+    // A single entry needs search only. Still expose controls for shared filters.
+    details.hidden = items.length < 2 && !details.open;
     render(false);
   }
   function render(updateURL = true) {
@@ -74,12 +76,17 @@
       try { history.replaceState(null, '', url); } catch (_) { /* Filtering still works offline. */ }
     }
   }
-  function clear() { form.reset(); details.open = false; render(); form.elements.q.focus(); }
+  function clear(event) {
+    form.reset();
+    if (!form.contains(event.currentTarget)) details.open = false;
+    details.hidden = items.length < 2 && !details.open;
+    render();
+    form.elements.q.focus();
+  }
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
   form.elements.q.addEventListener('input', () => render());
   form.addEventListener('change', event => { if (event.target.tagName === 'SELECT') render(); });
-  form.addEventListener('reset', () => { setTimeout(() => render(), 0); });
-  root.querySelector('[data-clear]').addEventListener('click', clear);
+  root.querySelectorAll('[data-clear]').forEach(button => button.addEventListener('click', clear));
   form.querySelector('[data-share]').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(location.href); count.textContent = 'Filtered link copied.'; }
     catch (_) { count.textContent = 'Copy the current address from your browser to share these filters.'; }

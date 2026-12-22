@@ -36,7 +36,7 @@
         </select></label>
       </div>
     </details>
-    <div class="filter-footer"><p data-result-count role="status" aria-live="polite" aria-atomic="true"></p><button type="reset" class="text-button">Clear filters</button><button type="button" class="text-button" data-share>Copy filtered link</button></div>
+    <div class="filter-footer"><p data-result-count role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="text-button" data-clear>Clear filters</button><button type="button" class="text-button" data-share>Copy filtered link</button></div>
   </form>
   <noscript><p class="section-note">All published entries are shown below. Enable JavaScript to search, sort, and filter.</p></noscript>
   {{ end }}
@@ -45,7 +45,7 @@
     {{ range $projects }}
     {{ $categories := .Params.categories | default slice }}{{ with .Params.primary_category }}{{ $categories = $categories | append . }}{{ else }}{{ with .Params.category }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
     {{ $search := printf "%s %s %s %s %s %s %s %s" .Title (.Summary | plainify) .Plain (delimit (.Params.tools | default slice) " ") (delimit (.Params.business_skills | default slice) " ") (delimit (.Params.tags | default slice) " ") (delimit $categories " ") (delimit (.Params.methods | default slice) " ") }}
-    <div class="collection-item" data-item data-title="{{ .Title }}" data-search="{{ $search }} {{ .Params.sport }} {{ .Params.project_type }} {{ delimit (.Params.career_fields | default slice) " " }}" data-sport="{{ .Params.sport }}" data-category="{{ delimit (uniq $categories) "|" }}" data-career="{{ delimit (.Params.career_fields | default slice) "|" }}" data-industry="{{ delimit (.Params.industries | default slice) "|" }}" data-method="{{ delimit (.Params.methods | default slice) "|" }}" data-type="{{ .Params.project_type | default .Params.category }}" data-status="{{ .Params.status }}" data-featured="{{ .Params.featured | default false }}" data-weight="{{ .Weight }}" data-published="{{ .PublishDate.Unix }}" data-updated="{{ .Lastmod.Unix }}">
+    <div class="collection-item" data-item data-title="{{ .Title }}" data-search="{{ $search }} {{ .Params.question }} {{ .Params.executive_summary }} {{ .Params.practical_takeaway }} {{ .Params.sport }} {{ .Params.project_type }} {{ delimit (.Params.career_fields | default slice) " " }}" data-sport="{{ .Params.sport }}" data-category="{{ delimit (uniq $categories) "|" }}" data-career="{{ delimit (.Params.career_fields | default slice) "|" }}" data-industry="{{ delimit (.Params.industries | default slice) "|" }}" data-method="{{ delimit (.Params.methods | default slice) "|" }}" data-type="{{ .Params.project_type | default .Params.category }}" data-status="{{ .Params.status }}" data-featured="{{ .Params.featured | default false }}" data-weight="{{ .Weight }}" data-published="{{ .PublishDate.Unix }}" data-updated="{{ .Lastmod.Unix }}">
       {{ if $isProject }}{{ partial "project-card.html" . }}{{ else }}{{ partial "journal-entry.html" . }}{{ end }}
     </div>{{ end }}
   </div>
