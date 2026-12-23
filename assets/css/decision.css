@@ -23,7 +23,7 @@
 .decision-report .executive-summary>.micro{margin-bottom:23px}
 .decision-report .report-section{padding-block:clamp(38px,4vw,62px)}
 .decision-report .lead strong{color:var(--deep)}
-.decision-report .note{border-radius:0 10px 10px 0}
+.decision-report .steps+.folds{margin-top:20px}
 .decision-report .project-facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px;background:#f6f8fc;border:0;border-radius:12px}
 .decision-report .report-section .decision td{line-height:1.55}
 .decision-report .report-section .decision th,.decision-report .report-section .decision td{padding:16px 14px}
@@ -108,15 +108,23 @@
   .decision-summary svg{width:12pt;height:12pt}
   .decision-summary dd{font-size:9pt;line-height:1.4;margin-top:5pt}
   .decision-report .report-section h2{font-size:19pt}
-  .decision-report .report-section .decision th,.decision-report .report-section .decision td{padding:6pt;line-height:1.4}
+  .decision-report .report-section+.report-section{font-size:10.5pt;line-height:1.48}
+  .decision-report .report-section+.report-section h2{font-size:21pt}
+  .decision-report .report-section+.report-section .lead{font-size:11.5pt;line-height:1.46;margin-block:10pt 13pt}
+  .decision-report .report-section :is(.inside,.steps p,.staff-lead p){font-size:10pt;line-height:1.46}
+  .decision-report .report-section .dictionary{font-size:9.5pt;line-height:1.45}
+  .decision-report .steps+.folds{margin-top:8pt}
+  .decision-report .report-section .decision{font-size:9.5pt}
+  .decision-report .report-section .decision thead th{font-size:9pt}
+  .decision-report .report-section .decision th,.decision-report .report-section .decision td{padding:8pt;line-height:1.45}
   .decision-report .project-facts{padding:10pt;grid-template-columns:repeat(3,1fr)}
   .decision-report .report-table+.folds{margin-top:9pt}
   .scenarios{margin:9pt 0;break-inside:avoid;border-radius:7pt}
   .scenario-top,.scenarios>.micro{padding:5pt 9pt}
   .scenarios .smallcap{margin:0}
-  .report .scenarios figure[data-view]{display:grid!important;grid-template-columns:31% 1fr;gap:3%;background:linear-gradient(to right,#f3f7fe 31%,white 31%)}
-  .scenarios figure img{padding:0}
-  .scenarios figure figcaption{font-size:9.5pt;padding:6pt 9pt 6pt 0;line-height:1.4}
+  .report .scenarios figure[data-view]{display:grid!important;grid-template-columns:38% 1fr;gap:3%;background:linear-gradient(to right,#f3f7fe 38%,white 38%)}
+  .scenarios figure img{padding:8pt 0}
+  .scenarios figure figcaption{font-size:10.5pt;padding:6pt 12pt 6pt 0;line-height:1.48}
   .report .report-section .scenarios figcaption h3{font-size:12pt;margin-block:3pt}
   .scenarios>.micro{font-size:8pt}
 }

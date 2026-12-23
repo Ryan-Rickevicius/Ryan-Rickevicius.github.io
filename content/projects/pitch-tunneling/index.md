@@ -46,7 +46,7 @@ brief:
   decision_first: true
   headline: Keep the pitch call.
   next_action: Review the sequence.
-  visual_title: Illustrative pitch pair
+  visual_title: Illustration
   viewpoint: Catcher’s view
   initial: 2
   visuals:
@@ -76,7 +76,7 @@ chapters:
     image: /uploads/images/pdd-example.svg
     alt: A right triangle with a 5-inch horizontal side, a 12-inch vertical side and a 13-inch diagonal.
     text: |
-      Move 5 inches across and 12 inches up. The two locations are **13 inches apart**. The close example above measures 5 inches even though the slider finishes in the same spot.
+      A fastball 5 inches left and 12 inches below the slider gives a **13-inch gap**. Move the fastball to 4 inches left and 3 inches below. The gap falls to **5 inches** without moving the slider.
   - kind: note
     title: Why I wouldn’t set a distance target
     text: |
@@ -125,6 +125,19 @@ chapters:
     - title: Pitching coach · Review the outcomes
       text: |
         For each setup, show misses per 100 swings and misses per 100 pitches, with both sample sizes. A slider that draws fewer swings can win on the first measure and lose on the second. Check balls and hard contact too.
+  - kind: detail
+    title: What to record on each clip
+    text: |
+      Log one row per eligible slider. Tag intent and execution before revealing the result. Use the clip ID to revisit disagreements.
+    terms:
+    - term: Setup
+      definition: Clip ID, pitcher, date, batter side, count and both pitch locations.
+    - term: Execution
+      definition: Intended target, source of confirmation, execution tag, slider velocity and movement. Mark uncertain targets as unknown.
+    - term: Outcome
+      definition: Swing or take, miss or contact, called ball or strike on takes, and exit velocity when available. Keep a missing value distinct from zero.
+    after: |
+      **Bring back a matched pair of clips and a count table for each setup.** Use the clips to explain the pattern and the full sample to judge how often it occurs.
   - kind: note
     badge: Proposed staff recommendation
     title: Keep the slider target in the game plan.
@@ -134,7 +147,7 @@ chapters:
   label: Validation plan
   anchor: checks
   intro: |
-    I’d separate two questions. Can separation help explain a completed pitch? Can a catcher make a better decision **before** the next pitch? The original study addresses the first.
+    The original model describes pitches that have already crossed the plate. To change a game plan, I’d need to show that a catcher can make a better choice **before the pitch**.
   blocks:
   - kind: table
     title: Proposed tests before a game trial
@@ -151,6 +164,8 @@ chapters:
       Train on earlier games and reserve later games for evaluation. Use identical eligible swings in both retrospective models. Compare log loss and check calibration. Then add both pitches’ coordinates to the baseline. If PDD helps only against the first baseline, the previous location may explain the gain. Resample by pitcher to quantify uncertainty.
     after: |
       For a pre-pitch test, count every eligible call. Compare expected runs allowed per 100 pitches with the current plan. Set a minimum worthwhile reduction with the staff before testing. If uncertainty still includes a meaningful cost, keep the existing plan.
+
+      A historical comparison can help select a trial. It can’t show what would have happened under a different call in the same at-bat. I’d confirm the benefit in a limited prospective trial before expanding use.
 - title: Study record and methods
   label: Technical appendix
   anchor: my-role
