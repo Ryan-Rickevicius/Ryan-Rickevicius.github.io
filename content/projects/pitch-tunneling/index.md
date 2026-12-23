@@ -23,7 +23,7 @@ params:
   methods: ["Statistical Modeling", "Statistical Analysis"]
   business_skills: ["Research Communication", "Problem Definition"]
   executive_summary: In the 2025 MLB sample, hitters were more likely to swing and miss when consecutive pitches finished farther apart.
-  practical_takeaway: Use the distance between pitches to select video for review. Start with sliders that finished in the same spot and compare the fastballs that came before them.
+  practical_takeaway: Use the gap between pitches to choose clips. Find sliders that finished in the same spot, then compare the fastballs that set them up.
   evidence_note: The gap measures where the pitches crossed the plate. It can’t tell us where the catcher set the target or whether moving it would help.
   category: Research
   tools:
@@ -80,7 +80,7 @@ chapters:
   - kind: note
     title: Why I wouldn’t set a distance target
     text: |
-      The summary lacks the baseline probability, fitted coefficients and link function needed to check the reported percentage. **25.3% is not a 25.3 percentage point gain.** The p-value alone can’t tell us whether changing a target will help this pitcher.
+      The summary doesn’t specify how the model produced the percentage. Without a baseline and the fitted model, I can’t verify the size of the change. **It would be a mistake to add 25.3 percentage points** to a pitcher’s whiff rate.
 - title: Did the slider go where the catcher wanted it?
   label: Target vs. execution
   anchor: question
@@ -106,13 +106,13 @@ chapters:
   - kind: text
     title: What the distance leaves out
     text: |
-      The metric also loses direction and timing. A change up or down can have the same PDD. To evaluate tunneling, I’d need the flight paths and a point in time at which to compare them from the hitter’s perspective.
+      Moving up five inches and moving down five inches produce the same PDD. Neither tells us when the pitches began to separate. To evaluate tunneling, I’d need the flight paths and a point in time at which to compare them from the hitter’s perspective.
 - title: Which clips should make the cut?
   label: Film review
   anchor: implication
   jump: Open the film plan
   intro: |
-    For the next video session, I’d start with one pitcher’s **1–2 fastball-to-slider sequences** against same-handed hitters. The goal is to decide which setups deserve a closer look.
+    I’d start with **one pitcher’s 1–2 sliders immediately after a fastball**, facing hitters who bat from the same side. Did the fastball set up the slider, or was the slider itself enough?
   blocks:
   - kind: steps
     items:
@@ -124,7 +124,7 @@ chapters:
         Pause before the slider. Ask where they wanted it. Tag the pitch as executed, missed or unclear. Keep unclear intent separate from confirmed execution.
     - title: Pitching coach · Review the outcomes
       text: |
-        Compare misses and contact on swings, then put takes back in. Count balls, called strikes and damaging contact alongside whiffs. Keep the number of pitches and swings visible for each setup.
+        For each setup, show misses per 100 swings and misses per 100 pitches, with both sample sizes. A slider that draws fewer swings can win on the first measure and lose on the second. Check balls and hard contact too.
   - kind: note
     badge: Proposed staff recommendation
     title: Keep the slider target in the game plan.
@@ -141,19 +141,18 @@ chapters:
     prose: true
     cells: |-
       Test | Comparison | Decision rule
-      Explain the miss | Compare a model using pitcher, hitter side, count, pitch types and slider location with the same model plus PDD. | Retain PDD only if it improves predictions on later games without hurting calibration.
-      Choose a target | Use the previous pitch and intended target. Allow for the pitcher’s usual location error. Keep the actual slider location out. | Drop the idea if the advantage vanishes once command varies.
+      Explain the miss | Fit a baseline using pitcher, hitter side, count, pitch types and slider location. Add PDD to a second model. | Retain PDD only if it improves predictions on later games without hurting calibration.
+      Choose a target | Compare intended targets given the previous pitch and the pitcher’s typical location error. Exclude the actual slider location. | Drop the idea if the advantage vanishes once command varies.
       Assess the cost | Compare the proposed sequence with the current plan across all pitches, including takes and balls in play. | Advance only if expected runs allowed fall and the pitcher can execute the plan.
     caption: These are proposed checks. The study summary reports no out-of-sample performance or run impact.
   - kind: detail
     title: How I’d evaluate the models
     text: |
-      Train on earlier games and reserve later games for evaluation. Use identical eligible swings in both retrospective models. Compare log loss and check whether predicted miss rates match observed rates. Resample by pitcher to show uncertainty in the difference.
+      Train on earlier games and reserve later games for evaluation. Use identical eligible swings in both retrospective models. Compare log loss and check calibration. Then add both pitches’ coordinates to the baseline. If PDD helps only against the first baseline, the previous location may explain the gain. Resample by pitcher to quantify uncertainty.
     after: |
       For a pre-pitch test, count every eligible call. Compare expected runs allowed per 100 pitches with the current plan. Set a minimum worthwhile reduction with the staff before testing. If uncertainty still includes a meaningful cost, keep the existing plan.
 - title: Study record and methods
   label: Technical appendix
-  jump: Check the methods
   anchor: my-role
   intro: |
     I developed PDD and fit the model at Quinnipiac University with guidance from Dr. Deokkyung Ock. I presented the poster at the Tri-State Sport Management 2026 Annual Summit in Hackensack, New Jersey, in April 2026.

@@ -136,9 +136,10 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     await scenarios.getByRole('button',{name:'Missed high'}).press('Enter');
     assert.match(await scenarios.locator('figure:visible img').getAttribute('src'), /missed-high/);
     assert.match(await scenarios.locator('figure:visible h3').innerText(), /command/i);
+    await scenarios.screenshot({path:'test-artifacts/target-comparison.png'});
     await page.emulateMedia({media:'print'});
     assert.equal(await scenarios.locator('figure:visible').count(),2);
-    await page.emulateMedia({media:'screen'});
+    await page.emulateMedia({media:null});
     assert.equal(await scenarios.locator('figure:visible').count(),1);
     await scenarios.getByRole('button',{name:'On target'}).click();
     await page.locator('.report-jump a[href="#implication"]').click();
@@ -151,14 +152,21 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await firstFold.locator('p').first().isVisible(),!initialState[0]);
     await firstFold.locator('summary').click();
     assert.deepEqual(await openState(),initialState);
-    await page.pdf({path:'test-artifacts/print-check.pdf',format:'Letter',margin:{top:'15mm',bottom:'15mm',left:'15mm',right:'15mm'}});
+    // Capture print styles explicitly, even if a previous interaction emulated screen media.
+    const printReport = async path => {
+      await page.emulateMedia({media:'print'});
+      assert.equal(await page.locator('.mast:visible').count(),0);
+      await page.pdf({path:'test-artifacts/'+path,format:'Letter',preferCSSPageSize:true});
+      await page.emulateMedia({media:null});
+    };
+    await printReport('print-check.pdf');
     assert.deepEqual(await openState(),initialState);
     const demoPath = '/simulations/pitch-tunneling/';
     await page.locator('.switch a[href="'+demoPath+'"]').click();
     await page.waitForURL(base + demoPath);
     assert.equal(await page.locator('.demo').innerText(),'Simulated data');
     assert.ok(await page.locator('meta[name=robots]').getAttribute('content').then(x=>x.includes('noindex')));
-    await page.pdf({path:'test-artifacts/simulation-print.pdf',format:'Letter',preferCSSPageSize:true});
+    await printReport('simulation-print.pdf');
     const bars = page.locator('.report-chart').first();
     for (const name of ['Fastball','Slider','Changeup','All']) {
       await bars.getByRole('button',{name,exact:true}).click();
@@ -190,6 +198,8 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         const sizes=await page.evaluate(() => ({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
         if (path==='/projects/pitch-tunneling/') {
           const table = page.locator('.decision-report .table-scroll').first();
+          assert.ok(await page.locator('#summary-heading').evaluate(t=>t.clientHeight < 2.1*parseFloat(getComputedStyle(t).lineHeight)), 'Recommendation fits two lines at '+width);
+          if (width===320 || width===768) await page.locator('.hero').screenshot({path:'test-artifacts/brief-'+width+'.png'});
           assert.ok(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1), 'Decision table fits the screen');
           assert.ok(await table.locator('td').first().getAttribute('data-field'));
         }
