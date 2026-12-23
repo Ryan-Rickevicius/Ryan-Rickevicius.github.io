@@ -1,0 +1,21 @@
+{{- $brief := .Params.brief | default dict -}}
+  {{ with $brief.visuals }}
+    <div class="pitch-fig report-visual" data-switcher data-default="{{ $brief.initial | default 1 }}">
+      <div class="pitch-top">
+        <span>01 &nbsp; / &nbsp; {{ $brief.visual_title | default "Illustration" }}</span>
+        {{ if gt (len .) 1 }}
+          <div class="seg report-switch" role="group" aria-label="Choose cover illustration" hidden>
+            {{ range . }}<button type="button" aria-pressed="false">{{ .title }}</button>{{ end }}
+          </div>
+        {{ end }}
+      </div>
+      {{ range . }}
+        <figure data-view>
+          {{ partial "report/image.html" (dict "page" $ "item" . "cover" true) }}
+          <figcaption><span>{{ $brief.viewpoint | default .title }}</span>{{ with .caption }}<span class="dimension">{{ . }}</span>{{ end }}</figcaption>
+        </figure>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ partial "article-cover.html" . }}
+  {{ end }}

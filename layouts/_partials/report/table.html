@@ -1,14 +1,15 @@
 {{ $lines := split (trim (replace .cells "\r" "") "\n") "\n" }}
 {{ $separator := cond (in (index $lines 0) "\t") "\t" "|" }}
+{{ $headings := split (index $lines 0) $separator }}
 {{ if .prose }}<h3>{{ .title }}</h3>{{ end }}
 <div class="scroll table-scroll" role="region" aria-label="{{ .title }}" tabindex="0">
   <table class="{{ if .prose }}decision{{ else }}scores{{ end }}">
     <caption{{ if .prose }} class="sr-only"{{ end }}>{{ .title }}</caption>
-    <thead><tr>{{ range split (index $lines 0) $separator }}<th scope="col">{{ strings.TrimSpace . }}</th>{{ end }}</tr></thead>
+    <thead><tr>{{ range $headings }}<th scope="col">{{ strings.TrimSpace . }}</th>{{ end }}</tr></thead>
     <tbody>
       {{ range after 1 $lines }}
         {{ if strings.TrimSpace . }}<tr>{{ range $i, $cell := split . $separator }}
-          {{ if eq $i 0 }}<th scope="row">{{ strings.TrimSpace $cell }}</th>{{ else }}<td>{{ strings.TrimSpace $cell }}</td>{{ end }}
+          {{ if eq $i 0 }}<th scope="row">{{ strings.TrimSpace $cell }}</th>{{ else }}<td{{ if and $.prose (eq $.decision true) }} data-field="{{ strings.TrimSpace (index $headings $i) }}"{{ end }}>{{ strings.TrimSpace $cell }}</td>{{ end }}
         {{ end }}</tr>{{ end }}
       {{ end }}
     </tbody>

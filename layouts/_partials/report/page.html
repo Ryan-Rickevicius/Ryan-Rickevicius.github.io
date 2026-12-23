@@ -7,12 +7,11 @@
   {{- end -}}
 {{- end -}}
 <div class="cover sheet" id="overview">
-  {{ partial "report/cover.html" . }}
-  {{ $shortcuts := where (where $sections "jump" "ne" nil) "jump" "ne" "" }}
-  {{ if $shortcuts }}
-    <nav class="jump report-jump" aria-label="Report shortcuts">
-      {{ range $shortcuts }}<a href="#{{ .id }}">{{ .jump }} <span aria-hidden="true">↓</span></a>{{ end }}
-    </nav>
+  {{ if and (not $demo) .Params.brief.decision_first }}
+    {{ partial "report/decision.html" (dict "page" . "sections" $sections) }}
+  {{ else }}
+    {{ partial "report/cover.html" . }}
+    {{ partial "report/shortcuts.html" $sections }}
   {{ end }}
   {{ with .Params.links }}
     <nav class="jump" aria-label="Project resources">

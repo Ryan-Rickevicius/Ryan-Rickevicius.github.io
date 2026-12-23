@@ -1,6 +1,6 @@
 {{- $isProject := eq .Section "projects" -}}
 {{- $report := and (or $isProject (eq .Section "simulations")) (or .Params.chapters .Params.brief) -}}
-<article class="{{ if $report }}report container{{ if eq .Section "simulations" }} simulation{{ end }}{{ else }}wrap page-shell article-page{{ if $isProject }} project-page{{ end }}{{ end }}">
+<article class="{{ if $report }}report container{{ if eq .Section "simulations" }} simulation{{ else if .Params.brief.decision_first }} decision-report{{ end }}{{ else }}wrap page-shell article-page{{ if $isProject }} project-page{{ end }}{{ end }}">
   {{ if $report }}
     {{ partial "report/page.html" . }}
   {{ else }}

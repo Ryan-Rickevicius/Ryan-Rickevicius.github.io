@@ -10,7 +10,13 @@
   <link rel="icon" href="{{ "icons/favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="preload" href="{{ "fonts/inter-700.woff" | relURL }}" as="font" type="font/woff" crossorigin>
   {{ if $report }}
-    {{ $reportCSS := resources.Get "css/report.css" | minify | fingerprint }}
+    {{ $reportCSS := resources.Get "css/report.css" }}
+    {{ $decisions := and (eq .Section "projects") .Params.brief.decision_first }}
+    {{ range .Params.chapters }}{{ if where (.blocks | default slice) "kind" "scenarios" }}{{ $decisions = true }}{{ end }}{{ end }}
+    {{ if $decisions }}
+      {{ $reportCSS = slice $reportCSS (resources.Get "css/decision.css") | resources.Concat "css/decision-report.css" }}
+    {{ end }}
+    {{ $reportCSS = $reportCSS | minify | fingerprint }}
     {{ $reportJS := resources.Get "js/report.js" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $reportCSS.RelPermalink }}" integrity="{{ $reportCSS.Data.Integrity }}">
     <script src="{{ $reportJS.RelPermalink }}" integrity="{{ $reportJS.Data.Integrity }}" defer></script>
