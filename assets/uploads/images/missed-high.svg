@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 246" width="352" height="246">
+  <title>Illustrative pitch pair with the slider above the target</title>
+  <!-- Catcher's perspective. Eight SVG units per inch, slider 5 inches right and 12 up. -->
+  <g fill="none" stroke="#c1cde1">
+    <rect x="92" y="22" width="136" height="192" rx="1" fill="#fff" stroke="#8195b4" stroke-width="1.5"/>
+    <path d="M137.33 22v192m45.34-192v192M92 86h136M92 150h136"/>
+    <path d="M111 224h98v7l-49 11-49-11z" fill="#e5edfa" stroke="#acbed9"/>
+    <path d="M152 176 192 80" stroke="#31466b" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M145 176H77M209 80h50" stroke="#7b8fad"/>
+  </g>
+  <circle cx="192" cy="160" r="14" fill="#40c6ab" fill-opacity=".12" stroke="#087567" stroke-width="2.4"/>
+  <path d="M172 160h9m22 0h9M192 140v9m0 22v9" stroke="#087567" stroke-width="1.7"/>
+  <path d="M192 143V99m-5 6 5-6 5 6" fill="none" stroke="#16746c" stroke-width="2"/>
+  <circle cx="152" cy="176" r="7.5" fill="#2459ef" stroke="white" stroke-width="2"/>
+  <circle cx="192" cy="80" r="7.5" fill="#ef8d32" stroke="white" stroke-width="2"/>
+  <rect x="106" y="112" width="55" height="26" rx="5" fill="#102343"/>
+  <g font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#142443">
+    <text x="133.5" y="130" fill="white" text-anchor="middle">13 in</text>
+    <text x="70" y="181" text-anchor="end">Fastball</text>
+    <text x="266" y="85">Slider</text><path d="M207 160H259" stroke="#188073"/><text x="266" y="164" fill="#0c625d">Target</text>
+  </g>
+</svg>

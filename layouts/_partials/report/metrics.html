@@ -1,0 +1,7 @@
+{{- $brief := .Params.brief | default dict -}}
+  {{ with $brief.metrics }}
+    <dl class="stats report-stats">
+    {{ range . }}<div><dt>{{ .title }}</dt><dd>{{ .value }}{{ with .unit }} <small>{{ . }}</small>{{ end }}</dd>{{ with .context }}<dd class="stat-context">{{ . }}</dd>{{ end }}</div>{{ end }}
+    </dl>
+  {{ end }}
+  {{ with $brief.note }}<p class="micro">{{ . }}</p>{{ end }}

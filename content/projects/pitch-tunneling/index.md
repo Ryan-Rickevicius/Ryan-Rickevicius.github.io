@@ -22,9 +22,9 @@ params:
   project_type: Research
   methods: ["Statistical Modeling", "Statistical Analysis"]
   business_skills: ["Research Communication", "Problem Definition"]
-  executive_summary: "Batters were more likely to swing and miss when consecutive pitches crossed the plate farther apart in the 2025 MLB sample."
-  practical_takeaway: "A pitching coach could compare clips of the same pitch drawing a miss and drawing contact, then check where the preceding pitch finished."
-  evidence_note: "The percentage is quoted from the original summary. The baseline probability and fitted model output are unavailable, so its magnitude cannot be independently verified. The association does not establish causation."
+  executive_summary: In the 2025 MLB sample, hitters were more likely to swing and miss when consecutive pitches finished farther apart.
+  practical_takeaway: Use the gap between pitches to choose clips. Find sliders that finished in the same spot, then compare the fastballs that set them up.
+  evidence_note: The gap measures where the pitches crossed the plate. It can’t tell us where the catcher set the target or whether moving it would help.
   category: Research
   tools:
     - MLB Statcast
@@ -34,7 +34,7 @@ params:
   organization: Quinnipiac University
   advisor: Dr. Deokkyung Ock
   period: April 2026
-  question: How does the distance between consecutive pitches at the plate relate to swings and misses?
+  question: Should a pitcher aim farther from the previous pitch to get more swings and misses?
   approach: Generalized linear mixed model
   context: 2025 MLB Statcast
   thumbnail: /images/pitch-location.svg
@@ -43,151 +43,153 @@ params:
   embeds: []
 brief:
   companion: /simulations/pitch-tunneling
-  introduction: Undergraduate research at Quinnipiac University. The diagrams illustrate pitch locations. The
-    Simulation tab uses fictional data.
-  headline: Use separation to select film. Keep pitch calls unchanged.
-  visual_title: At the plate
+  decision_first: true
+  headline: Keep the pitch call.
+  next_action: Review the sequence.
+  visual_title: Illustration
   viewpoint: Catcher’s view
   initial: 2
   visuals:
   - title: Close
     image: /uploads/images/plate-close.svg
-    alt: Illustration from the catcher’s view. The slider crosses the plate 4 inches right and 3 inches above
-      the fastball, a 5-inch gap.
-    caption: 4 in across · 3 in up
+    alt: The slider finishes 4 inches right and 3 inches above the fastball, a 5-inch gap.
+    caption: Same slider · 5 in apart
   - title: Wide
     image: /uploads/images/plate-wide.svg
-    alt: Illustration from the catcher’s view. The slider crosses the plate 5 inches right and 12 inches above
-      the fastball, a 13-inch gap.
-    caption: 5 in across · 12 in up
-  metrics:
-  - title: Statcast season
-    value: '2025'
-    context: Major League Baseball
-  - title: Reported increase
-    value: 25.3%
-    context: Per additional inch of separation
-  - title: Reported p-value
-    value: < 0.001
-    context: Association with whiff probability
+    alt: The slider stays put. The fastball now finishes 5 inches left and 12 inches below it, a 13-inch gap.
+    caption: Same slider · 13 in apart
 chapters:
-- title: What the hitter sees and where the pitches finish
-  label: Study design
-  anchor: question
-  intro: Two fastballs can finish in the same spot. One might follow a changeup at the bottom of the zone,
-    the other a fastball near the same location. I wanted to capture the difference between those sequences.
+- title: How much is another inch worth?
+  label: Study finding
+  anchor: result
+  jump: Read the evidence
+  intro: |
+    The study summary reports a **25.3% increase in whiff probability per additional inch** of plate separation (p < 0.001). That result doesn’t tell a coach how many extra misses to expect in 100 swings.
   blocks:
   - kind: text
-    title: Define the measurement
-    text: I developed **Plate Distance Differential (PDD)** to measure the distance in inches between the points
-      where two consecutive pitches crossed the plate. The two illustrations above keep the slider in the same
-      spot and change the location of the fastball that precedes it.
+    text: |
+      I developed **Plate Distance Differential (PDD)** and fit a generalized linear mixed model to 2025 MLB Statcast data. PDD measures the straight-line distance between two consecutive pitches as they cross the plate.
   - kind: formula
-    title: Worked example
+    title: Plate distance differential
+    anchor: data-and-method
     expression: PDD = √(Δx² + Δz²)
     image: /uploads/images/pdd-example.svg
-    alt: A right triangle with a five-inch horizontal side, a twelve-inch vertical side and a thirteen-inch
-      diagonal.
-    text: A change of 5 inches across and 12 inches up gives √(25 + 144) = **13 inches**. Reversing the direction
-      produces the same distance.
-    anchor: data-and-method
-  - kind: text
-    text: In the close illustration, the pitches finish 4 inches apart horizontally and 3 inches vertically.
-      The resulting 5-inch gap is 8 inches smaller than in the wide example. These distances are hypothetical.
+    alt: A right triangle with a 5-inch horizontal side, a 12-inch vertical side and a 13-inch diagonal.
+    text: |
+      A fastball 5 inches left and 12 inches below the slider gives a **13-inch gap**. Move the fastball to 4 inches left and 3 inches below. The gap falls to **5 inches** without moving the slider.
   - kind: note
-    title: A limit of the metric
-    text: PDD uses only the two crossing points. Pitches can arrive at the same location along different paths.
-      The distance cannot establish when the pitches diverged or when the hitter could tell them apart. It
-      also discards direction. A five-inch change up and a five-inch change down produce the same distance.
-- title: What the estimate tells us
-  label: Results
-  anchor: result
-  jump: Explore the results
+    title: Why I wouldn’t set a distance target
+    text: |
+      The summary doesn’t specify how the model produced the percentage. Without a baseline and the fitted model, I can’t verify the size of the change. **It would be a mistake to add 25.3 percentage points** to a pitcher’s whiff rate.
+- title: Did the slider go where the catcher wanted it?
+  label: Target vs. execution
+  anchor: question
   intro: |
-    The original summary reports a 25.3% increase in whiff probability per additional inch of PDD (p < 0.001).
+    Both examples show the same fastball and slider, 13 inches apart. Change only the catcher’s target and the coaching question changes with it.
   blocks:
+  - kind: scenarios
+    title: Slider execution
+    items:
+    - title: On target
+      action: Review the setup pitch.
+      image: /uploads/images/target-hit.svg
+      alt: The slider lands inside the green target. The preceding fastball was 13 inches away.
+      text: |
+        The pitcher hit the intended spot. Look for other sliders that hit this target after a different fastball location. Does the hitter’s response change?
+    - title: Missed high
+      action: Check command first.
+      image: /uploads/images/missed-high.svg
+      alt: The same slider crosses above the green target. The distance from the preceding fastball is still 13 inches.
+      text: |
+        The catcher wanted the slider lower. Even if this pitch drew a miss, the staff would be copying a location the pitcher never intended to throw.
+    caption: Illustrations only. The green ring marks the intended target. Neither example represents an observed at-bat.
   - kind: text
-    title: What the model examined
+    title: What the distance leaves out
     text: |
-      I used public 2025 MLB Statcast data and a generalized linear mixed model to examine the relationship between PDD and whiff probability.
-  - kind: note
-    title: Why the size of the change remains uncertain
-    caution: true
-    text: |
-      The public summary omits the model output and baseline probability. Those details are needed to verify how the reported percentage was calculated and translate it into an absolute change in whiff probability. The figure should not be read as a 25.3 percentage point gain.
-- title: Would separation change a prediction?
-  label: Validation
-  anchor: checks
-  intro: The association raises a practical question. Would knowing the previous pitch location help predict
-    a miss once the pitcher and the current pitch are already known?
-  blocks:
-  - kind: text
-    title: A proposed comparison
-    text: I would fit a baseline using pitcher, pitch types, count and the second pitch’s location. I would
-      add PDD to a second model, keep the sample fixed, then compare both models on later games.
-  - kind: table
-    title: Checks before using the estimate
-    prose: true
-    cells: |-
-      Check | Question | Decision
-      Comparable pitches | Does the pattern persist within a pitcher and count? | Examine the pitch mix if the gap shrinks.
-      Prediction | Does PDD reduce error on later swings? | Keep the simpler model if the improvement disappears.
-      Calibration | Do groups with similar predictions miss at similar rates? | Review overconfident predictions before using them.
-  - kind: note
-    title: What has been tested?
-    text: These are proposed checks. The original summary does not report a held-out evaluation. The separate
-      simulation demonstrates this comparison on fictional pitches.
-- title: Before changing a game plan
-  label: Pitching staff guide
+      Moving up five inches and moving down five inches produce the same PDD. Neither tells us when the pitches began to separate. To evaluate tunneling, I’d need the flight paths and a point in time at which to compare them from the hitter’s perspective.
+- title: Which clips should make the cut?
+  label: Film review
   anchor: implication
-  jump: Pitching staff guide
+  jump: Open the film plan
   intro: |
-    Does greater separation still correspond to more whiffs when the pitcher, count and pitch pairing stay the same? The study summary leaves that question open. Here is how I would check it.
+    I’d start with **one pitcher’s 1–2 sliders immediately after a fastball**, facing hitters who bat from the same side. Did the fastball set up the slider, or was the slider itself enough?
   blocks:
-  - kind: note
-    badge: Recommendation · Proposed film review
-    title: Review the sequence before changing the target.
-    text: Have the pitcher and catcher describe the intended location before showing the outcome. A large gap
-      can reflect either a deliberate change of location or a missed target.
   - kind: steps
     items:
-    - title: Match the sequences.
+    - title: Analyst · Build the comparison
       text: |
-        Start with one pitcher in one count. Keep the pitch types in the same order and find clips where the second pitch finished in a similar spot.
-    - title: Compare misses with contact.
+        Pull every eligible sequence before looking at the outcome. Match the sliders on location, speed and movement. Vary the preceding fastball location. If comparable clips are scarce, widen the date range first.
+    - title: Catcher and pitcher · Confirm the plan
       text: |
-        Review both outcomes across a range of first-pitch locations. Record how many swings support each comparison so a few memorable clips do not drive the decision.
-    - title: Decide whether to test a change.
+        Pause before the slider. Ask where they wanted it. Tag the pitch as executed, missed or unclear. Keep unclear intent separate from confirmed execution.
+    - title: Pitching coach · Review the outcomes
       text: |
-        If the relationship disappears within comparable sequences, keep the current plan. If it persists, investigate whether the pitcher can repeat the intended locations before testing a different sequence.
-    title: A proposed film session
-- title: Method, evidence and authorship
+        For each setup, show misses per 100 swings and misses per 100 pitches, with both sample sizes. A slider that draws fewer swings can win on the first measure and lose on the second. Check balls and hard contact too.
+  - kind: detail
+    title: What to record on each clip
+    text: |
+      Log one row per eligible slider. Tag intent and execution before revealing the result. Use the clip ID to revisit disagreements.
+    terms:
+    - term: Setup
+      definition: Clip ID, pitcher, date, batter side, count and both pitch locations.
+    - term: Execution
+      definition: Intended target, source of confirmation, execution tag, slider velocity and movement. Mark uncertain targets as unknown.
+    - term: Outcome
+      definition: Swing or take, miss or contact, called ball or strike on takes, and exit velocity when available. Keep a missing value distinct from zero.
+    after: |
+      **Bring back a matched pair of clips and a count table for each setup.** Use the clips to explain the pattern and the full sample to judge how often it occurs.
+  - kind: note
+    badge: Proposed staff recommendation
+    title: Keep the slider target in the game plan.
+    text: |
+      If the pattern disappears on well-executed pitches, stop there. If it repeats across outings, take the specific fastball–slider pairing to a bullpen session and check whether the pitcher can repeat it.
+- title: What would change the call?
+  label: Validation plan
+  anchor: checks
+  intro: |
+    The original model describes pitches that have already crossed the plate. To change a game plan, I’d need to show that a catcher can make a better choice **before the pitch**.
+  blocks:
+  - kind: table
+    title: Proposed tests before a game trial
+    prose: true
+    cells: |-
+      Test | Comparison | Decision rule
+      Explain the miss | Fit a baseline using pitcher, hitter side, count, pitch types and slider location. Add PDD to a second model. | Retain PDD only if it improves predictions on later games without hurting calibration.
+      Choose a target | Compare intended targets given the previous pitch and the pitcher’s typical location error. Exclude the actual slider location. | Drop the idea if the advantage vanishes once command varies.
+      Assess the cost | Compare the proposed sequence with the current plan across all pitches, including takes and balls in play. | Advance only if expected runs allowed fall and the pitcher can execute the plan.
+    caption: These are proposed checks. The study summary reports no out-of-sample performance or run impact.
+  - kind: detail
+    title: How I’d evaluate the models
+    text: |
+      Train on earlier games and reserve later games for evaluation. Use identical eligible swings in both retrospective models. Compare log loss and check calibration. Then add both pitches’ coordinates to the baseline. If PDD helps only against the first baseline, the previous location may explain the gain. Resample by pitcher to quantify uncertainty.
+    after: |
+      For a pre-pitch test, count every eligible call. Compare expected runs allowed per 100 pitches with the current plan. Set a minimum worthwhile reduction with the staff before testing. If uncertainty still includes a meaningful cost, keep the existing plan.
+
+      A historical comparison can help select a trial. It can’t show what would have happened under a different call in the same at-bat. I’d confirm the benefit in a limited prospective trial before expanding use.
+- title: Study record and methods
   label: Technical appendix
-  jump: Technical appendix
   anchor: my-role
-  intro: I developed the metric and fit the model at Quinnipiac University with guidance from Dr. Deokkyung
-    Ock. I presented a poster at the Tri-State Sport Management 2026 Annual Summit in Hackensack, New Jersey,
-    in April 2026.
+  intro: |
+    I developed PDD and fit the model at Quinnipiac University with guidance from Dr. Deokkyung Ock. I presented the poster at the Tri-State Sport Management 2026 Annual Summit in Hackensack, New Jersey, in April 2026.
   blocks:
   - kind: detail
-    title: Data and measurement
-    text: The study used public 2025 MLB Statcast data. For each pitch pair, PDD measures the straight-line
-      distance between the two plate locations. It treats horizontal and vertical differences in the same units.
+    title: Data source and measurement
     expanded: true
-    equation: PDD = √(Δx² + Δz²)
+    text: |
+      The [Baseball Savant field guide](https://baseballsavant.mlb.com/csv-docs) defines the two Statcast coordinates. For 2025, both refer to the front of home plate. Express both differences in inches before combining them.
     terms:
     - term: Δx
-      definition: Horizontal change at the plate, in inches.
+      definition: Change in horizontal location (plate_x) from the catcher’s view.
     - term: Δz
-      definition: Vertical change at the plate, in inches.
+      definition: Change in vertical location (plate_z).
   - kind: detail
-    title: Model and interpretation
-    text: I fit a generalized linear mixed model. The original summary does not specify the link function,
-      covariates, random effects, or the baseline used to calculate the reported change. An odds change and
-      a probability change have different interpretations.
+    title: How to interpret the reported estimate
+    text: |
+      An odds ratio and a relative change in probability imply different effects. With a logit link, exponentiating a coefficient gives an odds ratio. Converting it to a probability difference requires a starting probability and a specified comparison. The original model output is needed to establish which interpretation applies here.
   - kind: detail
-    title: What would make this reproducible?
-    text: A replication would need the pitch selection rules, definition of an eligible swing, sample counts,
-      model specification and fitted output. The download on the Simulation tab contains fictional rows and
-      cannot reproduce the original estimate.
+    title: What a replication would require
+    text: |
+      Document the pitch-pair rules, swing and whiff definitions, exclusions, and counts of pitchers, pairs and swings. Recover the model formula, fixed and random effects, coefficient table and intervals. Recalculate the change on the probability scale for comparable pitches.
+    after: |
+      The separate [interactive simulation](/simulations/pitch-tunneling/) uses fictional data. Its charts and CSV cannot reproduce the original result.
 ---

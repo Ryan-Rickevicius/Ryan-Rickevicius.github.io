@@ -1,0 +1,45 @@
+{{ $sections := .sections }}
+{{ with .page }}
+  {{ $brief := .Params.brief }}
+  <header class="executive-summary" aria-labelledby="summary-heading">
+    <div class="hero{{ if not (or $brief.visuals .Params.cover) }} no-art{{ end }}">
+      <div class="hero-text">
+        <div class="report-title">
+          <h1>{{ .Title }}</h1>
+          {{ with .Params.context }}<span>{{ . }}</span>{{ end }}
+        </div>
+        <h2 id="summary-heading">{{ $brief.headline }}{{ with $brief.next_action }} <span>{{ . }}</span>{{ end }}</h2>
+        {{ with .Params.practical_takeaway }}<p class="dek">{{ . }}</p>{{ end }}
+        {{ partial "report/shortcuts.html" $sections }}
+        <div class="byline">{{ .Params.author | default hugo.Data.profile.name }}
+          {{ with .Params.organization }}<i>·</i> {{ . }}{{ end }}
+          {{ if .Draft }}<i>·</i> Draft preview{{ end }}
+        </div>
+        {{ with $brief.introduction }}<p class="disclaimer">{{ . }}</p>{{ end }}
+      </div>
+      {{ partial "report/visual.html" . }}
+    </div>
+    <dl class="decision-summary">
+      {{ with .Params.question }}
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Question</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with .Params.executive_summary }}
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v17h18M7 15l5-6 3 3 6-8M16 4h5v5"/></svg>Finding</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with .Params.evidence_note }}
+        <div class="case-limits">
+          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg>Evidence limit</dt>
+          <dd>{{ . }}</dd>
+        </div>
+      {{ end }}
+    </dl>
+    {{ partial "report/metrics.html" . }}
+    {{ with .Params.verified_outcome }}<p class="micro"><strong>Verified outcome.</strong> {{ . }}</p>{{ end }}
+  </header>
+{{ end }}

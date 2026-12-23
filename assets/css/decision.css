@@ -1,0 +1,130 @@
+/* A recommendation leads the cover. The question and evidence travel together. */
+.decision-report .hero{grid-template-columns:1.16fr 1fr;gap:5%;padding-block:clamp(32px,3.7vw,56px)}
+.report-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px;margin-bottom:23px}
+.report-title h1,.report-title span{font-size:12px;line-height:1.45;letter-spacing:.085em;text-transform:uppercase;font-weight:700}
+.report-title h1{color:var(--blue)}
+.report-title span{border-left:1px solid #b3c3df;padding-left:14px;color:var(--muted)}
+.decision-report .hero h2{font-size:clamp(38px,4.25vw,60px);line-height:1.075;letter-spacing:-.06em}
+.decision-report .hero h2 span{display:block;color:var(--blue)}
+.decision-report .dek{font-size:clamp(17px,1.4vw,20px);max-width:52ch;line-height:1.56}
+.decision-report .byline{margin-top:22px;color:var(--muted);font-size:13px}
+.decision-report .report-jump{gap:8px 20px;padding:25px 0 0}
+.decision-report .report-jump a{display:flex;align-items:center;min-height:42px;letter-spacing:-.02em;font-size:13px}
+.decision-report .report-jump a:first-child{background:var(--blue);color:white;padding:8px 15px;border-radius:7px}
+.decision-report .report-jump a:first-child:hover{background:var(--deep);text-decoration:none}
+.decision-report .report-jump span{font-size:15px;margin-left:7px}
+.decision-report .cover{margin-bottom:0}
+.decision-summary{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:15px;padding:30px 0;margin-bottom:40px}
+.decision-summary>div{padding:0 clamp(20px,2.2vw,32px)}
+.decision-summary>div+div{border-left:1px solid #c7d6ef}
+.decision-summary dt{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--deep);font-size:12px;letter-spacing:.076em;text-transform:uppercase}
+.decision-summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.decision-summary dd{font-size:clamp(15px,1.14vw,17px);line-height:1.53;letter-spacing:-.012em;color:#24395b;margin-top:10px;text-wrap:pretty}
+.decision-report .executive-summary>.micro{margin-bottom:23px}
+.decision-report .report-section{padding-block:clamp(38px,4vw,62px)}
+.decision-report .lead strong{color:var(--deep)}
+.decision-report .steps+.folds{margin-top:20px}
+.decision-report .project-facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px;background:#f6f8fc;border:0;border-radius:12px}
+.decision-report .report-section .decision td{line-height:1.55}
+.decision-report .report-section .decision th,.decision-report .report-section .decision td{padding:16px 14px}
+.decision-report .report-section .decision thead th{color:var(--deep)}
+.decision-report .report-section .decision th:first-child{width:20%}
+.decision-report .report-section .decision td{width:auto}
+.decision-report .report-table+.folds{margin-top:25px}
+
+/* Comparing two interpretations of the same evidence. */
+.scenarios{border:1px solid #cdd9ee;border-radius:14px;margin-block:26px 32px;overflow:hidden}
+.scenario-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 22px;border-bottom:1px solid var(--line)}
+.scenario-top .filters{border:none;padding:0}
+.scenarios figure{display:grid;align-items:center;grid-template-columns:46% 1fr;gap:3%;background:linear-gradient(to right,#f3f7fe 46%,white 46%)}
+.scenarios figure+figure{border-top:1px solid var(--line)}
+.scenarios figure img{width:100%;height:auto;padding-block:12px}
+.scenarios figcaption{padding:22px 24px 22px 3px;font-size:16px;color:var(--text);line-height:1.55}
+.scenarios figcaption h3{font-size:24px;margin:7px 0 12px}
+.scenarios>.micro{margin:0;padding:14px 22px;border-top:1px solid var(--line);font-size:13px}
+@media screen and (max-width:1150px){
+  .decision-report .report-jump{gap:6px 15px}
+  .decision-report .report-jump a{font-size:12.5px}
+  .decision-report .report-jump a:first-child{padding:7px 10px}
+  .report-title h1,.report-title span{font-size:11px;letter-spacing:.04em}
+  .decision-report .report-section .decision th,.decision-report .report-section .decision td{padding:12px 9px}
+}
+@media screen and (max-width:950px){
+  .decision-report .report-jump{padding-top:15px;gap:5px 12px}
+  .decision-report .hero h2{font-size:4.24vw}
+  .decision-report .dek{margin-top:14px}
+  .decision-report .byline{margin-top:12px}
+  .report-title{margin-bottom:15px}
+  .decision-summary{padding-block:22px;margin-bottom:25px}
+  .decision-summary>div{padding:0 16px}
+  .decision-summary dd{font-size:14px}
+}
+@media screen and (max-width:700px){
+  .decision-report .hero{gap:25px;padding-block:28px 22px}
+  .decision-report .hero h2{font-size:clamp(28px,9.2vw,55px)}
+  .report-title{gap:4px 10px}
+  .report-title span{padding-left:10px}
+  .report-title h1,.report-title span{font-size:10px;letter-spacing:.022em}
+  .decision-report .report-jump{gap:5px 14px}
+  .decision-report .report-jump a{font-size:13px}
+  .decision-report .byline{font-size:12px}
+  .decision-summary{display:block;padding:1px 18px;border-radius:12px}
+  .decision-summary>div{padding:16px 0}
+  .decision-summary>div+div{border:0;border-top:1px solid #c7d6ef}
+  .decision-summary dt{font-size:11px}
+  .decision-summary dd{font-size:15px;margin-top:6px}
+  .decision-report .project-facts{padding:18px;gap:14px;font-size:14px}
+  .scenarios figure{display:block;background:white}
+  .scenarios figure img{background:#f3f7fe;max-height:254px;object-fit:contain}
+  .scenarios figcaption,.scenario-top{padding:17px}
+  .scenarios figcaption h3{font-size:21px}
+  .scenarios>.micro{padding:12px 17px}
+  .scenario-top{gap:8px}
+  .decision-report .decision{display:block;min-width:0}
+  .decision-report .decision thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .decision-report .decision :is(tbody,tr,th,td){display:block}
+  .decision-report .report-section .decision tbody th:first-child,.decision-report .report-section .decision tbody td{width:100%;padding:10px 14px;border:none;font-size:15px}
+  .decision-report .report-section .decision tbody th{background:var(--soft);color:var(--deep)}
+  .decision-report .report-section .decision tbody td:last-child{padding-bottom:20px}
+  .decision-report .decision td::before{content:attr(data-field);display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.03em;margin-bottom:3px}
+}
+@media screen and (max-width:365px){
+  .decision-report .hero h2{font-size:9vw}
+  .decision-report .report-jump{gap:6px 10px}
+  .decision-report .report-jump a{font-size:12px}
+  .report-title h1,.report-title span{font-size:9.5px}
+}
+@media print{
+  .decision-report .hero{display:grid;grid-template-columns:1.2fr 1fr;padding:8pt 0 16pt;gap:4%}
+  .decision-report .hero h2{font-size:21pt}
+  .report-title{margin-bottom:8pt;gap:4pt 7pt}
+  .report-title h1,.report-title span{font-size:7.5pt;letter-spacing:.025em}
+  .report-title span{padding-left:7pt}
+  .decision-report .dek{font-size:10pt;line-height:1.45;margin-top:8pt}
+  .decision-report .byline{font-size:8pt;margin-top:9pt}
+  .decision-summary{padding:12pt 0;border-radius:7pt;margin-bottom:14pt}
+  .decision-summary>div{padding:0 11pt}
+  .decision-summary dt{font-size:7.5pt;gap:4pt}
+  .decision-summary svg{width:12pt;height:12pt}
+  .decision-summary dd{font-size:9pt;line-height:1.4;margin-top:5pt}
+  .decision-report .report-section h2{font-size:19pt}
+  .decision-report .report-section+.report-section{font-size:10.5pt;line-height:1.48}
+  .decision-report .report-section+.report-section h2{font-size:21pt}
+  .decision-report .report-section+.report-section .lead{font-size:11.5pt;line-height:1.46;margin-block:10pt 13pt}
+  .decision-report .report-section :is(.inside,.steps p,.staff-lead p){font-size:10pt;line-height:1.46}
+  .decision-report .report-section .dictionary{font-size:9.5pt;line-height:1.45}
+  .decision-report .steps+.folds{margin-top:8pt}
+  .decision-report .report-section .decision{font-size:9.5pt}
+  .decision-report .report-section .decision thead th{font-size:9pt}
+  .decision-report .report-section .decision th,.decision-report .report-section .decision td{padding:8pt;line-height:1.45}
+  .decision-report .project-facts{padding:10pt;grid-template-columns:repeat(3,1fr)}
+  .decision-report .report-table+.folds{margin-top:9pt}
+  .scenarios{margin:9pt 0;break-inside:avoid;border-radius:7pt}
+  .scenario-top,.scenarios>.micro{padding:5pt 9pt}
+  .scenarios .smallcap{margin:0}
+  .report .scenarios figure[data-view]{display:grid!important;grid-template-columns:38% 1fr;gap:3%;background:linear-gradient(to right,#f3f7fe 38%,white 38%)}
+  .scenarios figure img{padding:8pt 0}
+  .scenarios figure figcaption{font-size:10.5pt;padding:6pt 12pt 6pt 0;line-height:1.48}
+  .report .report-section .scenarios figcaption h3{font-size:12pt;margin-block:3pt}
+  .scenarios>.micro{font-size:8pt}
+}

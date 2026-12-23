@@ -1,0 +1,6 @@
+  {{ $shortcuts := where (where . "jump" "ne" nil) "jump" "ne" "" }}
+  {{ if $shortcuts }}
+    <nav class="jump report-jump" aria-label="Report shortcuts">
+      {{ range $shortcuts }}<a href="#{{ .id }}">{{ .jump }} <span aria-hidden="true">↓</span></a>{{ end }}
+    </nav>
+  {{ end }}

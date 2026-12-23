@@ -47,6 +47,26 @@
         </div>
       </details>
     </div>
+  {{ else if eq .kind "scenarios" }}
+    <div class="scenarios" data-switcher>
+      <div class="scenario-top">
+        <div class="smallcap">{{ .title }}</div>
+        <div class="filters report-switch" role="group" aria-label="{{ .title }}" hidden>
+          {{ range .items }}<button type="button" aria-pressed="false">{{ .title }}</button>{{ end }}
+        </div>
+      </div>
+      {{ range .items }}
+        <figure data-view>
+          {{ partial "report/image.html" (dict "page" $page "item" .) }}
+          <figcaption>
+            <div class="smallcap">{{ .title }}</div>
+            <h3>{{ .action }}</h3>
+            {{ $page.RenderString $markdown .text }}
+          </figcaption>
+        </figure>
+      {{ end }}
+      {{ with .caption }}<p class="micro">{{ . }}</p>{{ end }}
+    </div>
   {{ else if eq .kind "figure" }}
     <figure class="report-figure">
       <h3>{{ .title }}</h3>
@@ -54,7 +74,7 @@
       {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
     </figure>
   {{ else if eq .kind "table" }}
-    <div class="report-table">{{ partial "report/table.html" . }}</div>
+    <div class="report-table">{{ partial "report/table.html" (merge . (dict "decision" (and (eq $page.Section "projects") $page.Params.brief.decision_first))) }}</div>
   {{ else if eq .kind "chart" }}
     {{ if and .style (ne .style "Points") }}
       {{ partial "report/comparison.html" (dict "block" . "page" $page) }}

@@ -11,7 +11,7 @@ For a new report choose **New** at the top of Projects. Keep **Keep as draft** o
 | Projects → Quantifying the Tunnel | [Original study](https://ryanrickevicius.com/projects/pitch-tunneling/) | The undergraduate study, reported estimate and caveats |
 | Pitch study simulation | [Interactive simulation](https://ryanrickevicius.com/simulations/pitch-tunneling/) | A separate example using fictional data throughout |
 
-Both screens use the same cover, sections and content blocks. The **Report** and **Simulation** tabs follow the paired paths under **Report cover and executive brief**. Leave the paths unchanged on these two pages. New projects can leave that field empty. A simulation stays out of project lists, feeds and the sitemap, but anyone with the link can read it. Keep real findings and simulated examples separate.
+Both entries share section and content fields. The original study uses the optional decision layout. The simulation keeps the standard research cover. The **Report** and **Simulation** tabs follow the paired paths under **Report cover and executive brief**. Leave the paths unchanged on these two pages. New projects can leave that field empty. A simulation stays out of project lists, feeds and the sitemap, but anyone with the link can read it. Keep real findings and simulated examples separate.
 
 ## Start with the decision
 
@@ -23,6 +23,12 @@ Both screens use the same cover, sections and content blocks. The **Report** and
 
 A short project can use **Additional article text** alone. In a full report, this text follows the last section. The existing **Extra plain sections** field is for simple text after the article.
 
+### Put the recommendation first
+
+In **Report cover and executive brief**, turn on **Lead with the recommendation**. Keep the **Decision headline** short, then use **Second line of the recommendation** for the next action. The **Practical takeaway** gives a concrete example. The question, finding and evidence limit appear together below the cover. Put estimates that need qualification in the evidence section, with the qualifications beside them. Leave **Key numbers** empty when they would overstate the result.
+
+Use **Report shortcut** on important sections. The first shortcut becomes the main button. Turning the option off restores the standard cover. The simulation always uses its own cover.
+
 ## Build the report
 
 Within a section choose **Additional content**. Mix and reorder these blocks as needed. Use the section heading field for the main heading and avoid repeating it inside the text.
@@ -31,6 +37,7 @@ Within a section choose **Additional content**. Mix and reorder these blocks as 
 | --- | --- | --- |
 | Rich text | Optional subheading and formatted paragraphs | Text between figures or results |
 | Key point or caution | Heading, explanation and optional caution switch | A blue takeaway or amber limitation. Fill in **Recommendation label** for a navy panel |
+| Compare scenarios | A heading, two or more named examples with diagrams, descriptions, actions and explanations, plus a shared caption | An interactive comparison. All examples appear in print and when scripts are disabled. |
 | Formula or definition | Name, plain text expression and explanation of units | An optional diagram alongside the expression |
 | Image or chart | Title, image, description and caption | A labeled figure with source context |
 | Spreadsheet table | Title and a rectangular copy from Excel or Sheets | A scrollable table with column and row headings |

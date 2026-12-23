@@ -76,6 +76,8 @@ def validate_report(path: Path, data: dict) -> str:
     if len(metrics) > 3 or any(not x.get("title") or x.get("value") in ("", None) for x in metrics):
         error(path, "Use up to three key numbers with labels and values.")
 
+    if brief.get("decision_first") and not str(brief.get("headline") or "").strip():
+        error(path, "The decision layout needs a headline.")
     dataset = brief.get("dataset")
     if dataset and (not isinstance(dataset, str) or not resource_exists(dataset, path)):
         error(path, "The report dataset must be an available file.")
@@ -98,6 +100,16 @@ def validate_report(path: Path, data: dict) -> str:
                 anchors.add(str(block_id))
             if kind == "figure" or (kind == "formula" and block.get("image")):
                 check_image(block, label)
+            elif kind == "scenarios":
+                options = entries(block, "items", label)
+                names = [str(x.get("title") or "").strip().casefold() for x in options]
+                if not block.get("title") or len(set(names)) < 2 or len(set(names)) != len(names) or "" in names:
+                    error(path, f"{label} needs a heading and at least two uniquely named scenarios.")
+                for item in options:
+                    check_image(item, label)
+                    if not item.get("action") or not item.get("text"):
+                        error(path, f"{label} needs an action and explanation for each scenario.")
+                    rich_text.append(item.get("text"))
             elif kind == "steps":
                 for step in entries(block, "items", label, True):
                     rich_text.append(step.get("text"))

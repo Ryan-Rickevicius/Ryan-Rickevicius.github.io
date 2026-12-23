@@ -42,6 +42,8 @@ components:
     - {name: introduction, label: Note below the byline, type: text}
     - {name: dataset, label: Dataset for download, type: file, options: {media: documents}}
     - {name: headline, label: Decision headline, type: string, description: "What should the reader do or remember?"}
+    - {name: decision_first, label: Lead with the recommendation, type: boolean, description: "For project reports. Put the decision above the question, finding and evidence limit. Supply a decision headline.", default: false}
+    - {name: next_action, label: Second line of the recommendation, type: string, description: "A short action to highlight in the decision layout."}
     - name: metrics
       label: Key numbers
       type: object
@@ -78,7 +80,7 @@ components:
     fields:
     - {name: title, label: Section heading, type: string, required: true}
     - {name: label, label: Short contents label, type: string, description: "Optional. For example, Study design, Results or Staff guide."}
-    - {name: jump, label: Shortcut below the brief, type: string, description: "Optional. Enter link text to highlight this section."}
+    - {name: jump, label: Report shortcut, type: string, description: "Optional. Enter link text to highlight this section."}
     - name: anchor
       label: Permanent link ending
       type: string
@@ -115,6 +117,21 @@ components:
         - {name: anchor, label: Permanent link ending, type: string}
         - {name: image, label: Example diagram, type: image, options: {media: images}}
         - {name: alt, label: Diagram description for screen readers, type: string}
+      - name: scenarios
+        label: Compare scenarios
+        fields:
+        - {name: title, label: Comparison heading, type: string, required: true}
+        - {name: caption, label: What stays fixed or how to read the examples, type: text}
+        - name: items
+          label: Scenarios
+          type: object
+          list: {min: 2, collapsible: {collapsed: true, summary: "{title}"}}
+          fields:
+          - {name: title, label: Button label, type: string, required: true}
+          - {name: image, label: Diagram, type: image, required: true, options: {media: images}}
+          - {name: alt, label: Diagram description, type: text, required: true}
+          - {name: action, label: Recommended action, type: string, required: true}
+          - {name: text, label: Explanation, component: report_text, required: true}
       - name: figure
         label: Image or chart
         fields:

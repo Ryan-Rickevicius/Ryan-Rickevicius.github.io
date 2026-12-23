@@ -40,6 +40,21 @@ class ReportValidation(unittest.TestCase):
         self.assertTrue(self.check(kind="figure", image="/missing.png", alt="Description"))
         self.assertFalse(self.check(kind="figure", image="/images/pitch-location.svg", alt="Description"))
 
+    def test_scenarios_need_distinct_labels_actions_and_accessible_images(self):
+        first = dict(title="One", image="/images/pitch-location.svg", alt="Example", action="Check", text="Why")
+        second = dict(first, title="Two")
+        def compare(*items):
+            return self.check(kind="scenarios", title="Compare", items=list(items))
+        self.assertFalse(compare(first, second))
+        self.assertTrue(compare(first))
+        self.assertTrue(compare(first, dict(second, title="one ")))
+        for field in ("action", "text", "alt", "image"):
+            self.assertTrue(compare(first, dict(second, **{field: ""})))
+
+    def test_decision_cover_needs_a_headline(self):
+        v.validate_report(self.path, {"brief": {"decision_first": True}})
+        self.assertTrue(v.ERRORS)
+
     def test_report_links_stay_unique(self):
         v.validate_report(self.path, {"chapters": [{"anchor":"example"}, {"anchor":"example"}]})
         self.assertTrue(v.ERRORS)
@@ -73,7 +88,7 @@ class EditorContract(unittest.TestCase):
         sections = {x["name"]: x for x in config["components"][fields["chapters"]["component"]]["fields"]}
         self.assertEqual(sections["blocks"]["blockKey"], "kind")
         self.assertEqual({block["name"] for block in sections["blocks"]["blocks"]},
-                         {"text", "steps", "note", "formula", "figure", "detail", "chart", "table", "flow", "download"})
+                         {"text", "steps", "note", "formula", "figure", "detail", "chart", "table", "flow", "download", "scenarios"})
 
         def check(fields, values):
             names = {field["name"] for field in fields}
